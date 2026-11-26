@@ -298,18 +298,22 @@ export function AboutMeWindowContent() {
             <>
               <p className="text-muted">
                 I&apos;m Austin Skhosana, a designer based in Johannesburg,
-                South Africa. This is usually the point of the bio where I tell
-                you I&apos;m sooo passionate about user empathy and
-                pixel-perfect designs, but at this point, that&apos;s table
-                stakes for designers. So let&apos;s talk about something else.
-                I&apos;m obsessed with DX, otherwise known as developer
-                experience. That&apos;s why my design practice is fluid,
-                existing somewhere between high-fidelity mocks and increasingly
-                sharing syntax and code prototypes for frontend details that
-                can&apos;t be captured in Figma. A core idea in my practice is
-                moving between disciplines to improve cross-functional
-                collaboration; championing the material software exists in, and
-                the people who help us designers ship it to users.
+                South Africa. I design complex digital products and the systems
+                behind them, turning customer insight and messy workflows into
+                clear, accessible experiences that help people get work done
+                faster. My work spans discovery, research, interaction design,
+                information architecture, visual design, prototyping and
+                implementation, with a particular interest in B2B SaaS,
+                enterprise tools and AI-assisted products.
+                <br />
+                <br />
+                I&apos;m comfortable working as a first or sole designer,
+                bringing structure to ambiguity and establishing the principles,
+                processes and design systems that help teams move with
+                consistency. I work closely with product managers and engineers
+                from the first question through to release, using prototypes,
+                code and design QA to make sure the final product is as
+                thoughtful as the original idea.
               </p>
             </>
           )}

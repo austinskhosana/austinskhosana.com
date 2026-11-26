@@ -21,11 +21,11 @@ export default function Home() {
               Where design meets&nbsp;development
             </h1>
             <p className="max-w-[720px] font-mono text-base leading-snug font-normal text-muted">
-              I use design thinking to make sense of messy problems:
+              I design complex B2B products and the systems behind them:
               <br />
-              understanding people and business context, testing assumptions,
+              understanding real workflows, testing assumptions, and partnering
               <br />
-              and turning complexity into something clear enough to build.
+              with engineers to turn complexity into clear, useful software.
             </p>
           </div>
 
@@ -37,7 +37,9 @@ export default function Home() {
 
       <section className="mx-auto flex w-full max-w-[1057px] flex-col gap-[100px]">
         {projects
-          .filter((project) => !project.hiddenFromHome)
+          .filter(
+            (project) => !project.hiddenFromHome && !project.hiddenFromPortfolio,
+          )
           .map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}

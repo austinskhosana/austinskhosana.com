@@ -96,6 +96,8 @@ export type Project = {
   // Keeps the case study reachable at /work/[slug] and in generateStaticParams
   // while leaving it off the home page's card list.
   hiddenFromHome?: boolean;
+  // Keeps a project available to secondary pages without showing it in the main portfolio.
+  hiddenFromPortfolio?: boolean;
   // Shows a non-interactive project card without publishing a case-study route.
   comingSoon?: boolean;
   // Uses an external destination for the home-page card instead of the case study.
@@ -179,6 +181,7 @@ const projectEntries: Project[] = [
   {
     slug: "the-scene",
     title: "The Scene",
+    hiddenFromHome: true,
     description:
       "Building a playable argument for human participation on the internet.",
     tags: ["Product Design", "Design Engineering", "Open Source"],
@@ -375,6 +378,7 @@ const projectEntries: Project[] = [
     description:
       "A Three.js-powered waitlist exploration focused on a distinct brand language, and an interactive header.",
     tags: ["CRO", "Landing Page", "Design Engineering"],
+    hiddenFromPortfolio: true,
     externalUrl: "https://www.creatorshop.store/waitlist-car",
     cursorLabel: "View Live Site",
     role: "Product Designer & Developer, Self-led Exploration",
@@ -394,6 +398,7 @@ const projectEntries: Project[] = [
     description:
       "Built and designed with WebGPU library by Vercel, designed for agents.",
     tags: ["CRO", "Landing Page", "Design Engineering"],
+    hiddenFromPortfolio: true,
     externalUrl: "https://www.creatorshop.store/waitlist-diamond",
     cursorLabel: "View Live Site",
     role: "Product Designer & Developer, Self-led Exploration",
@@ -413,6 +418,7 @@ const projectEntries: Project[] = [
     description:
       "Built and designed with ChatGPT for Image Generation and Codex for engineering and WebGL for Cloud Text",
     tags: ["CRO", "Landing Page", "Design Engineering"],
+    hiddenFromPortfolio: true,
     externalUrl: "https://www.creatorshop.store/waitlist-plutus",
     cursorLabel: "View Live Site",
     role: "Product Designer & Developer, Self-led Exploration",
@@ -431,6 +437,7 @@ const projectEntries: Project[] = [
     description:
       "Built and designed with ChatGPT for Image Generation and Codex for engineering",
     tags: ["CRO", "Landing Page", "Design Engineering"],
+    hiddenFromPortfolio: true,
     externalUrl: "https://www.creatorshop.store/waitlist-spray",
     cursorLabel: "View Live Site",
     role: "Product Designer & Developer, Self-led Exploration",
@@ -1265,26 +1272,20 @@ const projectEntries: Project[] = [
 ];
 
 export const projects: Project[] = [...projectEntries].sort((a, b) => {
-  if (a.slug === "creatorshop") return -1;
-  if (b.slug === "creatorshop") return 1;
-  if (a.slug === "creatorshop-webgpu-agents") return -1;
-  if (b.slug === "creatorshop-webgpu-agents") return 1;
+  if (a.slug === "comments-moderation") return -1;
+  if (b.slug === "comments-moderation") return 1;
   if (a.slug === "thespectator") return -1;
   if (b.slug === "thespectator") return 1;
+  if (a.slug === "creatorshop") return -1;
+  if (b.slug === "creatorshop") return 1;
   if (a.slug === "the-scene") return -1;
   if (b.slug === "the-scene") return 1;
   if (a.slug === "thespectator-layout-exploration") return -1;
   if (b.slug === "thespectator-layout-exploration") return 1;
-  if (a.slug === "creatorshop-plutus") return -1;
-  if (b.slug === "creatorshop-plutus") return 1;
   if (a.slug === "next-of-kin") return -1;
   if (b.slug === "next-of-kin") return 1;
   if (a.slug === "comments-moderation") return -1;
   if (b.slug === "comments-moderation") return 1;
-  if (a.slug === "creatorshop-spray") return -1;
-  if (b.slug === "creatorshop-spray") return 1;
-  if (a.slug === "creatorshop-waitlist-car") return -1;
-  if (b.slug === "creatorshop-waitlist-car") return 1;
   return 0;
 });
 
