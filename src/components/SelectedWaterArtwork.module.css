@@ -1,0 +1,52 @@
+.artwork {
+  position: absolute;
+  z-index: 2;
+  aspect-ratio: 1.14;
+  margin: 0;
+  border: 1px solid
+    var(--artwork-selection-color, var(--selection-blue, #4496f6));
+  background: #ffffff;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.shader {
+  overflow: hidden;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.handle {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid
+    var(--artwork-selection-color, var(--selection-blue, #4496f6));
+  background: #ffffff;
+}
+
+.handleTopLeft {
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.handleTopRight {
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+.handleBottomLeft {
+  bottom: 0;
+  left: 0;
+  transform: translate(-50%, 50%);
+}
+
+.handleBottomRight {
+  right: 0;
+  bottom: 0;
+  transform: translate(50%, 50%);
+}

@@ -1,0 +1,46 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+}
+
+.artworkLeft {
+  --artwork-selection-color: #4496f6;
+
+  top: 18px;
+  left: clamp(-210px, -15vw, -150px);
+  width: clamp(190px, 17vw, 250px);
+  transform: rotate(-2deg);
+}
+
+.artworkRight {
+  --artwork-selection-color: #4496f6;
+
+  top: 138px;
+  right: clamp(-210px, -15vw, -150px);
+  width: clamp(200px, 18vw, 260px);
+  transform: rotate(1.5deg);
+}
+
+@media (max-width: 1120px) {
+  .artworkLeft {
+    left: -70px;
+    width: 170px;
+  }
+
+  .artworkRight {
+    right: -70px;
+    width: 180px;
+  }
+}
+
+@media (max-width: 900px) {
+  .artworkLeft,
+  .artworkRight {
+    display: none;
+  }
+}

@@ -1,0 +1,78 @@
+.selectedText {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.marker {
+  position: absolute;
+  z-index: 0;
+  inset: 0.06em -0.14em -0.1em;
+  display: block;
+  background: #bad6f4;
+  clip-path: inset(0 0 0 0);
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  z-index: 4;
+  top: 0.06em;
+  bottom: -0.1em;
+  display: block;
+  width: 1px;
+  background: var(--selection-blue, #4496f6);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.handle::after {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  width: 0.11em;
+  height: 0.11em;
+  border-radius: 50%;
+  background: var(--selection-blue, #4496f6);
+  content: "";
+}
+
+.startHandle {
+  left: -0.14em;
+}
+
+.startHandle::after {
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+.endHandle {
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.endHandle::after {
+  bottom: 0;
+  transform: translate(-50%, 50%);
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  white-space: pre;
+}
+
+.endTraveler {
+  position: absolute;
+  z-index: 3;
+  inset: 0.06em -0.14em -0.1em;
+  display: block;
+  pointer-events: none;
+}

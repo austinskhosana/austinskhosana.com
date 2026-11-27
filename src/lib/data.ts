@@ -453,6 +453,7 @@ const projectEntries: Project[] = [
   {
     slug: "thespectator-layout-exploration",
     title: "The Spectator",
+    hiddenFromPortfolio: true,
     description:
       "Collaboratively designing an editorial web layout experience for the world’s oldest magazine",
     tags: ["Editorial Design", "UX Design", "UI Design"],
@@ -961,6 +962,61 @@ const projectEntries: Project[] = [
     sections: [],
   },
   {
+    slug: "absa-case-management",
+    title: "ABSA Case Management",
+    description:
+      "Turning a manual account-reactivation workflow into a clear, batch-based experience for bank operations teams.",
+    tags: ["Product Design", "UI/UX Design", "Enterprise UX"],
+    role: "UI/UX Designer",
+    tools: "Figma, Product Design, UI/UX Design",
+    image: "/images/absa-case-management-laptop-overview.png",
+    imageAlt:
+      "ABSA Kenya case management dashboard displayed in a front-facing silver laptop mockup",
+    imageWidth: 1586,
+    imageHeight: 992,
+    coverImageScale: 0.82,
+    sections: [
+      {
+        heading: "The Problem",
+        body: [
+          "Customer accounts with no activity for more than two years can become dormant and be deactivated. Reactivating those accounts was often a manual process, which made it difficult for bank teams to work through large customer batches efficiently.",
+          "The internal tool needed to help operators move customers from inactive to active status using a defined set of checks, including ID and photo verification, while keeping the progress and outcome of every case visible.",
+        ],
+      },
+      {
+        heading: "My Role",
+        body: [
+          "I focused on the UI/UX and product design for the internal workflow. Starting from an already-mapped user journey, I translated the process into a clear, functional interface while working within the design-system and component limitations of legacy banking software.",
+        ],
+      },
+      {
+        heading: "The Interface",
+        body: [
+          "The dashboard brings filtering, bulk document upload, report generation, status tracking, and case review into one workspace. Clear hierarchy separates batch-level actions from individual cases, while expandable rows let operators inspect failed verification checks without losing their place in the queue.",
+        ],
+        tightImages: true,
+        images: [
+          {
+            src: "/images/absa-case-management-laptop-overview.png",
+            alt: "ABSA case management dashboard showing filters, bulk upload controls, and customer case statuses",
+            width: 1586,
+            height: 992,
+            framed: true,
+            scale: 0.82,
+          },
+          {
+            src: "/images/absa-case-management-laptop-detail.png",
+            alt: "ABSA case management dashboard showing an expanded failed application with verification reasons and customer details",
+            width: 1585,
+            height: 992,
+            framed: true,
+            scale: 0.82,
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "thespectator",
     title: "The Spectator",
     description:
@@ -1274,6 +1330,10 @@ const projectEntries: Project[] = [
 export const projects: Project[] = [...projectEntries].sort((a, b) => {
   if (a.slug === "comments-moderation") return -1;
   if (b.slug === "comments-moderation") return 1;
+  if (a.slug === "absa-case-management") return -1;
+  if (b.slug === "absa-case-management") return 1;
+  if (a.slug === "next-of-kin") return -1;
+  if (b.slug === "next-of-kin") return 1;
   if (a.slug === "thespectator") return -1;
   if (b.slug === "thespectator") return 1;
   if (a.slug === "creatorshop") return -1;
@@ -1282,10 +1342,6 @@ export const projects: Project[] = [...projectEntries].sort((a, b) => {
   if (b.slug === "the-scene") return 1;
   if (a.slug === "thespectator-layout-exploration") return -1;
   if (b.slug === "thespectator-layout-exploration") return 1;
-  if (a.slug === "next-of-kin") return -1;
-  if (b.slug === "next-of-kin") return 1;
-  if (a.slug === "comments-moderation") return -1;
-  if (b.slug === "comments-moderation") return 1;
   return 0;
 });
 

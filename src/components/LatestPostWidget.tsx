@@ -61,10 +61,22 @@ export function LatestPostWidget({ posts }: { posts: BlogPost[] }) {
   const pathname = usePathname();
   const [primary, secondary] = posts;
 
-  if (pathname?.startsWith("/work/") || pathname === "/offer") return null;
+  if (
+    pathname?.startsWith("/work/") ||
+    pathname?.startsWith("/pitch/") ||
+    pathname === "/offer"
+  ) {
+    return null;
+  }
 
   return (
     <div className="group absolute top-6 right-6 z-30 hidden w-72 sm:block">
+      <span
+        className="absolute -top-[9px] -right-[9px] z-20 grid h-7 w-7 place-items-center rounded-full bg-[#f01616] text-[13px] leading-none font-[620] tabular-nums text-white transition-transform duration-300 ease-[var(--ease-out)] group-hover:-translate-y-0.5"
+        aria-label="You’ve got 2 messages"
+      >
+        2
+      </span>
       {secondary && (
         <PostCard
           post={secondary}

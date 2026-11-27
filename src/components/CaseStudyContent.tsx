@@ -566,7 +566,7 @@ export function CaseStudyContent({ project }: { project: Project }) {
                 : undefined
             }
             sizes="(min-width: 1120px) 1072px, 100vw"
-            priority
+            loading="eager"
           />
         </button>
       )}
