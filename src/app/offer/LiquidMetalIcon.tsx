@@ -9,7 +9,9 @@ import {
   type SVGProps,
 } from "react";
 import {
+  BriefcaseIcon,
   ChatBubbleOvalLeftIcon,
+  LightBulbIcon,
   PlayIcon,
   PlayPauseIcon,
 } from "@heroicons/react/24/solid";
@@ -56,7 +58,14 @@ const DollarSignIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
 );
 
 const icons: Record<
-  "start" | "queue" | "approve" | "updates" | "pricing" | "pause",
+  | "start"
+  | "queue"
+  | "approve"
+  | "updates"
+  | "pricing"
+  | "pause"
+  | "audit"
+  | "opportunities",
   { icon: IconComponent; overlay?: "check" }
 > = {
   start: { icon: PlayIcon },
@@ -65,6 +74,8 @@ const icons: Record<
   updates: { icon: ChatBubbleOvalLeftIcon },
   pricing: { icon: DollarSignIcon },
   pause: { icon: PlayPauseIcon },
+  audit: { icon: BriefcaseIcon },
+  opportunities: { icon: LightBulbIcon },
 };
 
 export type LiquidMetalIconName = keyof typeof icons;
@@ -72,9 +83,15 @@ export type LiquidMetalIconName = keyof typeof icons;
 export function LiquidMetalIcon({
   name,
   label,
+  className,
+  speed = 1,
+  scale = 0.6,
 }: {
   name: LiquidMetalIconName;
   label: string;
+  className?: string;
+  speed?: number;
+  scale?: number;
 }) {
   const { icon: Icon, overlay } = icons[name];
   const iconRef = useRef<SVGSVGElement>(null);
@@ -99,7 +116,7 @@ export function LiquidMetalIcon({
 
   return (
     <div
-      className="relative h-48 w-48 shrink-0"
+      className={`relative shrink-0 ${className ?? "h-48 w-48"}`}
       role={label ? "img" : undefined}
       aria-label={label || undefined}
       aria-hidden={label ? undefined : "true"}
@@ -126,8 +143,8 @@ export function LiquidMetalIcon({
           distortion={0.07}
           contour={0.4}
           angle={70}
-          speed={1}
-          scale={0.6}
+          speed={speed}
+          scale={scale}
           rotation={0}
           offsetX={0}
           offsetY={0}

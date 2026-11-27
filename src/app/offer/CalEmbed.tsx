@@ -16,7 +16,11 @@ declare global {
   }
 }
 
-export function CalEmbed() {
+interface CalEmbedProps {
+  className?: string;
+}
+
+export function CalEmbed({ className = "" }: CalEmbedProps) {
   const hasInitialized = useRef(false);
 
   useEffect(() => {
@@ -83,7 +87,7 @@ export function CalEmbed() {
   return (
     <div
       id="my-cal-inline-15min"
-      className="h-full min-h-[640px] w-full overflow-auto"
+      className={`h-full min-h-[640px] w-full overflow-auto ${className}`}
     />
   );
 }
