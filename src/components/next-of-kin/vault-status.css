@@ -1,0 +1,36 @@
+.quartz {
+  --vault-status-review-fill: #FFF0B8;
+  --vault-status-review-text: #805500;
+  --vault-status-verified-fill: #CFF5DB;
+  --vault-status-verified-text: #176B49;
+  --vault-status-incomplete-fill: #FFE9E4;
+  --vault-status-incomplete-text: #C62A34;
+  --vault-status-pending-fill: #E4DCFF;
+  --vault-status-pending-text: #5f54a3;
+}
+
+.quartz [data-slot="badge"][data-vault-status] {
+  border-radius: var(--radius-soft);
+  border-color: transparent;
+  padding-inline: var(--space-2);
+}
+
+.quartz [data-slot="badge"][data-vault-status="review"] {
+  background: var(--vault-status-review-fill);
+  color: var(--vault-status-review-text);
+}
+
+.quartz [data-slot="badge"][data-vault-status="verified"] {
+  background: var(--vault-status-verified-fill);
+  color: var(--vault-status-verified-text);
+}
+
+.quartz [data-slot="badge"][data-vault-status="incomplete"] {
+  background: var(--vault-status-incomplete-fill);
+  color: var(--vault-status-incomplete-text);
+}
+
+.quartz [data-slot="badge"][data-vault-status="pending"] {
+  background: var(--vault-status-pending-fill);
+  color: var(--vault-status-pending-text);
+}
