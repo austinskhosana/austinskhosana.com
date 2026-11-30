@@ -329,14 +329,12 @@ const projectEntries: Project[] = [
             alt: "The Scene character firing a lime energy blast",
             width: 1080,
             height: 1080,
-            framed: true,
           },
           {
             src: "/videos/the-scene-ghost-dissolve-animation.mp4",
             alt: "A digital ghost dissolving after being hit in The Scene",
             width: 1080,
             height: 1080,
-            framed: true,
           },
         ],
       },
@@ -989,12 +987,28 @@ const projectEntries: Project[] = [
         body: [
           "I compared estate-planning, asset-tracking, document-vault and personal-finance products to understand how they handled trust, disclosure and sensitive information. The clearest gap was not another net-worth dashboard, but a calm system that pairs financial records with family context and controlled access.",
         ],
+        images: [
+          {
+            src: "/images/next-of-kin-competitive-analysis.png",
+            alt: "Competitive analysis comparing GoodTrust, Fabric, Trust and Will, and Everplans across strengths and limitations",
+            width: 1920,
+            height: 1024,
+          },
+        ],
       },
       {
         heading: "Information Architecture",
         navLabel: "Information Architecture",
         body: [
           "I organised the service around objects people already recognise: assets, documents, trusted people, learning and tasks. Desktop supports review across a wider workspace, while mobile keeps the same mental model in a smaller navigation system instead of becoming a reduced product.",
+        ],
+        images: [
+          {
+            src: "/images/next-of-kin-information-architecture.png",
+            alt: "Next of Kin information architecture map showing onboarding, home navigation, assets, trusted people, learning and tasks",
+            width: 1536,
+            height: 1024,
+          },
         ],
       },
       {
