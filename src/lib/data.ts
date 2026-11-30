@@ -949,17 +949,164 @@ const projectEntries: Project[] = [
     title: "Next of Kin",
     description:
       "Helping people securely organise information about their assets for the people they leave behind.",
-    tags: ["Product Design", "Frontend Development"],
+    tags: ["Product Design", "UI/UX Design", "Design Systems", "Frontend Development"],
     role: "Product Designer & Frontend Developer",
-    tools: "Product Design, Frontend Development",
-    comingSoon: true,
-    image: "/images/next-of-kin-cover.webp",
+    tools: "Figma, Next.js, TypeScript, Design Systems",
+    image: "/images/next-of-kin-overview.png",
     imageAlt:
-      "Three Next of Kin mobile onboarding screens featuring beneficiaries, a secure vault, and a reminder clock",
-    imageWidth: 2400,
-    imageHeight: 1524,
-    coverImageScale: 0.72,
-    sections: [],
+      "Next of Kin desktop overview showing recorded value, vault readiness, family access and records that need attention",
+    imageWidth: 3200,
+    imageHeight: 2000,
+    coverImageScale: 0.82,
+    sections: [
+      {
+        heading: "The Problem",
+        body: [
+          "Financial records rarely live in one place. Funeral cover, life policies, retirement annuities, property documents and investment details are spread across providers, inboxes and filing systems. That fragmentation leaves families without a reliable source of truth when they need it most.",
+          "The brief was to create a secure asset-management portal that gathers those records into one understandable repository, so individuals can organise what exists today and the people they leave behind can find the right context later.",
+        ],
+      },
+      {
+        heading: "The Opportunity",
+        body: [
+          "Next of Kin brings assets, supporting documents, trusted access, tasks and plain-language education into one product. The experience is designed as a calm inventory rather than a financial dashboard: it helps people understand what they own, what is missing and what their family may need next.",
+          "AI acts as an educational guide, not a financial adviser. It makes complex records easier to understand and turns gaps in the vault into practical review steps, while the recorded provider documents remain the source to verify.",
+        ],
+      },
+      {
+        heading: "What I Did",
+        navLabel: "My Role",
+        body: [
+          "I owned the product end to end: problem framing, UX, visual identity, UI, design-system creation and frontend implementation. Working from a broad brief, I translated the service into navigable flows and a working product rather than stopping at static design files.",
+          "I also partnered with backend, engineering and DevOps from the start, giving the team shared interaction patterns, implementation-ready components and a live prototype that made product decisions concrete.",
+        ],
+      },
+      {
+        heading: "Competitive Analysis",
+        body: [
+          "I compared estate-planning, asset-tracking, document-vault and personal-finance products to understand how they handled trust, disclosure and sensitive information. The clearest gap was not another net-worth dashboard, but a calm system that pairs financial records with family context and controlled access.",
+        ],
+      },
+      {
+        heading: "Information Architecture",
+        navLabel: "Information Architecture",
+        body: [
+          "I organised the service around objects people already recognise: assets, documents, trusted people, learning and tasks. Desktop supports review across a wider workspace, while mobile keeps the same mental model in a smaller navigation system instead of becoming a reduced product.",
+        ],
+      },
+      {
+        heading: "Wireframes",
+        body: [
+          "Low-fidelity flows helped test the hierarchy before visual polish: what belongs in the overview, where an asset record ends and its documents begin, how access is explained and where educational AI should appear. Separating structure from styling exposed gaps early and made stakeholder reviews more focused.",
+        ],
+      },
+      {
+        heading: "Brand Identity Design",
+        navLabel: "Brand Identity",
+        body: [
+          "I started by aligning stakeholders on the audience, tone and trust signals the product needed to communicate. Because Next of Kin serves a broad range of people and handles sensitive information, I chose a restrained monochrome foundation with minimal decoration, letting clarity and calm carry the brand.",
+        ],
+      },
+      {
+        heading: "Design System",
+        body: [
+          "I built a reusable system for page shells, panels, rows, statuses, controls and responsive behaviour. The system created a shared language between design and engineering and let new screens be assembled from consistent components rather than recreated one by one.",
+        ],
+      },
+      {
+        heading: "High-Fidelity Designs",
+        navLabel: "High-Fidelity UI",
+        body: [
+          "The approved structure became a responsive interface and then a working frontend prototype. The UI uses legible records, quiet hierarchy and precise status language so dense financial information can be scanned without feeling clinical or overwhelming.",
+        ],
+        images: [
+          {
+            src: "/images/next-of-kin-overview.png",
+            alt: "Next of Kin desktop overview showing recorded value, vault readiness, family access and records that need attention",
+            width: 3200,
+            height: 2000,
+            framed: true,
+          },
+        ],
+      },
+      {
+        heading: "A Clear Asset Inventory",
+        navLabel: "Asset Inventory",
+        body: [
+          "The inventory gives every asset a name, category, provider, reference, recorded value and completion state. A dedicated detail view then brings ownership, beneficiaries, documents and family guidance together without making the list itself harder to scan.",
+        ],
+        tightImages: true,
+        images: [
+          {
+            src: "/images/next-of-kin-assets.png",
+            alt: "Next of Kin asset inventory with search, filters, values and completion statuses",
+            width: 3200,
+            height: 2000,
+            framed: true,
+          },
+          {
+            src: "/images/next-of-kin-asset-detail.png",
+            alt: "Retirement annuity detail showing record information, beneficiaries and family guidance",
+            width: 3200,
+            height: 2000,
+            framed: true,
+          },
+        ],
+      },
+      {
+        heading: "Trusted Access",
+        body: [
+          "Access is explicit and revocable. The interface distinguishes between a person who may view selected asset details and an emergency contact who can only see that instructions exist, making the privacy boundary understandable before anyone is invited.",
+        ],
+        images: [
+          {
+            src: "/images/next-of-kin-trusted-people.png",
+            alt: "Trusted people screen explaining access principles, permissions and restricted emergency-contact visibility",
+            width: 3200,
+            height: 2000,
+            framed: true,
+          },
+        ],
+      },
+      {
+        heading: "Learning With Context",
+        navLabel: "Learning With AI",
+        body: [
+          "The vault guide gives people a safe place to ask plain-language questions about their own records, while suggested prompts and short learning paths make the first step obvious. Clear guardrails state that the product provides education rather than financial, legal or tax advice.",
+        ],
+        images: [
+          {
+            src: "/images/next-of-kin-learn.png",
+            alt: "Next of Kin learning screen with an AI vault guide, suggested questions and guided learning modules",
+            width: 3200,
+            height: 2000,
+            framed: true,
+          },
+        ],
+      },
+      {
+        heading: "From Gaps to Next Steps",
+        navLabel: "Tasks",
+        body: [
+          "The task layer turns incomplete records into small, practical actions. Priority, due date and linked-asset context stay visible in one row, helping people move the vault forward without having to understand the entire system at once.",
+        ],
+        images: [
+          {
+            src: "/images/next-of-kin-tasks.png",
+            alt: "Next of Kin task list showing open and completed work with priorities, due dates and linked assets",
+            width: 3200,
+            height: 2000,
+            framed: true,
+          },
+        ],
+      },
+      {
+        heading: "The Outcome",
+        body: [
+          "The working prototype brought brand, system, flows and implementation into one shared artefact the team could review. It gave engineering a concrete foundation and showed how the product could scale from a private asset inventory into trusted access, guided learning and ongoing maintenance.",
+        ],
+      },
+    ],
   },
   {
     slug: "absa-case-management",
