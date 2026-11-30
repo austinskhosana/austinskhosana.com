@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { BanknotesIcon, UserGroupIcon } from "@heroicons/react/24/solid";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type {
@@ -13,9 +14,61 @@ import type { Project } from "@/lib/data";
 import { CoverVideo } from "@/components/CoverVideo";
 import { useAutoplayVideo } from "@/components/useAutoplayVideo";
 import { useIsDesktop } from "@/components/windows/useIsDesktop";
+import { Button } from "@/components/quartz/ui/button";
+import { Checkbox } from "@/components/quartz/ui/checkbox";
+import { ChipButton, ChipGroup } from "@/components/quartz/ui/chip";
+import { Input } from "@/components/quartz/ui/input";
+import { Panel, PanelBody, PanelHeader, PanelTitle } from "@/components/quartz/ui/panel";
+import { Stat, StatDescription, StatValue } from "@/components/quartz/ui/stat";
+import { VaultStatusBadge } from "@/components/next-of-kin/VaultPrimitives";
 
 type LightboxImage = { src: string; alt: string; width: number; height: number };
 type Rect = { x: number; y: number; width: number; height: number };
+
+function ComponentShowcase() {
+  return (
+    <div className="quartz mt-10 grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="flex min-h-44 items-center justify-center bg-[#f5f5f5] p-8">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Button>Primary action</Button>
+          <Button variant="secondary">Secondary</Button>
+        </div>
+      </div>
+      <div className="flex min-h-44 items-center justify-center bg-[#f5f5f5] p-8">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <ChipGroup>
+            <ChipButton>All assets</ChipButton>
+            <ChipButton>Needs attention</ChipButton>
+            <ChipButton count={8}>Recorded</ChipButton>
+          </ChipGroup>
+        </div>
+      </div>
+      <div className="flex min-h-44 items-center justify-center bg-[#f5f5f5] p-8">
+        <Input aria-label="Search assets" placeholder="Search assets" />
+      </div>
+      <div className="flex min-h-44 items-center justify-center bg-[#f5f5f5] p-8">
+        <label className="flex items-center gap-2 text-sm">
+          <Checkbox defaultChecked />
+          Mark as reviewed
+        </label>
+      </div>
+      <div className="flex min-h-44 items-center justify-center bg-[#f5f5f5] p-6">
+        <Panel aria-label="Recorded value" className="w-full max-w-sm">
+          <PanelHeader><PanelTitle className="flex items-center gap-2"><BanknotesIcon aria-hidden="true" className="size-4 shrink-0" />Recorded value</PanelTitle></PanelHeader>
+          <PanelBody className="p-4">
+            <Stat size="lg"><StatValue>R 9 285 500</StatValue><StatDescription>Across 8 recorded assets</StatDescription></Stat>
+          </PanelBody>
+        </Panel>
+      </div>
+      <div className="flex min-h-44 items-center justify-center bg-[#f5f5f5] p-6">
+        <Panel aria-label="Family access" className="w-full max-w-sm">
+          <PanelHeader><PanelTitle className="flex items-center gap-2"><UserGroupIcon aria-hidden="true" className="size-4 shrink-0" />Family access</PanelTitle></PanelHeader>
+          <PanelBody className="p-4 text-sm"><div className="flex items-center justify-between border-b border-line-row py-2"><span>Lerato Mokoena</span><VaultStatusBadge status="Verified" /></div><div className="flex items-center justify-between py-2"><span>Thabo Mokoena</span><VaultStatusBadge status="Pending" /></div></PanelBody>
+        </Panel>
+      </div>
+    </div>
+  );
+}
 
 const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 
@@ -600,6 +653,8 @@ export function CaseStudyContent({ project }: { project: Project }) {
             {section.posterTicker && section.posterTicker.length > 0 && (
               <PosterTicker posters={section.posterTicker} />
             )}
+
+            {section.componentShowcase && <ComponentShowcase />}
 
             {section.images && section.images.length > 0 && (
               <div

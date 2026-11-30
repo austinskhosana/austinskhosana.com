@@ -157,6 +157,8 @@ export type Project = {
     // Tighter stacking for image sets that read as one continuous sequence
     // (e.g. states of the same component) rather than standalone shots.
     tightImages?: boolean;
+    // Renders live Quartz component examples in a two-column grey-block grid.
+    componentShowcase?: boolean;
     // Auto-scrolling logo-style marquee inside the grey tray, for a set of
     // images meant to be skimmed as a strip rather than viewed one at a time.
     posterTicker?: { src: string; alt: string }[];
@@ -1012,6 +1014,7 @@ const projectEntries: Project[] = [
         body: [
           "I built a reusable system for page shells, panels, rows, statuses, controls and responsive behaviour. The system created a shared language between design and engineering and let new screens be assembled from consistent components rather than recreated one by one.",
         ],
+        componentShowcase: true,
       },
       {
         heading: "High-Fidelity Designs",
