@@ -203,11 +203,16 @@ export function AssetsScreen() {
           {filtered.map((asset) => (
             <Item key={asset.id}>
               <ItemContent>
-                <ItemTitle>{asset.name} <AssetKind category={asset.category} /></ItemTitle>
+                <ItemTitle className="flex flex-wrap items-center gap-2">
+                  <span>{asset.name}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1">
+                    <AssetKind category={asset.category} />
+                    <AssetStatusWord status={asset.status} />
+                  </span>
+                </ItemTitle>
                 <ItemDescription>{asset.provider}, {asset.reference}</ItemDescription>
               </ItemContent>
               <ItemMeta><Money value={asset.value} hidden={valuesHidden} /></ItemMeta>
-              <AssetStatusWord status={asset.status} />
               <ItemActions><Button render={<Link href={`/assets/${asset.id}`} />} variant="ghost" size="sm">View</Button></ItemActions>
             </Item>
           ))}
