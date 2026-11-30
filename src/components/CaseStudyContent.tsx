@@ -680,7 +680,7 @@ export function CaseStudyContent({ project }: { project: Project }) {
                         })
                       }
                       aria-label={`View larger image: ${image.alt}`}
-                      className="group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-[#f5f5f5]"
+                      className={`group relative block aspect-[16/10] w-full overflow-hidden bg-[#f5f5f5] ${image.noHover ? "cursor-default" : "cursor-zoom-in"}`}
                     >
                       <div className="absolute inset-0 flex items-center justify-center p-8 sm:p-12">
                         <Image
@@ -693,7 +693,7 @@ export function CaseStudyContent({ project }: { project: Project }) {
                             transform: `scale(${image.scale ?? 1})`,
                             transformOrigin: "center",
                           }}
-                          className="h-full w-full object-contain transition-[opacity,transform] duration-150 ease-[var(--ease-out)] group-hover:opacity-90"
+                          className={`h-full w-full object-contain ${image.noHover ? "" : "transition-[opacity,transform] duration-150 ease-[var(--ease-out)] group-hover:opacity-90"}`}
                           sizes="(min-width: 1120px) 1072px, 100vw"
                         />
                       </div>

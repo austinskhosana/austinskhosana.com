@@ -151,6 +151,7 @@ export type Project = {
       // Only applies when `framed` is set — shrinks the image within the
       // tray beyond the default padding, for shots that read as too large.
       scale?: number;
+      noHover?: boolean;
     }[];
     // Places transparent editorial objects together on one shared grey tray.
     sideBySideImages?: boolean;
@@ -1003,10 +1004,21 @@ const projectEntries: Project[] = [
         ],
       },
       {
-        heading: "Brand Identity Design",
-        navLabel: "Brand Identity",
+        heading: "Logo Design",
+        navLabel: "Logo Design",
         body: [
-          "I started by aligning stakeholders on the audience, tone and trust signals the product needed to communicate. Because Next of Kin serves a broad range of people and handles sensitive information, I chose a restrained monochrome foundation with minimal decoration, letting clarity and calm carry the brand.",
+          "I designed the Next of Kin logo around the idea of people held together by care. The grouped figures and heart make the product’s purpose legible at a glance, while the rounded square and restrained monochrome treatment give the mark a secure, dependable presence across the vault and supporting touchpoints.",
+        ],
+        images: [
+          {
+            src: "/images/next-of-kin-brand-logo.png",
+            alt: "Next of Kin brand mark showing three people beneath a heart on a dark rounded square",
+            width: 488,
+            height: 488,
+            framed: true,
+            scale: 0.34,
+            noHover: true,
+          },
         ],
       },
       {
