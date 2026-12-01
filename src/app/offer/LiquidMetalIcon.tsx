@@ -15,6 +15,7 @@ import {
   PlayIcon,
   PlayPauseIcon,
 } from "@heroicons/react/24/solid";
+import { liquidMetalMaterial } from "@/lib/liquid-metal";
 
 const LiquidMetal = dynamic(
   () =>
@@ -128,28 +129,14 @@ export function LiquidMetalIcon({
       />
       {iconUrl && (
         <LiquidMetal
+          {...liquidMetalMaterial}
           aria-hidden="true"
           className="absolute inset-0 h-full w-full"
           width="100%"
           height="100%"
           image={iconUrl}
-          colorBack="#aaaaac00"
-          colorTint="#ffffff"
-          shape="diamond"
-          repetition={2}
-          softness={0.1}
-          shiftRed={0.3}
-          shiftBlue={0.3}
-          distortion={0.07}
-          contour={0.4}
-          angle={70}
           speed={speed}
           scale={scale}
-          rotation={0}
-          offsetX={0}
-          offsetY={0}
-          fit="contain"
-          maxPixelCount={180_000}
         />
       )}
       {overlay === "check" && (

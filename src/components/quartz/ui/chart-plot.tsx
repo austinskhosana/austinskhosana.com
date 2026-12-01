@@ -45,6 +45,10 @@ type ChartPlotProps = {
   /** The chart's name, for the point group and the table caption. */
   label: string;
   xFormat: (value: unknown, index: number) => string;
+  /** A shorter formatter used only on the visible x axis. Tooltips and the data table keep xFormat. */
+  xAxisFormat?: (value: unknown, index: number) => string;
+  /** Minimum room reserved for each visible x-axis label, in px. */
+  xLabelMin?: number;
   valueFormat: (value: number) => string;
   /** Value text in the tooltip, table and accessible names. Defaults to valueFormat. */
   tooltipFormat?: (value: number) => string;
@@ -66,7 +70,7 @@ const TICK_CHAR = 7;
 const X_LABEL_MIN = 72;
 
 /** The frame line, bar and custom x/y charts share: axes, grid, keyboard points, tooltip and table. */
-function ChartPlot({data, xKey, series, config, mode, extent, height, label, xFormat, valueFormat, tooltipFormat = valueFormat, tooltipFooter, children, overlay, empty = CHART_EMPTY, className}: ChartPlotProps) {
+function ChartPlot({data, xKey, series, config, mode, extent, height, label, xFormat, xAxisFormat = xFormat, xLabelMin = X_LABEL_MIN, valueFormat, tooltipFormat = valueFormat, tooltipFooter, children, overlay, empty = CHART_EMPTY, className}: ChartPlotProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const rtl = useElementDirection(ref) === 'rtl';
   const [active, setActive] = useState<number | null>(null);
@@ -110,7 +114,7 @@ function ChartPlot({data, xKey, series, config, mode, extent, height, label, xFo
     return () => window.removeEventListener('scroll', close, {capture: true});
   }, [active, ref]);
 
-  const xLabelEvery = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(plotWidth / X_LABEL_MIN))));
+  const xLabelEvery = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(plotWidth / xLabelMin))));
   const pointName = (index: number) => {
     const row = data[index];
     const values = series.map(key => {
@@ -154,11 +158,11 @@ function ChartPlot({data, xKey, series, config, mode, extent, height, label, xFo
         {data.map((row, i) => {
           if ((n - 1 - i) % xLabelEvery !== 0) return null;
           // The last label hangs inward from the edge, so a label within one label's room of it would overlap it.
-          if (mode === 'point' && i !== n - 1 && Math.abs(x(n - 1) - x(i)) < X_LABEL_MIN) return null;
+          if (mode === 'point' && i !== n - 1 && Math.abs(x(n - 1) - x(i)) < xLabelMin) return null;
           // The first label hangs inward from the start edge and the last from the end edge.
           const first = rtl ? 'end' : 'start', last = rtl ? 'start' : 'end';
           const anchorAt = mode === 'point' && n > 1 ? (i === 0 ? first : i === n - 1 ? last : 'middle') : 'middle';
-          return <text key={i} x={x(i)} y={height - 6} textAnchor={anchorAt} className="fill-text-3 type-label-sm">{xFormat(row[xKey], i)}</text>;
+          return <text key={i} x={x(i)} y={height - 6} textAnchor={anchorAt} className="fill-text-3 type-label-sm">{xAxisFormat(row[xKey], i)}</text>;
         })}
         {mode === 'point' && active !== null && <line x1={x(active)} x2={x(active)} y1={plot.top} y2={plot.bottom} className="stroke-text-1" style={{strokeWidth: 'var(--line-hair)'}} shapeRendering="crispEdges"/>}
         {children(s)}
@@ -220,6 +224,10 @@ type LineChartProps = {
   /** Start the y axis at zero. Turn off for values that sit far from zero, like latency percentiles. */
   zero?: boolean;
   xFormat?: (value: unknown, index: number) => string;
+  /** A shorter formatter used only on the visible x axis. */
+  xAxisFormat?: (value: unknown, index: number) => string;
+  /** Minimum room reserved for each visible x-axis label, in px. */
+  xLabelMin?: number;
   valueFormat?: (value: number) => string;
   tooltipFormat?: (value: number) => string;
   /** Text for a chart with no rows. */
@@ -242,7 +250,7 @@ function runs(data: ChartRow[], key: string, x: (i: number) => number, y: (v: nu
   return out;
 }
 
-function LineChartPlot({data, xKey, series, label, height = 200, curve = 'monotone', area, zero = true, xFormat = v => String(v), valueFormat = formatCompact, tooltipFormat, empty, className}: Omit<LineChartProps, 'config'>) {
+function LineChartPlot({data, xKey, series, label, height = 200, curve = 'monotone', area, zero = true, xFormat = v => String(v), xAxisFormat, xLabelMin, valueFormat = formatCompact, tooltipFormat, empty, className}: Omit<LineChartProps, 'config'>) {
   const {config, keys, hidden, highlight} = useChart();
   const shown = (series ?? keys).filter(key => !hidden.has(key));
   const values = data.flatMap(row => shown.map(key => numberAt(row, key)).filter((v): v is number => v !== null));
@@ -251,7 +259,7 @@ function LineChartPlot({data, xKey, series, label, height = 200, curve = 'monoto
 
   return <ChartPlot
     data={data} xKey={xKey} series={shown} config={config} mode="point" extent={extent} height={height} label={label}
-    xFormat={xFormat} valueFormat={valueFormat} tooltipFormat={tooltipFormat} empty={empty} className={className}
+    xFormat={xFormat} xAxisFormat={xAxisFormat} xLabelMin={xLabelMin} valueFormat={valueFormat} tooltipFormat={tooltipFormat} empty={empty} className={className}
     overlay={s => s.active !== null && shown.map(key => {
       const v = numberAt(data[s.active!], key);
       if (v === null) return null;
@@ -303,6 +311,10 @@ type BarChartProps = {
   /** The bucket the bars fill, 0 to 1. The rest is the gap between buckets. */
   fill?: number;
   xFormat?: (value: unknown, index: number) => string;
+  /** A shorter formatter used only on the visible x axis. */
+  xAxisFormat?: (value: unknown, index: number) => string;
+  /** Minimum room reserved for each visible x-axis label, in px. */
+  xLabelMin?: number;
   valueFormat?: (value: number) => string;
   tooltipFormat?: (value: number) => string;
   /** Text for a chart with no rows. */
@@ -329,7 +341,7 @@ function CappedBar({x, width, y, height, up, className, ...props}: Omit<React.SV
   </>;
 }
 
-function BarChartPlot({data, xKey, series, label, height = 200, stacked, fill = 0.72, xFormat = v => String(v), valueFormat = formatCompact, tooltipFormat, total = stacked, empty, className}: Omit<BarChartProps, 'config'>) {
+function BarChartPlot({data, xKey, series, label, height = 200, stacked, fill = 0.72, xFormat = v => String(v), xAxisFormat, xLabelMin, valueFormat = formatCompact, tooltipFormat, total = stacked, empty, className}: Omit<BarChartProps, 'config'>) {
   const {config, keys, hidden, highlight} = useChart();
   const shown = (series ?? keys).filter(key => !hidden.has(key));
   const sum = (row: ChartRow, sign: 1 | -1) => shown.reduce((acc, key) => {
@@ -344,7 +356,7 @@ function BarChartPlot({data, xKey, series, label, height = 200, stacked, fill = 
 
   return <ChartPlot
     data={data} xKey={xKey} series={shown} config={config} mode="band" extent={extent} height={height} label={label}
-    xFormat={xFormat} valueFormat={valueFormat} tooltipFormat={tooltipFormat} empty={empty} className={className}
+    xFormat={xFormat} xAxisFormat={xAxisFormat} xLabelMin={xLabelMin} valueFormat={valueFormat} tooltipFormat={tooltipFormat} empty={empty} className={className}
     tooltipFooter={total && shown.length > 1 ? row => <ChartTooltipRow className="pt-1 rule-top" label="Total" value={format(sum(row, 1) + sum(row, -1))}/> : undefined}
   >
     {s => {

@@ -215,6 +215,10 @@ type CartesianChartProps = ChartCommon & {
   config: ChartConfig;
   series?: string[];
   xFormat?: (value: unknown, index: number) => string;
+  /** A shorter formatter used only on the visible x axis. */
+  xAxisFormat?: (value: unknown, index: number) => string;
+  /** Minimum room reserved for each visible x-axis label, in px. */
+  xLabelMin?: number;
   /** Show the legend under the chart. On when there is more than one series. */
   legend?: boolean;
   /** Add a Chart / Table switch to the frame. */
@@ -227,6 +231,8 @@ type CartesianChartProps = ChartCommon & {
   zero?: boolean;
   /** bar */
   stacked?: boolean;
+  /** The bucket the bars fill, 0 to 1. */
+  fill?: number;
 };
 
 type SparklineChartProps = ChartCommon & Omit<SparklineProps, 'label' | 'className' | 'size' | 'valueFormat'> & {
@@ -276,12 +282,12 @@ function Chart(props: ChartProps) {
   let footer: ReactNode = null;
   let tableNode: ReactNode = null;
   if (type === 'line' || type === 'bar') {
-    const {data, xKey, config, series, xFormat, curve, area, zero, stacked, defaultHidden} = props;
+    const {data, xKey, config, series, xFormat, xAxisFormat, xLabelMin, curve, area, zero, stacked, fill, defaultHidden} = props;
     const shown = series ?? Object.keys(config);
     const showLegend = props.legend ?? shown.length > 1;
     chart = type === 'line'
-      ? <LineChart data={data} xKey={xKey} series={series} label={label} height={bodyHeight} curve={curve} area={area} zero={zero} xFormat={xFormat} valueFormat={format} empty={empty}/>
-      : <BarChart data={data} xKey={xKey} series={series} label={label} height={bodyHeight} stacked={stacked} xFormat={xFormat} valueFormat={format} empty={empty}/>;
+      ? <LineChart data={data} xKey={xKey} series={series} label={label} height={bodyHeight} curve={curve} area={area} zero={zero} xFormat={xFormat} xAxisFormat={xAxisFormat} xLabelMin={xLabelMin} valueFormat={format} empty={empty}/>
+      : <BarChart data={data} xKey={xKey} series={series} label={label} height={bodyHeight} stacked={stacked} fill={fill} xFormat={xFormat} xAxisFormat={xAxisFormat} xLabelMin={xLabelMin} valueFormat={format} empty={empty}/>;
     if (showLegend) footer = <ChartLegend series={series}/>;
     if (props.table) {
       const f = format ?? formatCompact;

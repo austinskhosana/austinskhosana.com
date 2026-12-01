@@ -136,79 +136,6 @@
   color: var(--offer-ink);
 }
 
-.brandProof {
-  margin-top: 52px;
-}
-
-.brandProofLabel {
-  color: #a0a0a0;
-  font-size: 11px;
-}
-
-.brandCloud {
-  overflow: hidden;
-  width: min(100%, 620px);
-  margin-inline: auto;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.brandTrack {
-  display: flex;
-  width: max-content;
-  animation: brandCloudDrift 28s linear infinite;
-}
-
-.brandList {
-  display: flex;
-  width: max-content;
-  align-items: center;
-  gap: 54px;
-  margin-top: 15px;
-  color: #363636;
-  font-size: 15px;
-  font-weight: 570;
-  flex: 0 0 max-content;
-}
-
-.brandList img {
-  display: block;
-  width: auto;
-  max-width: 130px;
-  height: 24px;
-  object-fit: contain;
-  opacity: 0.78;
-}
-
-.brandList img:nth-child(4) {
-  max-width: 190px;
-  height: 28px;
-}
-
-.brandList img:nth-child(5) {
-  max-width: 170px;
-  height: 28px;
-}
-
-.brandList img:nth-child(3) {
-  max-width: 105px;
-  height: 20px;
-}
-
-.brandList img:nth-child(1),
-.brandList img:nth-child(5) {
-  margin-inline: 28px;
-}
-
-@keyframes brandCloudDrift {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 .carousel {
   position: relative;
 }
@@ -835,11 +762,6 @@
   .primaryButton,
   .secondaryButton {
     width: 100%;
-  }
-
-  .brandList {
-    gap: 12px 18px;
-    font-size: 13px;
   }
 
   .projectMedia {

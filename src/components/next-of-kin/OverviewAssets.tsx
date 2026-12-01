@@ -47,6 +47,25 @@ const categories: AssetCategory[] = [
   "Other",
 ];
 
+const categoryAxisLabels: Record<AssetCategory, string> = {
+  "Cash and savings": "Cash",
+  Investments: "Invest.",
+  Retirement: "Retire.",
+  "Insurance and cover": "Cover",
+  Property: "Property",
+  "Business interests": "Business",
+  "Vehicles and valuables": "Vehicles",
+  "Digital assets": "Digital",
+  Other: "Other",
+};
+
+function compactZAR(value: number) {
+  const compact = (amount: number) => (Number.isInteger(amount) ? String(amount) : amount.toFixed(1).replace(".", ","));
+  if (Math.abs(value) >= 1_000_000) return `R ${compact(value / 1_000_000)}M`;
+  if (Math.abs(value) >= 1_000) return `R ${compact(value / 1_000)}K`;
+  return `R ${value}`;
+}
+
 function attentionCopy(asset: Asset) {
   if (asset.status === "Expiring soon") return "Replace an expiring document";
   if (asset.beneficiaryStatus === "Missing") return "Record beneficiary guidance";
@@ -120,7 +139,7 @@ export function OverviewScreen() {
             </Progress>
             <p className="type-body-sm text-text-2">Readiness reflects whether values, supporting records and family guidance have been reviewed.</p>
           </PanelBody>
-          <PanelFooter><Button render={<Link href="/tasks" />} variant="secondary">Review tasks</Button></PanelFooter>
+          <PanelFooter className="mt-auto"><Button render={<Link href="/tasks" />} variant="secondary">Review tasks</Button></PanelFooter>
         </Panel>
 
         <Panel>
@@ -137,7 +156,7 @@ export function OverviewScreen() {
               <VaultStatusBadge status="Pending" />
             </Item>
           </PanelBody>
-          <PanelFooter><Button render={<Link href="/trusted-people" />} variant="secondary">Manage access</Button></PanelFooter>
+          <PanelFooter className="mt-auto"><Button render={<Link href="/trusted-people" />} variant="secondary">Manage access</Button></PanelFooter>
         </Panel>
       </div>
 
@@ -156,7 +175,7 @@ export function OverviewScreen() {
               </Item>
             ))}
           </PanelBody>
-          <PanelFooter><Button render={<Link href="/assets" />} variant="secondary">View all assets</Button></PanelFooter>
+          <PanelFooter className="mt-auto"><Button render={<Link href="/assets" />} variant="secondary">View all assets</Button></PanelFooter>
         </Panel>
 
         <Chart
@@ -166,8 +185,13 @@ export function OverviewScreen() {
           title={<span className="flex items-center gap-2"><ChartBarIcon aria-hidden="true" className="size-4 shrink-0" /><span className="truncate">Recorded value by category</span></span>}
           data={allocation}
           xKey="category"
-          config={{ value: { label: "Recorded value" } }}
+          series={["value"]}
+          xAxisFormat={(value) => categoryAxisLabels[value as AssetCategory]}
+          xLabelMin={56}
+          config={{ value: { label: "Recorded value" }, category: { label: "Category" } }}
+          fill={0.54}
           height={260}
+          valueFormat={compactZAR}
         />
       </div>
     </VaultPage>

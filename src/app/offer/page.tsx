@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import type { SVGProps } from "react";
 import {
   EnvelopeIcon,
   UserIcon,
 } from "@heroicons/react/24/solid";
 import { ProjectCard } from "@/components/ProjectCard";
+import { LogoTicker } from "@/components/LogoTicker";
 import { projects, type Project } from "@/lib/data";
 import { CalEmbed } from "./CalEmbed";
 import { LiquidMetalIcon, type LiquidMetalIconName } from "./LiquidMetalIcon";
@@ -220,27 +220,7 @@ export default function OfferPage() {
             </a>
           </div>
 
-          <div className={styles.brandProof}>
-            <p className={styles.brandProofLabel}>A few brands I’ve worked with</p>
-            <div className={styles.brandCloud} aria-label="Selected clients">
-              <div className={styles.brandTrack}>
-                <div className={styles.brandList}>
-                <Image src="/logos/trace.png" alt="Trace" width={130} height={24} />
-                <Image src="/logos/spectator.png" alt="The Spectator" width={130} height={24} />
-                <Image src="/logos/unherd.png" alt="UnHerd" width={130} height={24} />
-                <Image src="/logos/johnnie-walker.png" alt="Johnnie Walker" width={130} height={24} />
-                <Image src="/logos/absa.png" alt="Absa" width={130} height={24} />
-                </div>
-                <div className={styles.brandList} aria-hidden="true">
-                <Image src="/logos/trace.png" alt="" width={130} height={24} />
-                <Image src="/logos/spectator.png" alt="" width={130} height={24} />
-                <Image src="/logos/unherd.png" alt="" width={130} height={24} />
-                <Image src="/logos/johnnie-walker.png" alt="" width={130} height={24} />
-                <Image src="/logos/absa.png" alt="" width={130} height={24} />
-                </div>
-              </div>
-            </div>
-          </div>
+          <LogoTicker />
         </section>
 
         <section aria-label="Selected work">

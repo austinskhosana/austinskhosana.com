@@ -28,6 +28,10 @@ body {
   color: var(--foreground);
 }
 
+.portfolio-root {
+  font-size: 15px;
+}
+
 ::selection {
   background: var(--foreground);
   color: var(--background);
