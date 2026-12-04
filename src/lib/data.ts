@@ -184,7 +184,6 @@ const projectEntries: Project[] = [
   {
     slug: "the-scene",
     title: "The Scene",
-    hiddenFromHome: true,
     description:
       "Building a playable argument for human participation on the internet.",
     tags: ["Product Design", "Design Engineering", "Open Source"],
@@ -276,14 +275,7 @@ const projectEntries: Project[] = [
           "While thinking about that identity, I kept returning to [dead internet theory](https://en.wikipedia.org/wiki/Dead_Internet_theory): not as a proven description of the internet, but as a useful cultural reference for the growing presence of synthetic content, automated engagement, and bots interacting with bots.",
         ],
         tightImages: true,
-        sideBySideImages: true,
         images: [
-          {
-            src: "/images/the-scene-world-building-magazine-cutout.png",
-            alt: "The Scene world-building magazine spread connecting dead internet theory with the project's human participation message",
-            width: 1536,
-            height: 1024,
-          },
           {
             src: "/images/the-scene-world-building-poster-cutout.png",
             alt: "The Scene poster reading Don't Be a Bot with the game's central character and lime visual system",
@@ -1504,6 +1496,8 @@ const projectEntries: Project[] = [
 ];
 
 export const projects: Project[] = [...projectEntries].sort((a, b) => {
+  if (a.slug === "the-scene") return 1;
+  if (b.slug === "the-scene") return -1;
   if (a.slug === "comments-moderation") return -1;
   if (b.slug === "comments-moderation") return 1;
   if (a.slug === "absa-case-management") return -1;
@@ -1514,8 +1508,6 @@ export const projects: Project[] = [...projectEntries].sort((a, b) => {
   if (b.slug === "thespectator") return 1;
   if (a.slug === "creatorshop") return -1;
   if (b.slug === "creatorshop") return 1;
-  if (a.slug === "the-scene") return -1;
-  if (b.slug === "the-scene") return 1;
   if (a.slug === "thespectator-layout-exploration") return -1;
   if (b.slug === "thespectator-layout-exploration") return 1;
   return 0;
