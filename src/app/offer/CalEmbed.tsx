@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+const CAL_ORIGIN = "https://app.eu.cal.com";
+
 type CalQueue = unknown[];
 type CalApi = {
   (...args: unknown[]): void;
@@ -41,7 +43,7 @@ export function CalEmbed({ className = "" }: CalEmbedProps) {
           cal.ns = {};
           cal.q = cal.q ?? [];
           const script = documentRef.createElement("script");
-          script.src = "https://app.cal.eu/embed/embed.js";
+          script.src = `${CAL_ORIGIN}/embed/embed.js`;
           script.async = true;
           documentRef.head.appendChild(script);
           cal.loaded = true;
@@ -72,7 +74,7 @@ export function CalEmbed({ className = "" }: CalEmbedProps) {
     }
 
     const cal = windowWithCal.Cal;
-    cal("init", "15min", { origin: "https://app.cal.eu" });
+    cal("init", "15min", { origin: CAL_ORIGIN });
     cal.ns?.["15min"]?.("inline", {
       elementOrSelector: "#my-cal-inline-15min",
       config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },

@@ -2,7 +2,7 @@
   width: 100%;
   min-width: 0;
   max-width: 620px;
-  margin-top: 52px;
+  margin-top: var(--logo-ticker-top-space, 52px);
   text-align: center;
 }
 
@@ -29,7 +29,7 @@
   width: max-content;
   align-items: center;
   gap: 54px;
-  margin-top: 15px;
+  margin-top: var(--logo-ticker-label-gap, 15px);
   color: #363636;
   font-size: 15px;
   font-weight: 570;

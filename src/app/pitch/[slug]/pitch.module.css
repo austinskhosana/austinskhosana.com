@@ -506,6 +506,15 @@
   gap: clamp(34px, 4vw, 64px);
 }
 
+.brandsComposition {
+  --logo-ticker-top-space: 0px;
+  --logo-ticker-label-gap: 20px;
+  display: grid;
+  min-width: 0;
+  align-self: center;
+  justify-items: center;
+}
+
 .whyTitle {
   margin: 0;
   color: var(--deck-ink);
@@ -901,6 +910,10 @@
   transform: translate(-50%, -50%);
 }
 
+.sectionTitleThread {
+  align-items: center;
+}
+
 .messageBubble {
   position: relative;
   max-width: min(680px, 100%);
@@ -912,6 +925,12 @@
   letter-spacing: -0.025em;
   line-height: 1.18;
   text-wrap: pretty;
+}
+
+.sectionTitleThread .messageBubble {
+  max-width: 100%;
+  text-align: start;
+  text-wrap: balance;
 }
 
 .messageBubbleAttribution {
@@ -1135,6 +1154,11 @@
   text-transform: uppercase;
 }
 
+.workingSlide > .slideFooter,
+.blankSlide > .slideFooter {
+  grid-row: 2;
+}
+
 .documentTitle {
   justify-self: start;
   color: var(--deck-muted);
@@ -1223,6 +1247,7 @@
     min-height: 280px;
     border-radius: 18px;
     padding: 14px;
+    padding-inline: clamp(8px, 2.5vw, 14px);
   }
 
   .whyIconStage {
@@ -1236,6 +1261,7 @@
 
   .whyCardTitle {
     font-size: clamp(14px, 3.6vw, 20px);
+    overflow-wrap: anywhere;
   }
 
   .whyCardBody {
@@ -1290,27 +1316,33 @@
   }
 
   .startCanvas {
-    min-height: 360px;
-    gap: 10px;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .startNote {
-    width: 100%;
-    min-height: 190px;
+    display: grid;
+    min-height: 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 12px;
     padding: 12px;
   }
 
   .startNoteNumber {
-    margin-bottom: 10px;
+    grid-row: span 2;
+    margin: 0;
     font-size: 22px;
   }
 
   .startNoteTitle {
+    margin: 0;
     font-size: 14px;
   }
 
   .startNoteBody {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .workingSelectionLabel {
@@ -1336,6 +1368,25 @@
   .workingNoteBody {
     font-size: clamp(11px, 3vw, 15px);
     line-height: 1.2;
+  }
+
+  .auditSelectionFrame .workingNotes {
+    grid-template-columns: 1fr;
+  }
+
+  .auditSelectionFrame .workingNote {
+    min-height: auto;
+    gap: 8px;
+  }
+
+  .auditSelectionFrame .workingNoteHeader {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .auditSelectionFrame .workingNoteBody {
+    font-size: clamp(13px, 3.3vw, 16px);
+    line-height: 1.25;
   }
 
   .messageThread {
@@ -1374,6 +1425,10 @@
     width: 100%;
     font-size: clamp(22px, 6.2vw, 38px);
     line-height: 1;
+  }
+
+  .coverTitle > span {
+    white-space: normal;
   }
 
   .folderCluster {

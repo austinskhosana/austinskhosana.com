@@ -9,10 +9,14 @@ const logos = [
   { src: "/logos/absa.png", alt: "Absa" },
 ];
 
-export function LogoTicker() {
+export function LogoTicker({
+  label = "A few brands I’ve worked with",
+}: {
+  label?: string;
+}) {
   return (
     <div className={styles.brandProof}>
-      <p className={styles.brandProofLabel}>A few brands I’ve worked with</p>
+      <p className={styles.brandProofLabel}>{label}</p>
       <div className={styles.brandCloud} aria-label="Selected clients">
         <div className={styles.brandTrack}>
           <div className={styles.brandList}>

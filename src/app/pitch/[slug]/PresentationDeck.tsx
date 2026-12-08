@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { LogoTicker } from "@/components/LogoTicker";
 import { SelectedText } from "@/components/SelectedText";
 import { SelectedWaterArtwork } from "@/components/SelectedWaterArtwork";
 import {
@@ -315,6 +316,8 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
   const stackPageClassName = [
     styles.stackPage,
     slide.type === "blank" ||
+    slide.type === "sectionTitle" ||
+    slide.type === "brands" ||
     slide.type === "why" ||
     slide.type === "caseStudy" ||
     slide.type === "closing"
@@ -490,11 +493,24 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
                 role="list"
                 aria-label="A short introduction from Austin"
               >
-                <MessageBubble message="Hi im Austin!" variant="sent" />
+                <MessageBubble message="Hi, I’m Austin!" variant="sent" />
                 <MessageBubble
-                  message="This brand audit covers Brand messaging Web design, First-time experience Growth and SEO"
+                  message="This brand audit covers brand messaging, web design, first-time experience, growth, and SEO."
                   variant="sent"
                 />
+              </div>
+              {renderSlideFooter()}
+            </section>
+          )}
+
+          {slide.type === "sectionTitle" && (
+            <section className={styles.blankSlide} aria-label={slide.label}>
+              <div
+                className={`${styles.messageThread} ${styles.sectionTitleThread}`}
+                role="list"
+                aria-label="Section title"
+              >
+                <MessageBubble message={slide.label} variant="sent" />
               </div>
               {renderSlideFooter()}
             </section>
@@ -505,7 +521,13 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
               className={styles.workingSlide}
               aria-labelledby="working-slide-title"
             >
-              <div className={styles.workingSelectionFrame}>
+              <div
+                className={
+                  slide.layout === "audit"
+                    ? `${styles.workingSelectionFrame} ${styles.auditSelectionFrame}`
+                    : styles.workingSelectionFrame
+                }
+              >
                 <h1
                   id="working-slide-title"
                   className={styles.visuallyHidden}
@@ -535,7 +557,9 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
                 <div
                   className={styles.workingNotes}
                   role="list"
-                  aria-label="What is already working"
+                  aria-label={
+                    slide.layout === "audit" ? "Audit findings" : "What is already working"
+                  }
                 >
                   {slide.items.map((item, index) => (
                     <article
@@ -665,6 +689,15 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
                 <StartComposition items={slide.items} />
               </div>
 
+              {renderSlideFooter()}
+            </section>
+          )}
+
+          {slide.type === "brands" && (
+            <section className={styles.blankSlide} aria-label={slide.title}>
+              <div className={styles.brandsComposition}>
+                <LogoTicker label={slide.title} />
+              </div>
               {renderSlideFooter()}
             </section>
           )}

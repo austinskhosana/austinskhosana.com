@@ -1,3 +1,5 @@
+import { moonshineAudit } from "./pitches/moonshine";
+
 export interface CoverSlide {
   type: "cover";
   title: string;
@@ -10,6 +12,16 @@ export interface BlankSlide {
   label: string;
 }
 
+export interface SectionTitleSlide {
+  type: "sectionTitle";
+  label: string;
+}
+
+export interface BrandsSlide {
+  type: "brands";
+  title: string;
+}
+
 export interface WorkingSlideItem {
   eyebrow: string;
   body: string;
@@ -19,6 +31,7 @@ export interface WorkingSlide {
   type: "working";
   label: string;
   items: [WorkingSlideItem, WorkingSlideItem, WorkingSlideItem];
+  layout?: "audit";
 }
 
 export interface MessagingSlideCard {
@@ -80,6 +93,8 @@ export interface ClosingSlide {
 export type PitchSlide =
   | CoverSlide
   | BlankSlide
+  | SectionTitleSlide
+  | BrandsSlide
   | WorkingSlide
   | MessagingSlide
   | StartSlide
@@ -107,8 +122,84 @@ export interface PitchConfig {
   slides: PitchSlide[];
 }
 
-export const pitchClients: Record<string, PitchConfig> = {
-  nuanced: {
+export type AuditPitchContent = Pick<
+  PitchConfig,
+  "slug" | "companyName" | "displayDate" | "isoDate"
+> & {
+  sections: {
+    title: string;
+    finding: Omit<WorkingSlide, "type" | "layout">;
+  }[];
+  startingPoints: StartSlide["items"];
+};
+
+const introduction: BlankSlide = { type: "blank", label: "Slide 2" };
+
+const results: WhySlide = {
+  type: "why",
+  title: "Here are some results",
+  items: [
+    {
+      icon: "opportunities",
+      title: "4x more leads",
+      body: "From testing and improving web pages at Eventagrate.",
+    },
+    {
+      icon: "pricing",
+      title: "Record subscriptions",
+      body: "Led UI/UX on The Spectator’s redesign, its highest subscriber level in 198 years.",
+    },
+    {
+      icon: "queue",
+      title: "Design to code",
+      body: "I design in Figma and build in React, so ideas ship faster.",
+    },
+  ],
+};
+
+const spectatorCaseStudy: CaseStudySlide = {
+  type: "caseStudy",
+  label: "The Spectator case study",
+  messages: [
+    {
+      message: "At CoEditor, I led UI/UX design for The Spectator’s website redesign.",
+      variant: "sent",
+    },
+    {
+      message: "That included the subscription experience readers use.",
+      variant: "sent",
+    },
+    {
+      message: "I also led the CRM product used to manage those subscriptions.",
+      variant: "sent",
+    },
+    {
+      message: "From talking to customers through to ready-to-build prototypes.",
+      variant: "sent",
+    },
+    {
+      message: "“From the moment our subscriptions platform was launched, the trajectories of all our publications turned around.”",
+      attribution: "Freddie Sayers, CEO and Publisher of The Spectator",
+      variant: "received",
+    },
+    {
+      message: "Read the article ↗",
+      href: "https://spectator.com/article/the-spectators-record-subscriber-numbers",
+      variant: "sent",
+    },
+  ],
+};
+
+function closingSlide(companyName: string): ClosingSlide {
+  return {
+    type: "closing",
+    label: "Let’s build together",
+    title: "Let’s build together.",
+    body: `An ongoing monthly partnership across brand, web and growth, starting with ${companyName}’s homepage. Product design support can follow a strategy call.`,
+  };
+}
+
+const nuancedPitch: PitchConfig = {
     slug: "nuanced",
     companyName: "Nuanced",
     documentTitle: "Nuanced brand and digital audit",
@@ -142,10 +233,7 @@ export const pitchClients: Record<string, PitchConfig> = {
         ],
         highlightText: "brand and digital audit",
       },
-      {
-        type: "blank",
-        label: "Slide 2",
-      },
+      introduction,
       {
         type: "working",
         label: "What’s already working",
@@ -207,74 +295,58 @@ export const pitchClients: Record<string, PitchConfig> = {
           },
         ],
       },
-      {
-        type: "why",
-        title: "Why work with me",
-        items: [
-          {
-            icon: "opportunities",
-            title: "4x more leads",
-            body: "From testing and improving web pages at Eventagrate.",
-          },
-          {
-            icon: "pricing",
-            title: "Record subscriptions",
-            body: "Led UI/UX on The Spectator’s redesign, its highest subscriber level in 198 years.",
-          },
-          {
-            icon: "queue",
-            title: "Design to code",
-            body: "I design in Figma and build in React, so ideas ship faster.",
-          },
-        ],
-      },
-      {
-        type: "caseStudy",
-        label: "The Spectator case study",
-        messages: [
-          {
-            message:
-              "At CoEditor, I led UI/UX design for The Spectator’s website redesign.",
-            variant: "sent",
-          },
-          {
-            message:
-              "That included the subscription experience readers use.",
-            variant: "sent",
-          },
-          {
-            message:
-              "I also led the CRM product used to manage those subscriptions.",
-            variant: "sent",
-          },
-          {
-            message:
-              "From talking to customers through to ready-to-build prototypes.",
-            variant: "sent",
-          },
-          {
-            message:
-              "“From the moment our subscriptions platform was launched, the trajectories of all our publications turned around.”",
-            attribution:
-              "Freddie Sayers, CEO and Publisher of The Spectator",
-            variant: "received",
-          },
-          {
-            message: "Read the article ↗",
-            href: "https://spectator.com/article/the-spectators-record-subscriber-numbers",
-            variant: "sent",
-          },
-        ],
-      },
-      {
-        type: "closing",
-      label: "Let’s build together",
-      title: "Let’s build together.",
-      body:
-        "An ongoing monthly partnership across brand, web and growth, starting with Nuanced’s homepage. Product design support can follow a strategy call.",
-    },
+      { ...results, title: "Why work with me" },
+      spectatorCaseStudy,
+      closingSlide("Nuanced"),
     ],
-  },
+};
+
+export function createAuditPitch({
+  slug,
+  companyName,
+  displayDate,
+  isoDate,
+  sections,
+  startingPoints,
+}: AuditPitchContent): PitchConfig {
+  const slides: PitchSlide[] = [
+    {
+      type: "cover",
+      title: `A brand and digital audit for ${companyName} by Austin Skhosana.`,
+      titleLines: ["A brand and digital audit for", `${companyName} by Austin Skhosana.`],
+      highlightText: "brand and digital audit",
+    },
+    introduction,
+    ...sections.flatMap<PitchSlide>(({ title, finding }) => [
+      { type: "sectionTitle", label: title },
+      { type: "working", layout: "audit", ...finding },
+    ]),
+    { type: "start", label: "Where we’d start", items: startingPoints },
+    { type: "sectionTitle", label: "Okay, why should you work with me?" },
+    { type: "brands", title: "Brands I’ve worked with" },
+    results,
+    spectatorCaseStudy,
+    closingSlide(companyName),
+  ];
+
+  return {
+    slug,
+    companyName,
+    documentTitle: `${companyName} brand and digital audit`,
+    pageTitle: `${companyName} Brand and Digital Audit`,
+    metaDescription: `A tailored brand and digital audit for ${companyName} by Austin Skhosana.`,
+    displayDate,
+    isoDate,
+    totalSlides: slides.length,
+    documentSummary: `A structured review of ${companyName}’s brand, website and digital experience.`,
+    widgets: nuancedPitch.widgets,
+    slides,
+  };
+}
+
+export const pitchClients: Record<string, PitchConfig> = {
+  nuanced: nuancedPitch,
+  moonshine: createAuditPitch(moonshineAudit),
 };
 
 export function getPitchConfig(slug: string): PitchConfig | undefined {
