@@ -117,6 +117,7 @@ export interface PitchConfig {
   metaDescription: string;
   displayDate: string;
   isoDate: string;
+  coverAdvanceHint?: string;
   totalSlides: number;
   documentSummary: string;
   widgets: PitchWidget[];
@@ -125,7 +126,7 @@ export interface PitchConfig {
 
 export type AuditPitchContent = Pick<
   PitchConfig,
-  "slug" | "companyName" | "displayDate" | "isoDate"
+  "slug" | "companyName" | "displayDate" | "isoDate" | "coverAdvanceHint"
 > & {
   sections: {
     title: string;
@@ -307,6 +308,7 @@ export function createAuditPitch({
   companyName,
   displayDate,
   isoDate,
+  coverAdvanceHint,
   sections,
   startingPoints,
 }: AuditPitchContent): PitchConfig {
@@ -338,6 +340,7 @@ export function createAuditPitch({
     metaDescription: `A tailored brand and digital audit for ${companyName} by Austin Skhosana.`,
     displayDate,
     isoDate,
+    coverAdvanceHint,
     totalSlides: slides.length,
     documentSummary: `A structured review of ${companyName}’s brand, website and digital experience.`,
     widgets: nuancedPitch.widgets,

@@ -340,14 +340,19 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
     <footer className={styles.slideFooter}>
       <p className={styles.documentTitle}>{config.documentTitle}</p>
       <time dateTime={config.isoDate}>{config.displayDate}</time>
-      <p
-        className={styles.slideCounter}
-        aria-label={`Slide ${activeSlide + 1} of ${config.totalSlides}`}
-        aria-live="polite"
-      >
-        {String(activeSlide + 1).padStart(2, "0")} /{" "}
-        {String(config.totalSlides).padStart(2, "0")}
-      </p>
+      <div className={styles.slideProgress}>
+        {slide.type === "cover" && config.coverAdvanceHint && (
+          <p className={styles.advanceHint}>{config.coverAdvanceHint}</p>
+        )}
+        <p
+          className={styles.slideCounter}
+          aria-label={`Slide ${activeSlide + 1} of ${config.totalSlides}`}
+          aria-live="polite"
+        >
+          {String(activeSlide + 1).padStart(2, "0")} /{" "}
+          {String(config.totalSlides).padStart(2, "0")}
+        </p>
+      </div>
     </footer>
   );
 
