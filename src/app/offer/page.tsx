@@ -294,7 +294,7 @@ export default function OfferPage() {
           <div className={styles.pricingCard}>
             <p className={styles.pricingLabel}>Monthly subscription</p>
             <p className={styles.price}>
-              $2,500 <span>/ month</span>
+              $3,000 <span>/ month</span>
             </p>
             <div className={styles.priceRule} />
             <ul className={styles.featureList}>
