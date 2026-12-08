@@ -1,4 +1,5 @@
 import { moonshineAudit } from "./pitches/moonshine";
+import { vayaAudit } from "./pitches/vaya";
 
 export interface CoverSlide {
   type: "cover";
@@ -347,6 +348,7 @@ export function createAuditPitch({
 export const pitchClients: Record<string, PitchConfig> = {
   nuanced: nuancedPitch,
   moonshine: createAuditPitch(moonshineAudit),
+  vaya: createAuditPitch(vayaAudit),
 };
 
 export function getPitchConfig(slug: string): PitchConfig | undefined {
