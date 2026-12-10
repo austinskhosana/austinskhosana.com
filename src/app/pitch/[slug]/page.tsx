@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { OfferWorkCarousel } from "@/app/offer/OfferWorkCarousel";
 import { getPitchConfig, getAllPitchSlugs } from "@/lib/pitch-data";
 import { PresentationDeck } from "./PresentationDeck";
 
@@ -36,5 +37,5 @@ export default async function PitchPage({ params }: Props) {
     notFound();
   }
 
-  return <PresentationDeck config={config} />;
+  return <PresentationDeck config={config} workCarousel={<OfferWorkCarousel />} />;
 }

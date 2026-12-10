@@ -1,4 +1,12 @@
+import { afternoonAudit } from "./pitches/afternoon";
+import { candleAudit } from "./pitches/candle";
+import { archiLabsAudit } from "./pitches/archilabs";
+import { collectWiseAudit } from "./pitches/collectwise";
+import { healthSparkAudit } from "./pitches/healthspark";
+import { futureClinicAudit } from "./pitches/futureclinic";
 import { moonshineAudit } from "./pitches/moonshine";
+import { permitPortalAudit } from "./pitches/permitportal";
+import { relvyAudit } from "./pitches/relvy";
 import { vayaAudit } from "./pitches/vaya";
 import { vespperAudit } from "./pitches/vespper";
 
@@ -22,6 +30,11 @@ export interface SectionTitleSlide {
 export interface BrandsSlide {
   type: "brands";
   title: string;
+}
+
+export interface ProjectsSlide {
+  type: "projects";
+  label: string;
 }
 
 export interface WorkingSlideItem {
@@ -97,6 +110,7 @@ export type PitchSlide =
   | BlankSlide
   | SectionTitleSlide
   | BrandsSlide
+  | ProjectsSlide
   | WorkingSlide
   | MessagingSlide
   | StartSlide
@@ -137,6 +151,11 @@ export type AuditPitchContent = Pick<
 };
 
 const introduction: BlankSlide = { type: "blank", label: "Slide 2" };
+
+const selectedWorkSlides: [SectionTitleSlide, ProjectsSlide] = [
+  { type: "sectionTitle", label: "have a look at some of my work" },
+  { type: "projects", label: "Selected work" },
+];
 
 const results: WhySlide = {
   type: "why",
@@ -211,7 +230,7 @@ const nuancedPitch: PitchConfig = {
       "A tailored brand and digital audit for Nuanced by Austin Skhosana.",
     displayDate: "Nov 22, 2026",
     isoDate: "2026-11-22",
-    totalSlides: 8,
+    totalSlides: 10,
     documentSummary:
       "A structured review of Nuanced’s brand, website and digital experience.",
     widgets: [
@@ -298,6 +317,7 @@ const nuancedPitch: PitchConfig = {
           },
         ],
       },
+      ...selectedWorkSlides,
       { ...results, title: "Why work with me" },
       spectatorCaseStudy,
       closingSlide("Nuanced"),
@@ -328,6 +348,7 @@ export function createAuditPitch({
     { type: "start", label: "Where we’d start", items: startingPoints },
     { type: "sectionTitle", label: "Okay, why should you work with me?" },
     { type: "brands", title: "Brands I’ve worked with" },
+    ...selectedWorkSlides,
     results,
     spectatorCaseStudy,
     closingSlide(companyName),
@@ -351,7 +372,15 @@ export function createAuditPitch({
 
 export const pitchClients: Record<string, PitchConfig> = {
   nuanced: nuancedPitch,
+  archilabs: createAuditPitch(archiLabsAudit),
+  afternoon: createAuditPitch(afternoonAudit),
+  candle: createAuditPitch(candleAudit),
+  collectwise: createAuditPitch(collectWiseAudit),
+  healthspark: createAuditPitch(healthSparkAudit),
+  futureclinic: createAuditPitch(futureClinicAudit),
   moonshine: createAuditPitch(moonshineAudit),
+  permitportal: createAuditPitch(permitPortalAudit),
+  relvy: createAuditPitch(relvyAudit),
   vaya: createAuditPitch(vayaAudit),
   vespper: createAuditPitch(vespperAudit),
 };

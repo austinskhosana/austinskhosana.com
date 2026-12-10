@@ -169,7 +169,11 @@
 }
 
 .projectMedia {
-  height: clamp(440px, 50vw, 650px) !important;
+  --offer-project-media-height: clamp(440px, 50vw, 650px);
+  height: min(
+    var(--offer-project-media-height),
+    var(--offer-project-media-max-height, var(--offer-project-media-height))
+  ) !important;
   aspect-ratio: auto !important;
   border-radius: 24px;
 }
@@ -708,7 +712,7 @@
   }
 
   .projectMedia {
-    height: clamp(340px, 66vw, 520px) !important;
+    --offer-project-media-height: clamp(340px, 66vw, 520px);
   }
 
   .carouselButton {
@@ -765,7 +769,7 @@
   }
 
   .projectMedia {
-    height: 320px !important;
+    --offer-project-media-height: 320px;
   }
 
   .carouselButton {

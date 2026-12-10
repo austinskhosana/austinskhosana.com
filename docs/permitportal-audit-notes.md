@@ -1,0 +1,22 @@
+# PermitPortal audit notes
+
+Reviewed December 7, 2026. The deck groups the eight areas into four sections for a short email preview. Evidence comes from the public pages, rendered markup, and signed-out destinations. No forms were submitted.
+
+## Homepage positioning and visual identity
+
+- **Web design and brand identity.** The first screen pairs a warm neutral background and rust accents with satellite imagery and a field-report-style monitoring panel. The panel gives the design a visual language tied to land development that can carry the primary message. [Homepage](https://permitportalapp.com/)
+- **Brand messaging.** The headline leads with applied AI for land development and government affairs. The adjacent example flags a water agreement moving by ten weeks. The Schedule Monitoring section then connects an ordinance to the approval it affects, the revised groundbreaking date, and an analyst-reviewed recommendation. These are illustrative scenarios. The audit draws no conclusion about customer outcomes. [Homepage](https://permitportalapp.com/), [Schedule monitoring](https://permitportalapp.com/#monitoring)
+
+## First visit and conversion
+
+- **UX and first-time experience.** The hero’s analyst action redirects to the platform’s email and password sign-in screen. The homepage FAQ and closing section explain the one-site offer. The separate Request access page asks for information such as asset class and jurisdictions so the team can set up the workspace and arrange a walkthrough. [Homepage](https://permitportalapp.com/), [Analyst entry point](https://platform.permitportalapp.com/home?view=analyst&analystNew=1), [Request access](https://permitportalapp.com/request)
+- **Growth.** The demo buttons lead to the same Calendly event. The browser reached the Calendly URL, but the booking interface did not render during the check. Availability, completion, conversion, and acquisition data are outside the evidence. Instrumenting completed bookings is a recommendation. [Homepage](https://permitportalapp.com/), [Demo destination](https://calendly.com/permitportal/30min)
+
+## Product preview and front-end access
+
+- **Product design.** The illustrative portfolio shows a draft ordinance delaying the water agreement and moving groundbreaking from March to June. The analyst panel names supporting records, but the rendered source labels have no links or buttons. The authenticated analyst, project setup, and real data quality were outside scope. [Portfolio and analyst example](https://permitportalapp.com/#portfolio), [Platform sign-in](https://platform.permitportalapp.com/login)
+- **Front-end development.** The coverage copy directs visitors to hover a country for details. The map exposes an overall accessible description, and its rendered section exposes no focusable country controls. The separate data-engine SVG has focusable nodes with individual labels. The recommendation applies to the coverage map and to the proposed sample sources. This was a targeted markup check, with no performance benchmark or full accessibility audit. [Coverage map](https://permitportalapp.com/#coverage), [Data engine](https://permitportalapp.com/#data)
+
+## Organic discovery
+
+- **Search engine optimisation.** The homepage has a descriptive title, meta description and canonical. The public robots file points to a sitemap that lists Approval Paths, Site Selection and Solutions. The homepage’s main product navigation jumps to anchors. Solutions is linked from the homepage footer and leads to dedicated pages for site selection and permit management. The reference library also includes a jurisdiction index with a public Phoenix report. Recommendations concern internal links and measurement. Search Console, ranking, search volume and organic conversion data were unavailable. [Homepage](https://permitportalapp.com/), [Robots](https://permitportalapp.com/robots.txt), [Sitemap](https://permitportalapp.com/sitemap.xml), [Approval paths](https://permitportalapp.com/approval-paths), [Site selection](https://permitportalapp.com/site-selection), [Solutions](https://permitportalapp.com/solutions), [Permit managers](https://permitportalapp.com/solutions/permit-managers), [Site-selection methodology](https://permitportalapp.com/site-selection/how-it-works), [Jurisdictions](https://permitportalapp.com/jurisdictions), [Phoenix report](https://permitportalapp.com/jurisdictions/phoenix-az)

@@ -5,12 +5,10 @@ import {
   EnvelopeIcon,
   UserIcon,
 } from "@heroicons/react/24/solid";
-import { ProjectCard } from "@/components/ProjectCard";
 import { LogoTicker } from "@/components/LogoTicker";
-import { projects, type Project } from "@/lib/data";
 import { CalEmbed } from "./CalEmbed";
 import { LiquidMetalIcon, type LiquidMetalIconName } from "./LiquidMetalIcon";
-import { OfferCarousel } from "./OfferCarousel";
+import { OfferWorkCarousel } from "./OfferWorkCarousel";
 import { TestimonialCarousel } from "./TestimonialCarousel";
 import styles from "./offer.module.css";
 
@@ -19,57 +17,6 @@ export const metadata: Metadata = {
   description:
     "Senior product design support for funded teams, without the full-time hiring overhead.",
 };
-
-const featuredProjects = projects.filter((project) => !project.hiddenFromHome);
-
-const leadingCarouselSlugs = [
-  "creatorshop",
-  "creatorshop-webgpu-agents",
-  "creatorshop-waitlist-car",
-];
-
-const leadingCarouselProjects = leadingCarouselSlugs.flatMap((slug) => {
-  const project = featuredProjects.find((item) => item.slug === slug);
-  return project ? [project] : [];
-});
-
-const leadingCarouselSlugSet = new Set(
-  leadingCarouselProjects.map((project) => project.slug),
-);
-
-const nimbusCarouselProject: Project = {
-  slug: "nimbus",
-  title: "Nimbus",
-  comingSoon: true,
-  description:
-    "A logo for a ticketing system for AI-powered workflows, a software factory.",
-  tags: ["Brand Identity", "AI Systems"],
-  role: "Product Designer, Self-led Exploration",
-  tools: "Figma, Claude Code, Codex",
-  image: "/images/nimbus-logo.png",
-  imageAlt: "Nimbus blue cloud logo with a central four-point star",
-  imageWidth: 1440,
-  imageHeight: 1440,
-  coverImageScale: 0.22,
-  sections: [],
-};
-
-const remainingCarouselProjects = featuredProjects.filter(
-  (project) => !leadingCarouselSlugSet.has(project.slug),
-);
-const spectatorProject = remainingCarouselProjects.find(
-  (project) => project.slug === "thespectator",
-);
-const remainingWithoutSpectator = remainingCarouselProjects.filter(
-  (project) => project.slug !== "thespectator",
-);
-
-const carouselProjects = [
-  ...leadingCarouselProjects,
-  nimbusCarouselProject,
-  ...(spectatorProject ? [spectatorProject] : []),
-  ...remainingWithoutSpectator,
-];
 
 function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -224,20 +171,7 @@ export default function OfferPage() {
         </section>
 
         <section aria-label="Selected work">
-          <OfferCarousel>
-            {carouselProjects.map((project, index) => (
-              <div
-                className={styles.projectSlide}
-                key={`${project.slug}-${index}`}
-                data-carousel-slide
-              >
-                <ProjectCard
-                  project={project}
-                  mediaClassName={styles.projectMedia}
-                />
-              </div>
-            ))}
-          </OfferCarousel>
+          <OfferWorkCarousel />
         </section>
 
         <section className={`${styles.section} ${styles.shell}`}>

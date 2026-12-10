@@ -1,6 +1,6 @@
 # Vespper audit notes
 
-Reviewed 9 December 2026. The 20-slide deck uses the November Vespper Brand & Digital Audit PDF as the copy and structure reference for the six audit sections and three priorities. Product design is covered through the public examples and first-time experience. Front-end development is covered through the pricing handoff and the targeted keyboard check below. The homepage and its code tabs were sampled at 1280 and 390 px. Account creation, billing, API calls, signed-in onboarding, Word interaction, field performance and private analytics were outside the review.
+Reviewed 9 December 2026. The 22-slide deck uses the November Vespper Brand & Digital Audit PDF as the copy and structure reference for the six audit sections and three priorities. Product design is covered through the public examples and first-time experience. Front-end development is covered through the pricing handoff and the targeted keyboard check below. The homepage and its code tabs were sampled at 1280 and 390 px. Account creation, billing, API calls, signed-in onboarding, Word interaction, field performance and private analytics were outside the review.
 
 ## What Vespper shows up front
 

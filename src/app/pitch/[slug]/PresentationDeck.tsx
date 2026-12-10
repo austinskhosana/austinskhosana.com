@@ -10,6 +10,7 @@ import {
   useState,
   type AnimationEvent as ReactAnimationEvent,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { CalEmbed } from "@/app/offer/CalEmbed";
 import { LiquidMetalIcon } from "@/app/offer/LiquidMetalIcon";
@@ -34,6 +35,7 @@ const FOLDER_LABELS = [
 
 interface PresentationDeckProps {
   config: PitchConfig;
+  workCarousel: ReactNode;
 }
 
 interface MessageBubbleProps {
@@ -117,7 +119,7 @@ function StartComposition({ items }: StartCompositionProps) {
   );
 }
 
-export function PresentationDeck({ config }: PresentationDeckProps) {
+export function PresentationDeck({ config, workCarousel }: PresentationDeckProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [pendingSlide, setPendingSlide] = useState<number | null>(null);
   const [transitionPhase, setTransitionPhase] =
@@ -197,6 +199,16 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+
+      if (
+        event.key === " " &&
+        event.target instanceof Element &&
+        event.target.closest("[data-pitch-projects] button")
+      ) {
+        return;
+      }
+
       if (
         event.key === "ArrowRight" ||
         event.key === "ArrowDown" ||
@@ -240,6 +252,21 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
         Math.abs(event.deltaY) < 12
       ) {
         return;
+      }
+
+      const projectsRegion =
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>("[data-pitch-projects]")
+          : null;
+
+      if (projectsRegion) {
+        const { scrollTop, scrollHeight, clientHeight } = projectsRegion;
+        const canScroll =
+          event.deltaY > 0
+            ? scrollTop + clientHeight < scrollHeight - 1
+            : scrollTop > 0;
+
+        if (canScroll) return;
       }
 
       event.preventDefault();
@@ -318,6 +345,7 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
     slide.type === "blank" ||
     slide.type === "sectionTitle" ||
     slide.type === "brands" ||
+    slide.type === "projects" ||
     slide.type === "why" ||
     slide.type === "caseStudy" ||
     slide.type === "closing"
@@ -702,6 +730,19 @@ export function PresentationDeck({ config }: PresentationDeckProps) {
             <section className={styles.blankSlide} aria-label={slide.title}>
               <div className={styles.brandsComposition}>
                 <LogoTicker label={slide.title} />
+              </div>
+              {renderSlideFooter()}
+            </section>
+          )}
+
+          {slide.type === "projects" && (
+            <section className={styles.projectsSlide} aria-label={slide.label}>
+              <div
+                className={styles.projectsComposition}
+                data-pitch-projects
+                onClick={(event) => event.stopPropagation()}
+              >
+                {workCarousel}
               </div>
               {renderSlideFooter()}
             </section>
