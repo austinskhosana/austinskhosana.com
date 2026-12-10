@@ -82,9 +82,10 @@ export function FloatingDock() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 bottom-10 z-50 flex justify-center">
+      <div className="floating-dock-container pointer-events-none fixed inset-y-0 left-2 z-50 flex items-center sm:left-6">
         <nav
-          className="pointer-events-auto flex items-end gap-1.5 rounded-full border border-white/70 bg-white/85 p-1.5 shadow-xl shadow-black/10 ring-1 ring-black/5 backdrop-blur-xl sm:gap-2 sm:p-2"
+          aria-label="Main navigation"
+          className="pointer-events-auto flex max-h-[calc(100dvh-1rem)] flex-col gap-1 rounded-full border border-white/70 bg-white/85 p-1 shadow-xl shadow-black/10 ring-1 ring-black/5 backdrop-blur-xl sm:gap-2 sm:p-2 [@media(max-height:390px)]:gap-1 [@media(max-height:390px)]:p-1 [@media(max-height:310px)]:overflow-y-auto"
           onPointerLeave={() => setHoveredIndex(null)}
         >
           {items.map((item, index) => {
@@ -96,20 +97,20 @@ export function FloatingDock() {
               hoveredIndex === null ? Number.POSITIVE_INFINITY : Math.abs(hoveredIndex - index);
             const dockMotionClass =
               hoverDistance === 0
-                ? "[--dock-scale:1.12] [--dock-y:-7px]"
+                ? "[--dock-scale:1.12] [--dock-x:7px]"
                 : hoverDistance === 1
-                  ? "[--dock-scale:1.045] [--dock-y:-2px]"
-                  : "[--dock-scale:1] [--dock-y:0px]";
+                  ? "[--dock-scale:1.045] [--dock-x:2px]"
+                  : "[--dock-scale:1] [--dock-x:0px]";
             const className = [
               dockMotionClass,
-              "flex h-11 w-11 items-center justify-center rounded-full border [transform:translate3d(0,var(--dock-y),0)_scale(var(--dock-scale))] transition-[transform,background-color,border-color,color,box-shadow] duration-[170ms] ease-[var(--ease-out)] will-change-transform active:[--dock-scale:0.97] active:[--dock-y:0px] motion-reduce:[--dock-scale:1] motion-reduce:[--dock-y:0px] motion-reduce:transition-colors motion-reduce:active:[--dock-scale:1] sm:h-[52px] sm:w-[52px]",
+              "flex size-11 items-center justify-center rounded-full border [transform:translate3d(var(--dock-x),0,0)_scale(var(--dock-scale))] transition-[transform,background-color,border-color,color,box-shadow] duration-[170ms] ease-[var(--ease-out)] will-change-transform focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground active:[--dock-scale:0.97] active:[--dock-x:0px] motion-reduce:[--dock-scale:1] motion-reduce:[--dock-x:0px] motion-reduce:transition-colors motion-reduce:active:[--dock-scale:1] sm:size-[52px] [@media(max-height:390px)]:size-11",
               "border-border bg-white text-muted shadow-sm shadow-black/5 [@media(hover:hover)_and_(pointer:fine)]:hover:border-border [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#f1f1f1] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md",
             ].join(" ");
 
             const tooltip = (
               <span
                 role="presentation"
-                className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 translate-y-1 rounded-md border border-border bg-white px-3 py-1.5 font-mono text-xs whitespace-nowrap text-foreground opacity-0 shadow-lg shadow-black/5 transition-[transform,opacity] duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-y-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:translate-y-0"
+                className="pointer-events-none absolute top-1/2 left-full ml-4 -translate-x-1 -translate-y-1/2 rounded-md border border-border bg-white px-3 py-1.5 font-mono text-xs whitespace-nowrap text-foreground opacity-0 shadow-lg shadow-black/5 transition-[transform,opacity] duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 motion-reduce:translate-x-0"
               >
                 {item.label}
               </span>

@@ -64,7 +64,9 @@ export function OfferCarousel({ children }: { children: ReactNode }) {
 
       rail.scrollTo({
         left: slide.offsetLeft - (rail.clientWidth - slide.offsetWidth) / 2,
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
       });
     },
     [getSlides],

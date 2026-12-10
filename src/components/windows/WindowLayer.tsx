@@ -65,7 +65,7 @@ export function WindowLayer() {
         })}
 
       {minimized.length > 0 && (
-        <div className="pointer-events-auto fixed bottom-32 left-6 z-50 flex max-w-[min(320px,calc(100vw-3rem))] flex-col gap-2">
+        <div className="pointer-events-auto fixed bottom-6 left-[var(--portfolio-nav-gutter)] z-50 flex max-w-[min(320px,calc(100vw-var(--portfolio-nav-gutter)-1.5rem))] flex-col gap-2">
           {minimized.map((w) => (
             <button
               key={w.key}

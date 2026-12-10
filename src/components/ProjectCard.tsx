@@ -99,7 +99,7 @@ export function ProjectCard({
         className={`grid grid-cols-1 items-start gap-4 px-2 sm:justify-between sm:px-4 ${
           hasTagLineBreak
             ? "sm:grid-cols-[max-content_minmax(0,420px)_max-content]"
-            : "sm:grid-cols-[max-content_minmax(320px,420px)_220px]"
+            : "sm:grid-cols-[max-content_minmax(0,420px)_minmax(0,220px)]"
         }`}
       >
         <h3 className="font-display text-lg leading-snug font-semibold tracking-tight">

@@ -1,4 +1,6 @@
-export function DockRefraction() {
+export function DockRefraction({ edge = "bottom" }: { edge?: "bottom" | "left" }) {
+  const isSideDock = edge === "left";
+
   return (
     <>
       <svg
@@ -9,15 +11,15 @@ export function DockRefraction() {
         <defs>
           <filter
             id="dock-refraction"
-            x="-12%"
-            y="-35%"
-            width="124%"
-            height="170%"
+            x={isSideDock ? "-35%" : "-12%"}
+            y={isSideDock ? "-12%" : "-35%"}
+            width={isSideDock ? "170%" : "124%"}
+            height={isSideDock ? "124%" : "170%"}
             colorInterpolationFilters="sRGB"
           >
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.006 0.022"
+              baseFrequency={isSideDock ? "0.022 0.006" : "0.006 0.022"}
               numOctaves="2"
               seed="11"
               result="refraction-map"
@@ -64,8 +66,10 @@ export function DockRefraction() {
           </filter>
         </defs>
       </svg>
-
-      <div aria-hidden className="dock-refraction-field" />
+      <div
+        aria-hidden
+        className={`dock-refraction-field${isSideDock ? " dock-refraction-field--left" : ""}`}
+      />
     </>
   );
 }

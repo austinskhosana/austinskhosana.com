@@ -14,9 +14,6 @@ const MIN_HEIGHT = 280;
 export const TITLE_BAR_HEIGHT = 41;
 const CASCADE_STEP = 44;
 const CASCADE_CYCLE = 6;
-// Keeps windows clear of the floating dock (and its hover tooltips) at the
-// bottom of the viewport.
-const DOCK_EXCLUSION = 160;
 const ENTER_DURATION = 340;
 const EXIT_DURATION = 260;
 export const NAV_DURATION = 260;
@@ -84,15 +81,17 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-function clampPosition(rect: Rect): Rect {
-  const maxX = Math.max(MARGIN, window.innerWidth - rect.width - MARGIN);
-  const maxY = Math.max(
-    MARGIN,
-    window.innerHeight - rect.height - DOCK_EXCLUSION,
-  );
+function getDockGutter() {
+  const gutter = getComputedStyle(document.body).getPropertyValue("--portfolio-nav-gutter");
+  return parseFloat(gutter) || MARGIN;
+}
+
+function clampPosition(rect: Rect, dockGutter: number): Rect {
+  const maxX = Math.max(dockGutter, window.innerWidth - rect.width - MARGIN);
+  const maxY = Math.max(MARGIN, window.innerHeight - rect.height - MARGIN);
   return {
     ...rect,
-    x: Math.min(Math.max(rect.x, MARGIN), maxX),
+    x: Math.min(Math.max(rect.x, dockGutter), maxX),
     y: Math.min(Math.max(rect.y, MARGIN), maxY),
   };
 }
@@ -136,15 +135,22 @@ export function WindowFrame({
     origin || navDirection ? "entering" : "idle",
   );
   const [rect, setRect] = useState<Rect>(() => {
-    const width = Math.min(defaultSize.width, window.innerWidth - MARGIN * 2);
+    const dockGutter = getDockGutter();
+    const width = Math.min(
+      defaultSize.width,
+      window.innerWidth - dockGutter - MARGIN,
+    );
     const height = Math.min(defaultSize.height, window.innerHeight - MARGIN * 2);
     const offset = (spawnIndex % CASCADE_CYCLE) * CASCADE_STEP;
-    return clampPosition({
-      x: (window.innerWidth - width) / 2 + (centerX ? 0 : offset),
-      y: Math.max(MARGIN * 3, (window.innerHeight - height) / 2 - 20) + offset,
-      width,
-      height,
-    });
+    return clampPosition(
+      {
+        x: (window.innerWidth + dockGutter - width) / 2 + (centerX ? 0 : offset),
+        y: Math.max(MARGIN * 3, (window.innerHeight - height) / 2 - 20) + offset,
+        width,
+        height,
+      },
+      dockGutter,
+    );
   });
   const reducedMotion = usePrefersReducedMotion();
   const [maximized, setMaximized] = useState(false);
@@ -190,11 +196,14 @@ export function WindowFrame({
     if (!dragState.current) return;
     const { startX, startY, origin } = dragState.current;
     setRect(
-      clampPosition({
-        ...origin,
-        x: origin.x + (e.clientX - startX),
-        y: origin.y + (e.clientY - startY),
-      }),
+      clampPosition(
+        {
+          ...origin,
+          x: origin.x + (e.clientX - startX),
+          y: origin.y + (e.clientY - startY),
+        },
+        getDockGutter(),
+      ),
     );
   }, []);
 
@@ -227,7 +236,7 @@ export function WindowFrame({
       ),
       height: Math.min(
         Math.max(MIN_HEIGHT, origin.height + (e.clientY - startY)),
-        window.innerHeight - origin.y - DOCK_EXCLUSION,
+        window.innerHeight - origin.y - MARGIN,
       ),
     });
   }, []);
@@ -243,11 +252,12 @@ export function WindowFrame({
       setRect(preMaximizeRect.current ?? rect);
       setMaximized(false);
     } else {
+      const dockGutter = getDockGutter();
       preMaximizeRect.current = rect;
       setRect({
-        x: 0,
+        x: dockGutter,
         y: 0,
-        width: window.innerWidth,
+        width: window.innerWidth - dockGutter,
         height: window.innerHeight,
       });
       setMaximized(true);

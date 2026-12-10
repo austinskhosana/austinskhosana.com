@@ -1,5 +1,9 @@
-.offerPage {
+.offerPage,
+.carousel {
   --offer-ink: #171717;
+}
+
+.offerPage {
   --offer-muted: #787878;
   --offer-soft: #f1f1f1;
   --offer-line: #dedede;
@@ -137,21 +141,24 @@
 }
 
 .carousel {
+  --work-carousel-gutter: max(20px, calc((var(--work-carousel-width, 100vw) - 1180px) / 2));
+  --work-carousel-leading-gutter: calc(var(--work-carousel-gutter) + var(--work-carousel-leading-inset, 0px));
+  --work-carousel-slide-width: min(calc(var(--work-carousel-width, 100vw) * 0.76), 980px);
   position: relative;
 }
 
 .workRail {
   display: grid;
-  grid-auto-columns: min(76vw, 980px);
+  grid-auto-columns: var(--work-carousel-slide-width);
   grid-auto-flow: column;
   gap: 24px;
   overflow-x: auto;
-  padding: 0 max(20px, calc((100vw - 1180px) / 2)) 18px;
-  scroll-padding-inline: max(20px, calc((100vw - 1180px) / 2));
+  padding-block-end: 18px;
+  padding-inline: var(--work-carousel-leading-gutter) var(--work-carousel-gutter);
+  scroll-padding-inline: var(--work-carousel-leading-gutter) var(--work-carousel-gutter);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   outline: none;
-  touch-action: pan-y;
 }
 
 .workRail::-webkit-scrollbar {
@@ -259,7 +266,7 @@
   display: flex;
   gap: 8px;
   padding-top: 16px;
-  padding-left: max(20px, calc((100vw - 1180px) / 2));
+  padding-inline-start: var(--work-carousel-leading-gutter);
 }
 
 .carouselControl {
@@ -705,10 +712,9 @@
     min-height: 170px;
   }
 
-  .workRail {
-    grid-auto-columns: calc(100vw - 40px);
-    padding-inline: 20px;
-    scroll-padding-inline: 20px;
+  .carousel {
+    --work-carousel-gutter: 20px;
+    --work-carousel-slide-width: calc(var(--work-carousel-width, 100vw) - 40px);
   }
 
   .projectMedia {

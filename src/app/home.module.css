@@ -1,4 +1,5 @@
 .hero {
+  --artwork-edge: calc((820px - var(--work-carousel-width, 100vw)) / 2 + 12px);
   position: relative;
   isolation: isolate;
 }
@@ -8,11 +9,16 @@
   z-index: 3;
 }
 
+.work {
+  --work-carousel-leading-inset: var(--portfolio-nav-gutter);
+  margin-inline-start: calc(-1 * var(--work-carousel-leading-inset));
+}
+
 .artworkLeft {
   --artwork-selection-color: #4496f6;
 
   top: 18px;
-  left: clamp(-210px, -15vw, -150px);
+  left: max(var(--artwork-edge), clamp(-210px, -15vw, -150px));
   width: clamp(190px, 17vw, 250px);
   transform: rotate(-2deg);
 }
@@ -21,24 +27,24 @@
   --artwork-selection-color: #4496f6;
 
   top: 138px;
-  right: clamp(-210px, -15vw, -150px);
+  right: max(var(--artwork-edge), clamp(-210px, -15vw, -150px));
   width: clamp(200px, 18vw, 260px);
   transform: rotate(1.5deg);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1224px) {
   .artworkLeft {
-    left: -70px;
+    left: max(var(--artwork-edge), -70px);
     width: 170px;
   }
 
   .artworkRight {
-    right: -70px;
+    right: max(var(--artwork-edge), -70px);
     width: 180px;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1004px) {
   .artworkLeft,
   .artworkRight {
     display: none;

@@ -38,14 +38,21 @@ export function SiteChrome({
     return <main className="min-h-dvh flex-1">{children}</main>;
   }
 
+  const isCaseStudy = pathname.startsWith("/work/");
+  const hasSideDock =
+    !isCaseStudy && pathname !== "/offer" && !pathname.startsWith("/pitch/");
+
   return (
     <WindowManagerProvider>
       <CustomCursor />
       <Nav />
       <LatestPostWidget posts={widgetPosts} />
-      <main className="flex-1 pb-8">{children}</main>
+      <main className={`flex-1 pb-8${hasSideDock ? " portfolio-content-with-dock" : ""}`}>
+        {children}
+      </main>
       <Footer />
-      <DockRefraction />
+      {pathname === "/" && <DockRefraction edge="left" />}
+      {isCaseStudy && <DockRefraction />}
       <FloatingDock />
       <WindowLayer />
     </WindowManagerProvider>

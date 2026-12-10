@@ -3,9 +3,7 @@ import { projects, type Project } from "@/lib/data";
 import { OfferCarousel } from "./OfferCarousel";
 import styles from "./offer.module.css";
 
-const featuredProjects = projects.filter(
-  (project) => !project.hiddenFromHome && project.slug !== "absa-case-management",
-);
+const featuredProjects = projects.filter((project) => !project.hiddenFromHome);
 
 const leadingCarouselSlugs = [
   "creatorshop",
@@ -99,15 +97,26 @@ const carouselProjects = [
       ? [
           ...(coeditorDashboardProject ? [coeditorDashboardProject] : []),
           nextOfKinMobileProject,
+          project,
         ]
       : [project],
   ),
 ];
 
-export function OfferWorkCarousel() {
+export function OfferWorkCarousel({
+  includeHomeProjects = false,
+}: {
+  includeHomeProjects?: boolean;
+}) {
+  const slides = includeHomeProjects
+    ? carouselProjects
+    : carouselProjects.filter(
+        ({ slug }) => slug !== "absa-case-management" && slug !== "next-of-kin",
+      );
+
   return (
     <OfferCarousel>
-      {carouselProjects.map((project) => (
+      {slides.map((project) => (
         <div
           className={styles.projectSlide}
           key={`${project.slug}:${project.image ?? ""}`}

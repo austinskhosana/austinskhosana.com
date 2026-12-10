@@ -29,7 +29,24 @@ body {
 }
 
 .portfolio-root {
+  --portfolio-nav-gutter: 68px;
   font-size: 15px;
+}
+
+.portfolio-content-with-dock {
+  --work-carousel-width: calc(100vw - var(--portfolio-nav-gutter));
+}
+
+.portfolio-content-with-dock,
+.portfolio-content-with-dock + footer,
+.portfolio-root:has(> .portfolio-content-with-dock) > header {
+  padding-inline-start: var(--portfolio-nav-gutter);
+}
+
+@media (min-width: 640px) {
+  .portfolio-root {
+    --portfolio-nav-gutter: 104px;
+  }
 }
 
 ::selection {
@@ -38,28 +55,38 @@ body {
 }
 
 .dock-refraction-field {
+  --dock-refraction-direction: to bottom;
+  --dock-refraction-size: 164px;
   position: fixed;
   z-index: 45;
   right: 0;
   bottom: 0;
   left: 0;
-  height: 164px;
+  height: var(--dock-refraction-size);
   pointer-events: none;
   background: linear-gradient(
-    to bottom,
+    var(--dock-refraction-direction),
     rgb(255 255 255 / 0),
     rgb(255 255 255 / 0.025) 44%,
     rgb(255 255 255 / 0.1)
   );
   -webkit-backdrop-filter: blur(2px) saturate(1.12) contrast(1.03);
   backdrop-filter: blur(2px) saturate(1.12) contrast(1.03);
-  mask-image: linear-gradient(to bottom, transparent, black 42%, black);
+  mask-image: linear-gradient(var(--dock-refraction-direction), transparent, black 42%, black);
   -webkit-mask-image: linear-gradient(
-    to bottom,
+    var(--dock-refraction-direction),
     transparent,
     black 42%,
     black
   );
+}
+
+.dock-refraction-field--left {
+  --dock-refraction-direction: to left;
+  top: 0;
+  right: auto;
+  width: 112px;
+  height: auto;
 }
 
 @supports (backdrop-filter: url("#dock-refraction")) {
@@ -71,7 +98,11 @@ body {
 
 @media (min-width: 640px) {
   .dock-refraction-field {
-    height: 180px;
+    --dock-refraction-size: 180px;
+  }
+
+  .dock-refraction-field--left {
+    width: var(--dock-refraction-size);
   }
 }
 
