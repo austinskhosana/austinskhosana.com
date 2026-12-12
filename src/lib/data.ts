@@ -1137,7 +1137,7 @@ const projectEntries: Project[] = [
     tags: ["Product Design", "UI/UX Design", "Enterprise UX"],
     role: "UI/UX Designer",
     tools: "Figma, Product Design, UI/UX Design",
-    image: "/images/absa-case-management-laptop-overview.png",
+    image: "/images/absa-inline-laptop-overview.webp",
     imageAlt:
       "ABSA Kenya case management dashboard displayed in a front-facing silver laptop mockup",
     imageWidth: 1586,
@@ -1165,16 +1165,24 @@ const projectEntries: Project[] = [
         tightImages: true,
         images: [
           {
-            src: "/images/absa-case-management-laptop-overview.png",
-            alt: "ABSA case management dashboard showing filters, bulk upload controls, and customer case statuses",
+            src: "/images/absa-inline-laptop-overview.webp",
+            alt: "Absa Kenya case management dashboard with the Bulk Upload tab selected, search filters, and document upload instructions",
             width: 1586,
             height: 992,
             framed: true,
             scale: 0.82,
           },
           {
-            src: "/images/absa-case-management-laptop-detail.png",
+            src: "/images/absa-inline-laptop-detail.webp",
             alt: "ABSA case management dashboard showing an expanded failed application with verification reasons and customer details",
+            width: 1585,
+            height: 992,
+            framed: true,
+            scale: 0.82,
+          },
+          {
+            src: "/images/absa-inline-laptop-bottom.webp",
+            alt: "Bottom of the Absa case list showing Pending Review and Reviewed rows, the item count, and pagination",
             width: 1585,
             height: 992,
             framed: true,
