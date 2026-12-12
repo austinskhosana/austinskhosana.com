@@ -1,0 +1,113 @@
+.stage {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  container-type: inline-size;
+}
+
+.card {
+  position: relative;
+  width: 17.75em;
+  height: 11em;
+  overflow: hidden;
+  border-radius: 0.6em;
+  color: white;
+  background: linear-gradient(145deg, #e32146, #ca173b 52%, #a80f31);
+  font: min(1.25rem, 5.3cqw) Arial, sans-serif;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 14em;
+  height: 14em;
+  right: -5em;
+  top: -7.5em;
+  border: 1px solid #ffffff1f;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2em #ffffff09, 0 0 0 4em #ffffff08;
+}
+
+.details {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.logo {
+  position: absolute;
+  top: 1em;
+  left: 1.2em;
+  width: 2.5em;
+  height: 2.5em;
+  object-fit: contain;
+}
+
+.type {
+  position: absolute;
+  top: 11.36%;
+  right: 7.35%;
+  font-size: 0.56em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.chip {
+  position: absolute;
+  left: 1.25em;
+  top: 4.5em;
+  width: 2em;
+  height: 1.55em;
+  border: 1px solid #9d8047;
+  border-radius: 0.28em;
+  color: #806733;
+  background:
+    repeating-linear-gradient(4deg, transparent 0 1px, #fff8d912 1px 2px),
+    linear-gradient(115deg, #c7a666, #f3dfa4 28%, #d6b77a 51%, #eeddad 70%, #c3a069);
+}
+
+.number {
+  position: absolute;
+  inset-inline: 1.25em;
+  top: 6.75em;
+  display: flex;
+  justify-content: space-between;
+  font: 400 1em/1 "Courier New", monospace;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 2px #0004;
+}
+
+.number span {
+  font-size: 0.875em;
+}
+
+.name,
+.expiry {
+  position: absolute;
+  bottom: 10%;
+}
+
+.name {
+  left: 7.35%;
+  font-size: 0.56em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.expiry {
+  right: 7.35%;
+  font-size: 0.68em;
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.expiry small {
+  margin-right: 0.97em;
+  font: 400 0.53em Arial, sans-serif;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}

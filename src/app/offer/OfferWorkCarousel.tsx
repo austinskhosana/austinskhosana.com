@@ -103,13 +103,28 @@ const carouselProjects = [
   ),
 ];
 
+const homeFeaturedProjects = [
+  coeditorProject,
+  featuredProjects.find((project) => project.slug === "absa-case-management"),
+  featuredProjects.find((project) => project.slug === "creatorshop-webgpu-agents"),
+  featuredProjects.find((project) => project.slug === "next-of-kin"),
+].filter((project) => project !== undefined);
+
+const homeCarouselProjects = [
+  ...carouselProjects.slice(0, 1),
+  ...homeFeaturedProjects,
+  ...carouselProjects
+    .slice(1)
+    .filter((project) => !homeFeaturedProjects.includes(project)),
+];
+
 export function OfferWorkCarousel({
   includeHomeProjects = false,
 }: {
   includeHomeProjects?: boolean;
 }) {
   const slides = includeHomeProjects
-    ? carouselProjects
+    ? homeCarouselProjects
     : carouselProjects.filter(
         ({ slug }) => slug !== "absa-case-management" && slug !== "next-of-kin",
       );

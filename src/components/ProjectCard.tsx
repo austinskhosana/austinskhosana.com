@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Project } from "@/lib/data";
 import { CoverVideo } from "@/components/CoverVideo";
 import { OrbCover } from "@/components/OrbCover";
+import { AbsaCardCover } from "@/components/AbsaCardCover";
 
 export function ProjectCard({
   project,
@@ -45,7 +46,9 @@ export function ProjectCard({
               : "h-[320px] sm:h-[420px] lg:h-[700px]"
         }`}
       >
-        {project.coverOrb ? (
+        {project.slug === "absa-case-management" ? (
+          <AbsaCardCover />
+        ) : project.coverOrb ? (
           <div className="flex h-full w-full items-center justify-center p-8 sm:p-12">
             <OrbCover />
           </div>
