@@ -1,0 +1,323 @@
+.everyday-things .exhibit-tile {
+  align-self: stretch;
+  min-height: 0;
+}
+
+.everyday-things .exhibit-tile .recipe-art {
+  width: 80%;
+  height: clamp(8rem, 26vh, 17rem);
+  margin: 0 auto;
+}
+
+.everyday-things .exhibit-tile .recipe-copy {
+  container-type: inline-size;
+}
+
+.everyday-things .exhibit-tile h1 {
+  font-size: clamp(1rem, 13cqi, 3.125rem);
+  text-wrap: balance;
+}
+
+.everyday-things #exhibit-material-intro:not([hidden]) + #exhibit-description {
+  margin-top: .35rem;
+}
+
+@media (min-width: 701px) {
+  .everyday-things:not(.gallery-view) {
+    min-height: 100svh;
+    padding-block: var(--screen-padding-top);
+    grid-template-rows: 1fr auto 1fr;
+  }
+
+  .everyday-things .toolbar { align-self: start; }
+
+  .everyday-things:not(.gallery-view) .helper {
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .everyday-things .exhibit-instruction h2 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .everyday-things .exhibit-tile {
+    min-height: min(65svh, 42rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    align-items: center;
+    row-gap: clamp(.85rem, 2vh, 1.5rem);
+  }
+
+  .everyday-things .exhibit-tile .recipe-label {
+    position: static;
+    justify-self: start;
+  }
+}
+
+.everyday-things .exhibit-workbench {
+  align-self: stretch;
+  grid-template-rows: auto 1fr;
+  padding-block: clamp(.35rem, 2.1vh, 1.25rem) 0;
+}
+
+.everyday-things .exhibit-workbench:has(.material-detail:not([hidden])) {
+  grid-template-rows: 1fr;
+  padding-block-start: 0;
+}
+
+.everyday-things .exhibit-instruction {
+  min-height: 7.5rem;
+}
+
+.everyday-things .exhibit-intro {
+  margin-top: .6rem;
+  color: var(--muted);
+  font-size: clamp(1.06rem, 1.7vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.everyday-things .tabletop {
+  --object-art-height: clamp(7rem, 23vh, 14rem);
+  padding-block: .5rem;
+}
+
+.everyday-things .material-picker {
+  --object-art-height: clamp(4.5rem, 14vh, 8.25rem);
+  grid-template-rows: minmax(min-content, 1fr);
+}
+
+.everyday-things .material-picker .objects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  align-items: start;
+  justify-items: center;
+  row-gap: clamp(.35rem, 2vh, 1.25rem);
+}
+
+.everyday-things .material-picker .object {
+  width: 100%;
+  max-width: 13.75rem;
+}
+
+.everyday-things .material-picker .object-art {
+  width: 86%;
+  margin-inline: auto;
+}
+
+.everyday-things .material-detail {
+  grid-template-rows: 1fr;
+  align-items: center;
+}
+
+.everyday-things .material-sequence {
+  --sequence-gap: clamp(1.15rem, 3.1vw, 2.5rem);
+  gap: var(--sequence-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.everyday-things .material-sequence .object {
+  width: min(29%, 13.75rem);
+  align-self: stretch;
+}
+
+.everyday-things .material-sequence figure {
+  margin: 0;
+}
+
+.everyday-things .sequence-arrow {
+  position: absolute;
+  top: calc((var(--object-art-height) - 1.8rem) / 2);
+  left: calc(100% + (var(--sequence-gap) - 1.4rem) / 2);
+  width: 1.4rem;
+  color: var(--accent);
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.everyday-things .toolbar .exhibit-back {
+  min-height: 2.875rem;
+  border: 0;
+  background: #EBE7E2;
+  color: #352E29;
+}
+
+@media (min-width: 701px) and (max-height: 640px) {
+  .everyday-things .exhibit-instruction { min-height: 5.5rem; }
+  .everyday-things .exhibit-tile .recipe-art { height: clamp(6.25rem, 26vh, 10rem); }
+  .everyday-things .tabletop { --object-art-height: clamp(5.75rem, 19vh, 8rem); }
+  .everyday-things .material-picker { --object-art-height: clamp(3.25rem, 11vh, 5rem); }
+}
+
+@media (max-width: 700px) {
+  .everyday-things {
+    min-height: 100svh;
+  }
+
+  .everyday-things .exhibit-tile .recipe-art { height: auto; max-height: 6.5rem; }
+  .everyday-things .exhibit-instruction { min-height: 5.7rem; }
+  .everyday-things .exhibit-intro { font-size: 1rem; }
+  .everyday-things .tabletop { --object-art-height: clamp(5rem, 23vw, 9rem); }
+  .everyday-things .material-picker { --object-art-height: clamp(3.75rem, 17vw, 6rem); }
+  .everyday-things .material-picker .objects:has(> :nth-child(2):last-child) {
+    --object-art-height: clamp(5rem, 26vw, 8rem);
+  }
+  .everyday-things .material-sequence { --sequence-gap: 1rem; }
+  .everyday-things .material-sequence .object-label { padding-inline: .05rem; font-size: .9rem; }
+  .everyday-things .sequence-arrow { left: 100%; width: var(--sequence-gap); }
+}
+
+.everyday-things :is(.toolbar-back, .gallery-card):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.everyday-things .material-picker .objects:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 13.75rem));
+}
+
+.everyday-things.gallery-view {
+  --gallery-gap: clamp(.875rem, calc(1.55vw + 2px), 1.375rem);
+  --gallery-card-size: clamp(10rem, 32.5vh, 15.75rem);
+  --gallery-max-width: calc(4 * var(--gallery-card-size) + 3 * var(--gallery-gap));
+  --gallery-width: min(calc(100% - 7rem), var(--gallery-max-width));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  row-gap: 0;
+  min-height: 100svh;
+}
+
+.everyday-things :is(.gallery-header, .exhibit-gallery) {
+  width: var(--gallery-width);
+  justify-self: center;
+}
+
+.everyday-things .gallery-header {
+  display: grid;
+  align-items: start;
+  gap: .9rem;
+  margin-bottom: clamp(1.25rem, 3.3vh, 2.125rem);
+}
+
+.everyday-things .gallery-header h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+
+.everyday-things .gallery-header p {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.everyday-things .exhibit-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gallery-gap);
+  min-width: 0;
+}
+
+.everyday-things .gallery-card {
+  display: grid;
+  grid-template-areas:
+    "category art"
+    "title title";
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: .5rem;
+  align-items: start;
+  aspect-ratio: 1;
+  padding: clamp(.8rem, 1.4vw, 1.15rem);
+  border-radius: clamp(1.375rem, 2.4vw, 1.9rem);
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.everyday-things [data-color="mint"] { background-color: #ddeee4; }
+.everyday-things [data-color="blue"] { background-color: #e4eafb; }
+.everyday-things [data-color="peach"] { background-color: #f7e6db; }
+.everyday-things [data-color="lilac"] { background-color: #ebe4f7; }
+.everyday-things [data-color="butter"] { background-color: #f9efd1; }
+.everyday-things [data-color="aqua"] { background-color: #dceff2; }
+.everyday-things [data-color="rose"] { background-color: #f5e4ec; }
+.everyday-things [data-color="sage"] { background-color: #e9efd9; }
+
+.everyday-things .gallery-category {
+  grid-area: category;
+  justify-self: start;
+  padding: .3rem .63rem;
+  border-radius: 99rem;
+  background: #fffc;
+  font-size: .8125rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.everyday-things .gallery-card-art {
+  grid-area: art;
+  align-self: start;
+  justify-self: end;
+  width: 100%;
+  height: clamp(4.6rem, 13.5vh, 9rem);
+  max-height: calc(100% - .4rem);
+  margin-bottom: .4rem;
+  object-fit: contain;
+  object-position: right top;
+  filter: drop-shadow(0 .3rem .45rem #503a2824);
+}
+
+.everyday-things .gallery-card-title {
+  grid-area: title;
+  font-size: clamp(1rem, 1.65vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.everyday-things.gallery-view .helper {
+  margin-top: clamp(1.8rem, 5.2vh, 3.25rem);
+}
+
+@media (min-width: 701px) and (max-height: 640px) {
+  .everyday-things .gallery-card-art {
+    height: clamp(3.8rem, 11vh, 5rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .everyday-things.gallery-view {
+    --gallery-width: min(100%, var(--gallery-max-width));
+  }
+
+}
+
+@media (max-width: 700px) {
+  .everyday-things.gallery-view {
+    padding-inline: .875rem;
+  }
+
+  .everyday-things .gallery-header h1 {
+    font-size: clamp(1.65rem, 7.8vw, 2rem);
+  }
+
+  .everyday-things .exhibit-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .everyday-things .gallery-card-art {
+    height: clamp(4rem, 19vw, 7rem);
+  }
+}

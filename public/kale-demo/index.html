@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/kale-demo/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make simple child-friendly recipes in illustrated steps.">
+  <meta name="theme-color" content="#FEF7EC">
+  <title>My First Cookbook</title>
+  <link rel="stylesheet" href="styles.css?v=24">
+  <script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
+  <script src="recipes.js?v=1" defer></script>
+  <script src="cookbook.js?v=16" defer></script>
+</head>
+<body>
+  <main class="cookbook menu-view" aria-label="My First Cookbook">
+    <header class="menu-toolbar" aria-label="Cookbook navigation">
+      <button class="toolbar-back" type="button" aria-label="Back" disabled>
+        <span class="chevron chevron-back" aria-hidden="true"></span>
+      </button>
+    </header>
+    <section class="cookbook-menu" id="cookbook-menu" aria-labelledby="cookbook-menu-title">
+      <header class="cookbook-menu-header">
+        <h1 id="cookbook-menu-title">My First Cookbook</h1>
+        <p>What would you like to make?</p>
+      </header>
+      <nav class="cookbook-menu-grid" id="cookbook-menu-grid" aria-label="Recipes"></nav>
+    </section>
+    <header class="toolbar" hidden>
+      <a class="toolbar-back" id="recipe-back" href="?view=menu" aria-label="Back to recipe menu">
+        <span class="chevron chevron-back" aria-hidden="true"></span>
+      </a>
+      <button class="toolbar-action" id="send-to-family" type="button"
+        aria-haspopup="dialog" aria-controls="family-dialog">Send to a grown-up</button>
+    </header>
+
+    <aside class="recipe" aria-labelledby="recipe-title" hidden>
+      <span class="recipe-label"></span>
+      <img class="recipe-art" alt="">
+      <div class="recipe-copy">
+        <h1 id="recipe-title"></h1>
+        <p id="recipe-description"></p>
+      </div>
+
+      <section class="ingredients" aria-labelledby="ingredients-title">
+        <h2 id="ingredients-title">What you’ll need</h2>
+        <ul id="recipe-ingredients"></ul>
+      </section>
+    </aside>
+
+    <section class="workbench" aria-labelledby="step-title" hidden>
+      <header class="instruction" aria-live="polite" aria-atomic="true">
+        <div class="step-meta">
+          <p id="step-count"></p>
+          <span class="grownup" id="grownup-note" hidden>Grown-up’s job</span>
+        </div>
+        <h2 id="step-title"></h2>
+        <p id="step-instruction"></p>
+      </header>
+
+      <section class="tabletop" aria-label="Things you’ll use">
+        <div class="objects" id="objects"></div>
+        <div class="object-tip" id="object-tip" role="status" aria-atomic="true">
+          <span class="tip-icon" aria-hidden="true">i</span>
+          <span id="object-tip-text">Tap an object to learn about it.</span>
+        </div>
+      </section>
+
+      <div class="step-footer">
+        <nav aria-label="Recipe steps">
+          <ol class="step-list" id="steps"></ol>
+        </nav>
+      </div>
+    </section>
+
+    <div class="helper">
+      <div class="helper-bar" id="helper-bar">
+        <span class="helper-icon helper-camera" aria-hidden="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6.5h-4l-1.8-2h-4.4L8 6.5H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Z"/>
+            <circle cx="12" cy="13" r="3.25"/>
+          </svg>
+        </span>
+        <span class="helper-divider" aria-hidden="true"></span>
+        <button class="helper-icon helper-mic" id="helper-mic" type="button" aria-label="Start listening"
+          aria-controls="helper-listening">
+          <svg class="helper-mic-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2.5" width="6" height="12" rx="3"/>
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5m-3 0h6"/>
+          </svg>
+          <span class="helper-stop-glyph" aria-hidden="true"></span>
+        </button>
+        <span class="helper-label">Ask anything…</span>
+        <div class="helper-listening" id="helper-listening" hidden>
+          <span class="helper-listening-label">Listening…</span>
+          <span class="helper-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="helper-time" id="helper-time" aria-hidden="true">0:00</span>
+        </div>
+      </div>
+      <span class="screen-reader-text" role="status" id="helper-status"></span>
+    </div>
+  </main>
+
+  <dialog class="panel" id="family-dialog" aria-labelledby="family-title"
+    aria-describedby="family-message">
+    <h2 id="family-title">Send to a grown-up?</h2>
+    <p id="family-message" aria-live="polite">Send Banana pancakes so a grown-up can make it with you.</p>
+    <form class="panel-actions" method="dialog">
+      <button class="panel-secondary" id="cancel-send">Cancel</button>
+      <button class="panel-primary" id="confirm-send" type="button">Send recipe</button>
+      <button class="panel-primary" id="finish-send" hidden>Done</button>
+    </form>
+  </dialog>
+
+</body>
+</html>

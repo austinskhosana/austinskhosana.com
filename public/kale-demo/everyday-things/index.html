@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/kale-demo/everyday-things/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how everyday objects are made.">
+  <meta name="theme-color" content="#FEF7EC">
+  <title>Everyday Things · How is a chair made?</title>
+  <link rel="stylesheet" href="../styles.css?v=24">
+  <script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
+  <link rel="stylesheet" href="exhibit.css?v=25">
+  <script type="module" src="exhibit.js?v=15"></script>
+</head>
+<body>
+  <main class="cookbook everyday-things" aria-label="Everyday Things">
+    <header class="toolbar" id="exhibit-toolbar">
+      <a class="toolbar-back" href="?view=menu" aria-label="Back to Everyday Things">
+        <span class="chevron chevron-back" aria-hidden="true"></span>
+      </a>
+      <button class="direction exhibit-back" id="materials-back" type="button" aria-controls="material-picker" disabled>Back to materials</button>
+    </header>
+
+    <aside class="recipe exhibit-tile" id="exhibit-tile" aria-labelledby="exhibit-title">
+      <span class="recipe-label">Everyday Things</span>
+      <img class="recipe-art" id="exhibit-image" src="assets/chair-faceted.webp" alt="A finished wooden chair">
+      <div class="recipe-copy">
+        <h1 id="exhibit-title" tabindex="-1">How is a chair made?</h1>
+        <p id="exhibit-material-intro" hidden></p>
+        <p id="exhibit-description">There are lots of ways to make a chair.</p>
+      </div>
+    </aside>
+
+    <section class="workbench exhibit-workbench" id="exhibit-workbench" aria-label="Materials">
+      <header class="instruction exhibit-instruction" id="material-instruction">
+        <h2 id="material-title">Pick a material</h2>
+        <p class="exhibit-intro">Pick anything you’re curious about.</p>
+      </header>
+
+      <div class="tabletop material-picker" id="material-picker">
+        <div class="objects" id="material-objects"></div>
+      </div>
+
+      <div class="tabletop material-detail" id="material-detail" hidden>
+        <ol class="objects material-sequence" id="material-sequence" role="list" aria-label="How the material changes"></ol>
+      </div>
+    </section>
+
+    <header class="gallery-header" id="gallery-header" hidden>
+      <button class="toolbar-back" id="gallery-back" type="button" aria-label="Back" disabled>
+        <span class="chevron chevron-back" aria-hidden="true"></span>
+      </button>
+      <div>
+        <h1>Everyday Things</h1>
+        <p>Pick something to see how it’s made.</p>
+      </div>
+    </header>
+
+    <nav class="exhibit-gallery" id="exhibit-gallery" aria-label="Everyday Things exhibits" hidden></nav>
+
+    <div class="helper">
+      <div class="helper-bar" id="helper-bar">
+        <span class="helper-icon helper-camera" aria-hidden="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6.5h-4l-1.8-2h-4.4L8 6.5H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Z"/>
+            <circle cx="12" cy="13" r="3.25"/>
+          </svg>
+        </span>
+        <span class="helper-divider" aria-hidden="true"></span>
+        <button class="helper-icon helper-mic" id="helper-mic" type="button" aria-label="Start listening"
+          aria-controls="helper-listening">
+          <svg class="helper-mic-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2.5" width="6" height="12" rx="3"/>
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5m-3 0h6"/>
+          </svg>
+          <span class="helper-stop-glyph" aria-hidden="true"></span>
+        </button>
+        <span class="helper-label">Ask anything…</span>
+        <div class="helper-listening" id="helper-listening" hidden>
+          <span class="helper-listening-label">Listening…</span>
+          <span class="helper-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="helper-time" id="helper-time" aria-hidden="true">0:00</span>
+        </div>
+      </div>
+      <span class="screen-reader-text" role="status" id="helper-status"></span>
+    </div>
+  </main>
+</body>
+</html>

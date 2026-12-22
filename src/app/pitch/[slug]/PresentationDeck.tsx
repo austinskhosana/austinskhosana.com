@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { LogoTicker } from "@/components/LogoTicker";
 import { SelectedText } from "@/components/SelectedText";
 import { SelectedWaterArtwork } from "@/components/SelectedWaterArtwork";
@@ -20,6 +21,7 @@ import {
   type StackTransitionPhase,
 } from "@/transitions/stack";
 import styles from "./pitch.module.css";
+import { KaleDevice } from "./KaleDevice";
 
 const RULER_LABELS = Array.from({ length: 17 }, (_, index) => index * 100);
 const FOLDER_LABELS = [
@@ -93,6 +95,26 @@ function MessageBubble({
       {contents}
     </p>
   );
+}
+
+// Balanced wrapping shortens the lines without shrinking their containing box.
+function fitKaleMessages(thread: HTMLDivElement) {
+  const messages = Array.from(thread.querySelectorAll<HTMLSpanElement>("p > span"));
+  const fit = () => {
+    for (const text of messages) text.parentElement!.style.removeProperty("width");
+    const widths = messages.map((text) => text.offsetWidth);
+    messages.forEach((text, index) => {
+      text.parentElement!.style.width = `${widths[index] + 1}px`;
+    });
+  };
+
+  const observer = new ResizeObserver(fit);
+  observer.observe(thread.parentElement!);
+  document.fonts.addEventListener("loadingdone", fit);
+  return () => {
+    observer.disconnect();
+    document.fonts.removeEventListener("loadingdone", fit);
+  };
 }
 
 function StartComposition({ items }: StartCompositionProps) {
@@ -204,7 +226,7 @@ export function PresentationDeck({ config, workCarousel }: PresentationDeckProps
       if (
         event.key === " " &&
         event.target instanceof Element &&
-        event.target.closest("[data-pitch-projects] button")
+        event.target.closest("[data-pitch-projects] button, [data-slide-control]")
       ) {
         return;
       }
@@ -283,6 +305,8 @@ export function PresentationDeck({ config, workCarousel }: PresentationDeckProps
   }, [showNextSlide, showPreviousSlide]);
 
   const slide = config.slides[activeSlide];
+  const isKale = config.slug === "kale";
+  const showSlideControls = config.showSlideControls;
 
   const renderTitleLine = (line: string, highlightText: string) => {
     const highlightStart = line
@@ -346,6 +370,7 @@ export function PresentationDeck({ config, workCarousel }: PresentationDeckProps
     slide.type === "sectionTitle" ||
     slide.type === "brands" ||
     slide.type === "projects" ||
+    slide.type === "prototype" ||
     slide.type === "why" ||
     slide.type === "caseStudy" ||
     slide.type === "closing"
@@ -372,6 +397,21 @@ export function PresentationDeck({ config, workCarousel }: PresentationDeckProps
         {slide.type === "cover" && config.coverAdvanceHint && (
           <p className={styles.advanceHint}>{config.coverAdvanceHint}</p>
         )}
+        {showSlideControls && (
+          <button
+            type="button"
+            data-slide-control
+            className={styles.slideControl}
+            aria-label="Previous slide"
+            disabled={activeSlide === 0}
+            onClick={(event) => {
+              event.stopPropagation();
+              showPreviousSlide();
+            }}
+          >
+            <ChevronLeft size={16} aria-hidden="true" />
+          </button>
+        )}
         <p
           className={styles.slideCounter}
           aria-label={`Slide ${activeSlide + 1} of ${config.totalSlides}`}
@@ -380,6 +420,21 @@ export function PresentationDeck({ config, workCarousel }: PresentationDeckProps
           {String(activeSlide + 1).padStart(2, "0")} /{" "}
           {String(config.totalSlides).padStart(2, "0")}
         </p>
+        {showSlideControls && (
+          <button
+            type="button"
+            data-slide-control
+            className={styles.slideControl}
+            aria-label="Next slide"
+            disabled={activeSlide === lastAvailableSlide}
+            onClick={(event) => {
+              event.stopPropagation();
+              showNextSlide();
+            }}
+          >
+            <ChevronRight size={16} aria-hidden="true" />
+          </button>
+        )}
       </div>
     </footer>
   );
@@ -393,15 +448,17 @@ export function PresentationDeck({ config, workCarousel }: PresentationDeckProps
         aria-label={`${config.documentTitle} presentation. Use the arrow keys, scroll, or click to advance.`}
       >
         <div className={stackPageClassName}>
-          <div className={styles.ruler} aria-hidden="true">
-            <div className={styles.rulerScale}>
-              {RULER_LABELS.map((label) => (
-                <span className={styles.rulerTick} key={label}>
-                  <span className={styles.rulerLabel}>{label}</span>
-                </span>
-              ))}
+          {slide.type !== "prototype" && (
+            <div className={styles.ruler} aria-hidden="true">
+              <div className={styles.rulerScale}>
+                {RULER_LABELS.map((label) => (
+                  <span className={styles.rulerTick} key={label}>
+                    <span className={styles.rulerLabel}>{label}</span>
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {slide.type === "cover" && (
             <time
@@ -539,12 +596,24 @@ export function PresentationDeck({ config, workCarousel }: PresentationDeckProps
           {slide.type === "sectionTitle" && (
             <section className={styles.blankSlide} aria-label={slide.label}>
               <div
-                className={`${styles.messageThread} ${styles.sectionTitleThread}`}
+                key={slide.label}
+                ref={isKale ? fitKaleMessages : undefined}
+                className={`${styles.messageThread} ${isKale ? styles.kaleThread : styles.sectionTitleThread}`}
                 role="list"
                 aria-label="Section title"
               >
+                {slide.openingMessage && (
+                  <MessageBubble message={slide.openingMessage} variant="sent" />
+                )}
                 <MessageBubble message={slide.label} variant="sent" />
               </div>
+              {renderSlideFooter()}
+            </section>
+          )}
+
+          {slide.type === "prototype" && (
+            <section className={styles.projectsSlide} aria-label={slide.label}>
+              <KaleDevice src={slide.src} title={slide.label} />
               {renderSlideFooter()}
             </section>
           )}

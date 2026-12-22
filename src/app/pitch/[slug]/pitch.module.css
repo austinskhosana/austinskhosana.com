@@ -410,6 +410,12 @@
   padding: clamp(28px, 4.2vw, 76px);
 }
 
+.blankSlide,
+.projectsSlide {
+  --projects-slide-gutter: clamp(28px, 4.2vw, 76px);
+  --footer-offset: min(2rem, calc(var(--projects-slide-gutter) / 2));
+}
+
 .blankSlide {
   position: relative;
   z-index: 1;
@@ -417,7 +423,7 @@
   width: 100%;
   height: 100%;
   grid-template-rows: 1fr auto;
-  padding: clamp(28px, 4.2vw, 76px);
+  padding: var(--projects-slide-gutter);
 }
 
 .closingSlide {
@@ -516,7 +522,6 @@
 }
 
 .projectsSlide {
-  --projects-slide-gutter: clamp(28px, 4.2vw, 76px);
   position: relative;
   z-index: 1;
   display: grid;
@@ -539,6 +544,95 @@
 
 .projectsSlide > .slideFooter {
   margin-inline: var(--projects-slide-gutter);
+}
+
+.projectsSlide:has(.deviceStage) {
+  /* Keep the footer in flow so the first row ends where the controls begin. */
+  padding-block: 0 calc(var(--projects-slide-gutter) - var(--footer-offset));
+}
+
+.deviceStage {
+  margin-block: 8svh;
+  position: relative;
+  min-height: 0;
+  overflow: clip;
+}
+
+.device {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--device-scale, 0));
+}
+
+.device canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.prototypeFrame {
+  position: absolute;
+  left: 85px;
+  top: 78.5px;
+  width: 1170px;
+  height: 730px;
+  border: 0;
+  clip-path: path("M12.5 0 H1157.5 Q1170 0 1170 12.5 V717.5 Q1170 730 1157.5 730 H12.5 Q0 730 0 717.5 V12.5 Q0 0 12.5 0 Z");
+}
+
+.device[data-failed] {
+  inset: 0;
+  transform: none;
+}
+
+.device[data-failed] canvas {
+  display: none;
+}
+
+.device[data-failed] .prototypeFrame {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: none;
+}
+
+.slideFooter:has(.slideControl) {
+  align-items: center;
+  translate: 0 var(--footer-offset);
+}
+
+.deviceStage + .slideFooter:has(.slideControl) {
+  translate: none;
+}
+
+.slideProgress:has(.slideControl) {
+  align-items: center;
+  gap: 0;
+}
+
+.slideProgress:has(.slideControl) .slideCounter {
+  width: 4.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slideControl {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--deck-ink);
+  border-radius: 50%;
+}
+
+.slideControl:enabled:hover {
+  background: var(--deck-grey);
+}
+
+.slideControl:disabled {
+  opacity: 0.3;
 }
 
 .whyTitle {
@@ -959,6 +1053,42 @@
   text-wrap: balance;
 }
 
+.messageThread.kaleThread {
+  width: max-content;
+  gap: 0.3em;
+  font-size: clamp(18px, 1.55vw, 26px);
+}
+
+/* Keep font and line measurements in sync during viewport changes. */
+.kaleThread,
+.kaleThread * {
+  transition-property: none;
+}
+
+.kaleThread .messageBubble {
+  box-sizing: content-box;
+  max-width: calc(min(30em, 100vw - 48px) - 1.6em);
+  padding: 0.52em 0.8em;
+  border-radius: 1.05em;
+  font-size: inherit;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.kaleThread .messageBubbleSent::before,
+.kaleThread .messageBubbleSent::after {
+  content: none;
+}
+
+.kaleThread .messageBubbleSent:last-child::before {
+  right: -7px;
+  width: 24px;
+  height: 21px;
+  border-radius: 0;
+  clip-path: path("M0 0H17C17 10 18 17 24 20.5C14 21 5 17 0 12Z");
+  content: "";
+}
+
 .messageBubbleAttribution {
   display: block;
   margin-top: 8px;
@@ -1251,13 +1381,13 @@
   }
 
   .coverSlide,
-  .blankSlide,
   .closingSlide,
   .workingSlide,
   .whySlide {
     padding: 24px;
   }
 
+  .blankSlide,
   .projectsSlide {
     --projects-slide-gutter: 24px;
   }

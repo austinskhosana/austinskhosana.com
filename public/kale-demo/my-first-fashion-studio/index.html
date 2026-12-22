@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FEF7EC">
+  <title>My First Fashion Studio</title>
+  <link rel="stylesheet" href="/kale-demo/styles.css">
+  <link rel="stylesheet" href="/kale-demo/my-first-fashion-studio/studio.css?v=5">
+  <script type="module" src="/kale-demo/my-first-fashion-studio/studio.js?v=4"></script>
+</head>
+<body>
+  <main class="studio">
+    <button id="back" class="toolbar-back" type="button" aria-label="Back" disabled>
+      <span class="chevron chevron-back" aria-hidden="true"></span>
+    </button>
+    <h1>My First Fashion Studio</h1>
+    <button id="finish" class="toolbar-action" type="button" aria-controls="tools" aria-expanded="true">Done</button>
+    <div class="book">
+      <section class="page left" aria-labelledby="sketch-title">
+        <div class="page-head">
+          <h2 id="sketch-title">Your sketch</h2>
+        </div>
+        <div class="stage" id="drawing">
+          <canvas id="sketch" aria-label="Draw on the jacket with your finger, a mouse or a stylus">Jacket drawing canvas</canvas>
+        </div>
+      </section>
+      <div class="binding" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <section class="page right" aria-labelledby="outfit-title">
+        <div class="page-head">
+          <h2 id="outfit-title">Your outfit</h2>
+          <div class="actions" aria-live="polite">
+            <button class="primary" id="reveal" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8Zm9-4v7m-3.5-3.5h7M20 16v5m-2.5-2.5h5"/></svg>
+              Bring it to life
+            </button>
+            <button class="primary" id="retry" type="button" hidden>Try the sample again</button>
+            <p id="result" hidden>Sample AI preview</p>
+            <p id="error" hidden>The preview couldn’t load. Please try again.</p>
+          </div>
+        </div>
+        <div class="stage" id="preview">
+          <div class="empty" id="empty">
+            <svg viewBox="0 0 190 142" fill="none" aria-hidden="true">
+              <g stroke-linejoin="round" stroke-linecap="round">
+                <path d="M78 42c-1-20 31-24 32-3 1 13-16 14-16 25v5m0 0-65 37q-11 9 1 10h130q12-2 0-11L94 69Z" stroke="#dcd3c9" stroke-width="4.5"/>
+                <path d="M44 30q1 15 13 16-12 2-13 15-2-13-14-15 12-1 14-16Zm104 17q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11Z" fill="#ede5db" stroke="#ede5db" stroke-width="3"/>
+              </g>
+            </svg>
+            <p id="note" hidden>Only the sample jacket has a fabric preview.</p>
+          </div>
+          <img id="outfit" src="/kale-demo/my-first-fashion-studio/jacket.png" alt="Yellow canvas jacket with a teal left sleeve, pink right sleeve and one big purple pocket with a yellow star" hidden>
+        </div>
+      </section>
+    </div>
+    <div class="tray" id="tools" role="group" aria-label="Drawing tools">
+      <div class="history">
+        <button id="undo" type="button" disabled aria-label="Undo" title="Undo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 6 6 6M3 10h11a5.5 5.5 0 0 1 0 11H9"/></svg>
+        </button>
+        <button id="redo" type="button" disabled aria-label="Redo" title="Redo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 6 6-6 6m6-6H10a5.5 5.5 0 0 0 0 11h5"/></svg>
+        </button>
+      </div>
+      <div class="pens" role="group" aria-label="Choose a tool">
+        <svg class="definitions" aria-hidden="true" width="0" height="0">
+          <defs>
+            <linearGradient id="barrel">
+              <stop stop-color="#c9c9cb"/><stop offset=".18" stop-color="#f1f1f1"/>
+              <stop offset=".38" stop-color="white"/><stop offset=".7" stop-color="#f5f5f5"/><stop offset="1" stop-color="#c1c1c5"/>
+            </linearGradient>
+            <linearGradient id="shade">
+              <stop stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".24"/>
+              <stop offset=".68" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+            </linearGradient>
+            <linearGradient id="steel">
+              <stop stop-color="#8c8b8a"/><stop offset=".35" stop-color="#eee"/><stop offset=".68" stop-color="#d2d2d2"/><stop offset="1" stop-color="#848484"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <button data-tool="pencil" aria-pressed="false" aria-label="Pencil" title="Pencil">
+          <svg viewBox="0 0 44 100" aria-hidden="true">
+            <path d="M10 100V40L20 4Q22 -1 24 4L34 40V100Z" fill="#f8dfbd"/>
+            <path d="M10 40L20 4Q22 -1 24 4L34 40Z" fill="url(#shade)" stroke="none"/>
+            <path d="M17 15L20 4Q22 -1 24 4L27 15Q22 13 17 15Z" fill="currentColor" stroke="none"/>
+            <path d="M10 100V40Q12 35 16 39Q22 33 28 39Q32 35 34 40V100" fill="currentColor"/>
+            <path d="M10 40H16V100H10Z" fill="#fff" opacity=".3" stroke="none"/>
+            <path d="M28 39H34V100H28Z" fill="#000" opacity=".12" stroke="none"/>
+          </svg>
+        </button>
+        <button data-tool="marker" aria-pressed="false" aria-label="Marker" title="Marker">
+          <svg viewBox="0 0 44 100" aria-hidden="true">
+            <path d="M14 25V6L30 12V25" fill="currentColor"/>
+            <path d="M14 25V6L30 12V25" fill="url(#shade)" stroke="none"/>
+            <path d="M7 100V44L12 29V22H32V29L37 44V100" fill="url(#barrel)"/>
+            <path d="M7 44H37V55H7Z" fill="url(#steel)"/>
+            <path d="M7 55H37V63H7Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button data-tool="pen" aria-pressed="true" aria-label="Pen" title="Pen">
+          <svg viewBox="0 0 44 100" aria-hidden="true">
+            <path d="M19 16L21 3Q22 0 23 3L25 16Z" fill="url(#steel)" stroke="#646264"/>
+            <path d="M17 21L19 12H25L27 21Z" fill="currentColor"/>
+            <path d="M10 100V49L17 20H27L34 49V100" fill="url(#barrel)" stroke="#666"/>
+            <path d="M10 49H34V52H10Z" fill="#343234" stroke="none"/>
+            <path d="M10 56H34V63H10Z" fill="currentColor" stroke="none"/>
+            <path d="M10 55H34V100H10Z" fill="url(#shade)" stroke="none"/>
+          </svg>
+        </button>
+        <button data-tool="eraser" aria-pressed="false" aria-label="Eraser" title="Eraser">
+          <svg viewBox="0 0 44 100" aria-hidden="true">
+            <rect x="4" y="13" width="36" height="88" rx="6" fill="#fffcfa"/>
+            <path d="M4 100V31H40V100" fill="#fad5d1" stroke="#dfbeba"/>
+            <path d="M4 31H40V100H4Z" fill="url(#shade)" opacity=".55" stroke="none"/>
+            <path d="M4 65H40V100H4Z" fill="url(#barrel)"/>
+          </svg>
+        </button>
+      </div>
+      <div id="palette" role="group" aria-label="Drawing colours">
+        <button id="wheel" aria-label="Colour wheel" aria-expanded="false" aria-controls="picker" title="Colour wheel"></button>
+      </div>
+      <div id="picker" hidden role="group" aria-label="Custom colour">
+        <div id="spectrum" aria-hidden="true"><i></i></div>
+        <label class="screen-reader-text" for="hue">Hue</label>
+        <input type="range" class="screen-reader-text" id="hue" min="0" max="359" value="210">
+        <label class="screen-reader-text" for="saturation">Saturation</label>
+        <input type="range" class="screen-reader-text" id="saturation" value="70">
+        <input type="range" aria-label="Brightness" id="brightness" value="90">
+        <div class="picker-actions"><span id="chosen"></span><button id="done">Done</button></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

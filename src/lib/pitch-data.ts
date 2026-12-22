@@ -4,6 +4,7 @@ import { archiLabsAudit } from "./pitches/archilabs";
 import { collectWiseAudit } from "./pitches/collectwise";
 import { healthSparkAudit } from "./pitches/healthspark";
 import { futureClinicAudit } from "./pitches/futureclinic";
+import { kalePitch } from "./pitches/kale";
 import { moonshineAudit } from "./pitches/moonshine";
 import { permitPortalAudit } from "./pitches/permitportal";
 import { relvyAudit } from "./pitches/relvy";
@@ -24,6 +25,7 @@ export interface BlankSlide {
 
 export interface SectionTitleSlide {
   type: "sectionTitle";
+  openingMessage?: string;
   label: string;
 }
 
@@ -35,6 +37,12 @@ export interface BrandsSlide {
 export interface ProjectsSlide {
   type: "projects";
   label: string;
+}
+
+export interface PrototypeSlide {
+  type: "prototype";
+  label: string;
+  src: string;
 }
 
 export interface WorkingSlideItem {
@@ -111,6 +119,7 @@ export type PitchSlide =
   | SectionTitleSlide
   | BrandsSlide
   | ProjectsSlide
+  | PrototypeSlide
   | WorkingSlide
   | MessagingSlide
   | StartSlide
@@ -133,6 +142,7 @@ export interface PitchConfig {
   displayDate: string;
   isoDate: string;
   coverAdvanceHint?: string;
+  showSlideControls?: boolean;
   totalSlides: number;
   documentSummary: string;
   widgets: PitchWidget[];
@@ -371,6 +381,7 @@ export function createAuditPitch({
 }
 
 export const pitchClients: Record<string, PitchConfig> = {
+  kale: kalePitch,
   nuanced: nuancedPitch,
   archilabs: createAuditPitch(archiLabsAudit),
   afternoon: createAuditPitch(afternoonAudit),
