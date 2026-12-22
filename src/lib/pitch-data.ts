@@ -4,7 +4,6 @@ import { archiLabsAudit } from "./pitches/archilabs";
 import { collectWiseAudit } from "./pitches/collectwise";
 import { healthSparkAudit } from "./pitches/healthspark";
 import { futureClinicAudit } from "./pitches/futureclinic";
-import { kalePitch } from "./pitches/kale";
 import { moonshineAudit } from "./pitches/moonshine";
 import { permitPortalAudit } from "./pitches/permitportal";
 import { relvyAudit } from "./pitches/relvy";
@@ -381,7 +380,6 @@ export function createAuditPitch({
 }
 
 export const pitchClients: Record<string, PitchConfig> = {
-  kale: kalePitch,
   nuanced: nuancedPitch,
   archilabs: createAuditPitch(archiLabsAudit),
   afternoon: createAuditPitch(afternoonAudit),

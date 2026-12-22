@@ -39,21 +39,24 @@ export function SiteChrome({
   }
 
   const isCaseStudy = pathname.startsWith("/work/");
-  const hasSideDock =
-    !isCaseStudy && pathname !== "/offer" && !pathname.startsWith("/pitch/");
+  const hasDock =
+    pathname !== "/offer" &&
+    !pathname.startsWith("/pitch/") &&
+    pathname !== "/prototypes/kale";
+  const hasSideDock = hasDock && !isCaseStudy;
 
   return (
     <WindowManagerProvider>
       <CustomCursor />
       <Nav />
-      <LatestPostWidget posts={widgetPosts} />
+      {hasSideDock && <LatestPostWidget posts={widgetPosts} />}
       <main className={`flex-1 pb-8${hasSideDock ? " portfolio-content-with-dock" : ""}`}>
         {children}
       </main>
       <Footer />
       {pathname === "/" && <DockRefraction edge="left" />}
       {isCaseStudy && <DockRefraction />}
-      <FloatingDock />
+      {hasDock && <FloatingDock />}
       <WindowLayer />
     </WindowManagerProvider>
   );
