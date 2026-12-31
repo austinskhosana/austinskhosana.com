@@ -9,6 +9,7 @@ import { play as sound, setSound } from './sound.js';
 import { hasModel, portrait } from './models.js';
 import { pagePicture } from './stickers.js';
 import { makeTitle, plain, understand } from './understand.js';
+import { pictureOf } from './pictures.js';
 import { plural } from './words.js';
 
 const byId = id => document.getElementById(id);
@@ -19,6 +20,7 @@ const leaf = starterHero();
 let hero = null;
 
 // Crops a drawing to its ink. Hand-drawn pictures get a white edge, like a sticker, so they show up at night.
+const EDGE = 11*.86;
 function trim(source, sticker = false) {
   const {width, height} = source;
   const ink = source.getContext('2d').getImageData(0,0,width,height).data;
@@ -36,7 +38,7 @@ function trim(source, sticker = false) {
   const ctx = canvas.getContext('2d');
   const stamp = (x, y) => ctx.drawImage(source,left,top,w,h,edge+x,edge+y,w*scale,h*scale);
   if (sticker) {
-    for (let i=0; i<24; i++) stamp(edge*.86*Math.cos(i*Math.PI/12),edge*.86*Math.sin(i*Math.PI/12));
+    for (let i=0; i<24; i++) stamp(EDGE*Math.cos(i*Math.PI/12),EDGE*Math.sin(i*Math.PI/12));
     ctx.globalCompositeOperation = 'source-in';
     ctx.fillStyle = '#fff';
     ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -58,8 +60,11 @@ const words = byId('words');
 // A game Claude wrote, rather than one of Kale's three.
 const isMade = () => state?.kind === 'made';
 const nameOf = () => title ?? (isMade() ? state.title || 'Your new game' : makeTitle(state));
-const recipe = () => JSON.stringify([state,title,drawings]);
-let drawings = 0;
+const recipe = () => JSON.stringify([state,title,drawing]);
+// Every finished drawing has its own number.
+let drawings = 0, drawing = 0;
+// Everything Undo needs to put back.
+const asItWas = () => ({state, title, hero, heroPage, drawing, page:copyPage()});
 
 function show(view) {
   turn++;
@@ -77,18 +82,18 @@ function show(view) {
   if (view === 'idea' || playing) {
     (playing ? studio : byId('idea-talk')).append(byId('talk'));
     words.value = '';
-    // Only for browsers that can't fit the box to its words.
-    words.rows = playing || innerWidth > 760 ? 1 : 2;
-    words.placeholder = playing ? innerWidth < 760 ? 'Say a change' : 'Tell Kale what to change' : 'A penguin racing sharks through space, collecting pizza';
+    // While a game is on, things to change sit above it.
+    if (playing) document.querySelector('.playing').before(byId('suggestions')); else byId('talk').append(byId('suggestions'));
+    words.placeholder = playing ? 'Tell Kale what to change' : innerWidth < 760 ? 'A penguin racing sharks through space' : 'A penguin racing sharks through space, collecting pizza';
     byId('words-label').textContent = playing ? 'Tell Kale what to change' : 'Tell Kale about your game';
-    byId('send').textContent = playing ? 'Change it' : 'Make it';
+    byId('send').setAttribute('aria-label',playing ? 'Change it' : 'Make it');
   }
   reply(view === 'idea' ? invitation() : '');
   offer();
   if (view === 'idea') {
     byId('my-games').hidden = !savedGames().length;
     // Only saved games are kept.
-    state = null;
+    state = editing = null;
   }
   if (view === 'draw') { fitPad(); syncPad(); }
   if (view === 'saved') fillShelf();
@@ -96,7 +101,7 @@ function show(view) {
   window.scrollTo(0,0);
 }
 function reply(said) { byId('reply').textContent = said; }
-const invitation = () => ai.ready ? 'Say any game you can think of. An AI makes it, so leave out real names and addresses.' : 'Say any game you can think of, or type it.';
+const invitation = () => ai.ready ? 'Tap the microphone and say your game. An AI makes it, so leave out real names and addresses.' : 'Tap the microphone and say your game, or type it.';
 checked.then(() => { if (studio.dataset.view === 'idea' && !busy) reply(invitation()); });
 
 // A tapped idea is typed out, as if a child is saying it.
@@ -107,11 +112,10 @@ async function speak(said) {
   ear.stop();
   busy = true;
   listening(true);
-  words.value = '';
   for (const word of said.split(' ')) {
     await wait(calm.matches ? 0 : 50+word.length*15);
     if (stopped()) return false;
-    words.value += (words.value ? ' ' : '')+word;
+    hears(words.value+(words.value ? ' ' : '')+word);
   }
   await wait(calm.matches ? 0 : 360);
   if (stopped()) return false;
@@ -126,16 +130,23 @@ function hush() {
   words.value = '';
   listening(false);
 }
+// While Kale listens, the words appear where "Listening…" was.
+function hears(line) {
+  words.value = line;
+  byId('heard').textContent = line || 'Listening…';
+}
 function listening(on) {
+  byId('listening').hidden = !on;
+  if (on) hears('');
   byId('composer').toggleAttribute('data-listening',on);
   byId('mic').setAttribute('aria-pressed',on);
 }
 const ear = listener({
   onChange(on) {
     listening(on);
-    if (on) { words.value = ''; reply(studio.dataset.view === 'play' ? 'I’m listening. What shall we change?' : 'I’m listening. Tell me about your game.'); }
+    if (on) reply(studio.dataset.view === 'play' ? 'I’m listening. What shall we change?' : 'I’m listening. Tell me about your game.');
   },
-  onWords(heard) { words.value = heard; },
+  onWords: hears,
   onDone: send,
   onProblem(problem) {
     reply({
@@ -147,10 +158,17 @@ const ear = listener({
   },
 });
 byId('mic').addEventListener('click', () => { if (!busy) ear.toggle(); });
-byId('composer').addEventListener('submit', event => { event.preventDefault(); ear.stop(); send(words.value); });
-// The whole white box is the text field, not just the line of words.
+byId('composer').addEventListener('submit', event => { 
+  event.preventDefault();
+  const pressed = document.activeElement === byId('send');
+  ear.stop();
+  send(words.value);
+  // The button goes once the box is empty, so the keyboard carries on from the microphone.
+  if (pressed && studio.dataset.view === 'play' && !byId('send').offsetWidth && document.activeElement !== canvas) byId('mic').focus({preventScroll:true});
+});
+// The whole white bar is the text field, not just the line of words.
 byId('composer').addEventListener('mousedown', event => {
-  if (event.target !== event.currentTarget) return;
+  if (event.target.closest('button,textarea')) return;
   event.preventDefault();
   words.focus({preventScroll:true});
 });
@@ -176,7 +194,9 @@ function chips(list, tap) {
   byId('suggestions').replaceChildren(...list.map(item => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = item.say;
+    const picture = pictureOf(item.say,byId('edit-face').firstElementChild);
+    if (picture) button.append(picture);
+    button.append(item.say);
     button.addEventListener('click', () => tap(item));
     return button;
   }));
@@ -186,6 +206,7 @@ function begin(next, name, said, lines) {
   title = name;
   opener = said;
   building = lines;
+  editing = null;
   past = [];
   opened = null;
   kept = '';
@@ -242,7 +263,7 @@ const excuse = error => EXCUSES[error.code] ?? 'That one didn’t work. Try sayi
 
 function working(on) {
   byId('composer').toggleAttribute('data-working',on);
-  byId('send').textContent = on ? 'Stop' : studio.dataset.view === 'play' ? 'Change it' : 'Make it';
+  byId('send').setAttribute('aria-label',on ? 'Stop' : studio.dataset.view === 'play' ? 'Change it' : 'Make it');
   words.readOnly = on;
   byId('mic').disabled = on;
   offer();
@@ -352,7 +373,7 @@ async function mend(error) {
   if (!ai.ready || mends > 1) {
     mends = 0;
     working(false);
-    if (past.length) { const was = past.pop(); return change(was.state,was.title,'That change broke the game, so I put it back. Try saying it another way.'); }
+    if (past.length) { return putBack(past.pop(),'That change broke the game, so I put it back. Try saying it another way.'); }
     return giveUp({});
   }
   mends++;
@@ -377,7 +398,7 @@ async function mend(error) {
 async function remake(line) {
   if (!ai.ready) return reply('My game maker is resting, so I can’t change this one. You can still play it.');
   if (job) return;
-  const mine = turn, before = {state, title}, making = job = {stop:new AbortController(), note:'Okay, let me change that…'};
+  const mine = turn, before = asItWas(), making = job = {stop:new AbortController(), note:'Okay, let me change that…'};
   words.value = '';
   working(true);
   reply(making.note);
@@ -425,6 +446,7 @@ const cabinet = createCabinet(document.querySelector('.playing'),(type, data) =>
 
 function offer() {
   byId('undo-change').disabled = !past.length;
+  showFace();
   if (studio.dataset.view !== 'play') return chips([]);
   offerSave();
   if (isMade()) return chips(job ? [] : (state.ideas ?? []).map(say => ({say})),async ({say}) => { if (!busy && await speak(say)) ask({say}); });
@@ -449,17 +471,21 @@ function ask({say, reply:scripted}) {
   // Words Kale doesn't know stay in the box, ready to fix.
   if (answer.heard) words.value = '';
   if (answer.changed) {
-    past.push({state, title});
+    past.push(asItWas());
     change(answer.game,answer.title ?? title);
   }
   reply(scripted && answer.changed ? scripted : answer.says.slice(0,2).join(' '));
-  if (game?.playing && answer.heard) canvas.focus({preventScroll:true});
+  if (game?.playing && !paused && answer.heard) canvas.focus({preventScroll:true});
 }
 function undo() {
   if (busy || job) return;
   if (!past.length) return reply('There’s nothing to undo.');
-  const was = past.pop();
-  change(was.state,was.title,'Okay, I changed it back.');
+  putBack(past.pop(),'Okay, I changed it back.');
+}
+function putBack(was, said) {
+  ({hero, heroPage, drawing} = was);
+  Object.assign(page,was.page);
+  change(was.state,was.title,said);
 }
 function change(next, name, said) {
   const before = state;
@@ -541,7 +567,8 @@ byId('lose-it').addEventListener('click', () => {
   byId('keep').close();
 });
 byId('keep-going').addEventListener('click', () => byId('keep').close());
-byId('keep').addEventListener('close', () => { if (studio.dataset.view !== 'play') return;
+byId('keep').addEventListener('close', () => {
+  if (studio.dataset.view !== 'play') return;
   resume();
   if (isMade() && cabinet.playing) reply('I’ve paused it. Tap the game to carry on.');
 });
@@ -617,6 +644,7 @@ async function reopen(entry) {
   hero = own;
   begin(entry.state,entry.title,'',[]);
   heroPage = entry.hero;
+  drawing = ++drawings;
   opened = entry.id;
   kept = recipe();
   build();
@@ -629,10 +657,25 @@ byId('new-game').addEventListener('click', () => show('idea'));
 const pad = byId('pad');
 const pen = byId('pen');
 const PAGE = 900;
-const page = {base:leaf, noun:null, marks:[], undone:[]};
+const page = {base:leaf, noun:null, own:false, made:null, marks:[], undone:[]};
+const copyPage = () => ({...page, marks:[...page.marks], undone:[...page.undone]});
 // Starts the page with Kale Leaf, or with the hero a child asked for.
 function setPage(noun) {
-  Object.assign(page,{noun, base:noun ? pagePicture(noun,PAGE) : leaf, marks:[], undone:[]});
+  Object.assign(page,{noun, base:noun ? pagePicture(noun,PAGE) : leaf, own:false, made:null, marks:[], undone:[]});
+}
+// Puts a saved game's hero back on the page, without the white edge it was given.
+function setOwnPage(picture) {
+  const ink = document.createElement('canvas'), base = document.createElement('canvas');
+  ink.width = picture.width;
+  ink.height = picture.height;
+  const ctx = ink.getContext('2d');
+  ctx.drawImage(picture,0,0);
+  ctx.globalCompositeOperation = 'destination-in';
+  for (let i=0; i<24; i++) ctx.drawImage(picture,EDGE*Math.cos(i*Math.PI/12),EDGE*Math.sin(i*Math.PI/12));
+  base.width = base.height = PAGE;
+  const scale = 620/Math.max(ink.width,ink.height), w = ink.width*scale, h = ink.height*scale;
+  base.getContext('2d').drawImage(ink,(PAGE-w)/2,(PAGE-h)/2,w,h);
+  Object.assign(page,{noun:null, base, own:true, made:picture, marks:[], undone:[]});
 }
 let stroke = null;
 let view = {scale:1, x:0, y:0};
@@ -687,11 +730,13 @@ const blank = () => {
 function syncPad() {
   const empty = blank(), who = page.noun?.replaceAll('-',' ');
   const own = page.marks.some(mark => mark.clear && !mark.base);
-  byId('draw-title').textContent = 'Draw your '+(who ?? 'hero');
-  byId('draw-tip').textContent = (page.marks.length || !opener ? '' : opener+' ')+(empty ? 'What does your '+(who ?? 'hero')+' look like? This is who you’ll play as.'
+  byId('draw-title').textContent = (editing ? 'Change your ' : 'Draw your ')+(who ?? 'hero');
+  byId('use-hero').textContent = editing ? 'Back to my game' : 'Play my game';
+  byId('draw-tip').textContent = (page.marks.length || editing || !opener ? '' : opener+' ')+(empty ? 'What does your '+(who ?? 'hero')+' look like? This is who you’ll play as.'
+    : editing ? 'Draw on it, or start again. Your game will wait for you.'
     : own ? 'Looking good! This is who you’ll play as.'
     : (who ? 'Here’s your '+who : 'This is Kale Leaf')+'. Colour it in, or start again and draw your own.');
-  byId('leaf').textContent = who ? 'Use Kale’s '+who : 'Use Kale Leaf';
+  byId('leaf').textContent = page.own ? 'Bring my hero back' : who ? 'Use Kale’s '+who : 'Use Kale Leaf';
   byId('use-hero').disabled = empty;
   byId('leaf').hidden = !empty;
   byId('clear').hidden = empty;
@@ -751,7 +796,8 @@ byId('redo').addEventListener('click', () => edit(() => page.marks.push(page.und
 byId('clear').addEventListener('click', () => edit(() => { page.undone.length = 0; page.marks.push({clear:true}); }));
 byId('leaf').addEventListener('click', () => edit(() => { page.undone.length = 0; page.marks.push({clear:true, base:page.base}); }));
 
-byId('use-hero').addEventListener('click', () => {
+// Makes the hero from the page. Answers false if there is nothing on it.
+function takeHero() {
   // Twice as wide as the page, so nothing drawn at the edges is lost.
   const canvas = document.createElement('canvas');
   canvas.width = PAGE*2;
@@ -759,21 +805,79 @@ byId('use-hero').addEventListener('click', () => {
   const ctx = canvas.getContext('2d',{willReadFrequently:true});
   ctx.translate(PAGE/2,0);
   drawMarks(ctx);
-  hero = trim(canvas,true);
-  if (!hero) {
-    byId('draw-tip').textContent = 'The page is empty. Draw something first.';
-    return;
-  }
-  drawings++;
+  const made = trim(canvas,true);
+  if (!made) return false;
+  hero = page.made = made;
+  drawing = ++drawings;
   heroPage = hero.toDataURL('image/png');
   // A penguin nobody has drawn on is the 3D penguin. Draw on it and it's your own.
   state = {...state, drawn:!page.noun || page.marks.length > 0};
-  build();
+  return true;
+}
+byId('use-hero').addEventListener('click', () => {
+  if (editing) return finishHero();
+  if (takeHero()) return build();
+  byId('draw-tip').textContent = 'The page is empty. Draw something first.';
 });
+
+/* ---------- Changing the hero in a game that's already made ---------- */
+
+// How things were when the child left the game to draw, or null.
+let editing = null;
+// The hero as it looks in the game: a drawing, or one of Kale's 3D models.
+function showFace() {
+  const button = byId('edit-hero'), modelled = state && !isMade() && state.hero && !state.drawn;
+  const from = !state ? null : modelled ? portrait(state.hero,112) : hero;
+  button.hidden = !from || (isMade() && !state.code);
+  button.disabled = Boolean(job);
+  if (!from || button.face === from) return;
+  button.face = from;
+  const own = document.createElement('canvas'), scale = 112/Math.max(from.width,from.height);
+  own.width = from.width*scale;
+  own.height = from.height*scale;
+  own.getContext('2d').drawImage(from,0,0,own.width,own.height);
+  byId('edit-face').replaceChildren(own);
+}
+byId('edit-hero').addEventListener('click', () => {
+  if (busy || job) return;
+  const modelled = !isMade() && state.hero && !state.drawn;
+  if (modelled) { if (page.noun !== state.hero || page.marks.length) setPage(state.hero); }
+  else if (page.made !== hero) setOwnPage(hero);
+  editing = asItWas();
+  building = [];
+  show('draw');
+});
+// Back to the game, exactly where it was left, with the new hero in it.
+function finishHero() {
+  const was = editing, before = was.page.marks;
+  const changed = page.marks.length !== before.length || page.marks.some((mark, i) => mark !== before[i]);
+  editing = null;
+  // A page with nothing on it keeps the old hero.
+  const swapped = changed && takeHero();
+  if (changed && !swapped) Object.assign(page,was.page);
+  if (swapped) past.push(was);
+  show('play');
+  if (isMade()) {
+    if (swapped) return open('Here’s your new hero.');
+    cabinet.resume();
+    if (cabinet.playing) reply('I’ve paused it. Tap the game to carry on.');
+    return;
+  }
+  stage.resize();
+  if (swapped) { dress(); sound('magic'); }
+  awake = performance.now()+1600;
+  if (game.playing) { paused = true; card('','Carry on'); }
+  byId('card').hidden = false;
+  run();
+  reply(swapped ? 'Here’s your new hero.'+(paused ? ' Tap Carry on when you’re ready.' : '') : paused ? 'Your game waited for you.' : 'What shall we change?');
+  byId('play').focus({preventScroll:true});
+}
 
 /* ---------- Building and playing ---------- */
 
 const canvas = byId('game');
+// paused: the world is drawn, but the game waits for the child to carry on.
+let paused = false;
 let stage = null, game = null, frame = 0, last = 0, awake = 0, countIn = 0;
 const input = {x:null, y:null, hold:false, press:false, keys:null, point:null};
 const held = new Set();
@@ -785,6 +889,7 @@ function construct() {
   stage.resize();
   stage.clear();
   letGo();
+  paused = false;
   game = games[state.kind].make(stage,hero,hear);
   dress();
   for (const set of state.on) game.set(set,true);
@@ -856,6 +961,12 @@ function hear(event, detail) {
   }
 }
 function start() {
+  if (paused && !isMade()) {
+    paused = false;
+    byId('card').hidden = true;
+    if (!busy) reply('');
+    return canvas.focus({preventScroll:true});
+  }
   if (isMade() ? cabinet.playing || !state.code : game.playing) return isMade() ? cabinet.focus() : canvas.focus();
   byId('card').hidden = true;
   byId('hud').hidden = false;
@@ -900,12 +1011,12 @@ function tick(now) {
   frame = requestAnimationFrame(tick);
   const ms = now-last, dt = Math.min(1/24,ms/1000 || 0);
   last = now;
-  if (calm.matches && !game.playing && now > awake) return;
+  if (calm.matches && (paused || !game.playing) && now > awake) return;
   readInput(dt);
   stage.update(dt,game.centre());
   // Faster games take more steps, so nothing jumps through anything.
   const span = dt*(game.playing ? stage.slow*state.speed : 1), steps = Math.ceil(span/.034);
-  for (let i=0; i<steps; i++) { game.step(span/steps,input); input.press = false; }
+  if (!paused) for (let i=0; i<steps; i++) { game.step(span/steps,input); input.press = false; }
   stage.render();
   stage.watchSpeed(ms);
   paintHud();
@@ -944,6 +1055,7 @@ const aimAt = ({clientX, clientY}, more = {}) => {
 };
 canvas.addEventListener('pointerdown', event => {
   if (!game?.playing || event.button) return;
+  if (paused) return start();
   event.preventDefault();
   canvas.focus({preventScroll:true});
   // A second finger jumps while the first one runs.
@@ -995,10 +1107,11 @@ byId('sound').addEventListener('click', ({currentTarget}) => {
   currentTarget.setAttribute('aria-pressed',on);
   setSound(on);
   if (isMade()) { if (cabinet.playing) cabinet.focus(); }
-  else if (game.playing) canvas.focus({preventScroll:true});
+  else if (game?.playing && !paused) canvas.focus({preventScroll:true});
 });
 
 function goBack() {
+  if (editing) return finishHero();
   if (studio.dataset.view !== 'play') return show('idea');
   // Still being made for the first time: carry on drawing while you wait.
   if (isMade() && !state.code) return show('draw');

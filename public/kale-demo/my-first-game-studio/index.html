@@ -67,6 +67,10 @@
         <span class="stars"><b id="prize" aria-hidden="true" hidden></b><svg id="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.500 7 .800-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.800Z"/></svg><span id="count">0</span></span>
         <span id="note"></span>
       </div>
+      <button id="edit-hero" type="button" aria-label="Change your hero" title="Change your hero" hidden>
+        <span id="edit-face" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.500 19.500 1-4.500L16 4.500l3.500 3.500L9 18.500Z"/></svg>
+      </button>
       <button id="sound" type="button" aria-pressed="true" aria-label="Sound" title="Sound">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg>
       </button>
@@ -158,14 +162,27 @@
 
     <div class="helper" id="talk" data-for="idea play">
       <p id="reply" role="status"></p>
-      <form id="composer">
-        <button id="mic" type="button" aria-label="Talk to Kale" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5m-3 0h6"/></svg>
+      <!-- The same bar as Kale's other apps, with room to type. -->
+      <form class="helper-bar" id="composer">
+        <span class="helper-icon helper-camera" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 6.5h-4l-1.8-2h-4.4L8 6.5H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Z"/><circle cx="12" cy="13" r="3.25"/></svg>
+        </span>
+        <span class="helper-divider" aria-hidden="true"></span>
+        <button class="helper-icon helper-mic" id="mic" type="button" aria-label="Talk to Kale" aria-pressed="false">
+          <svg class="helper-mic-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5m-3 0h6"/></svg>
+          <span class="helper-stop-glyph" aria-hidden="true"></span>
         </button>
         <label class="screen-reader-text" for="words" id="words-label">Tell Kale about your game</label>
-        <textarea id="words" maxlength="300" autocomplete="off" enterkeyhint="go"></textarea>
-        <span class="helper-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <button id="send" class="primary" type="submit">Make it</button>
+        <textarea class="helper-label" id="words" rows="1" maxlength="300" autocomplete="off" enterkeyhint="go"></textarea>
+        <div class="helper-listening" id="listening" hidden>
+          <span class="helper-listening-label"><span id="heard">Listening…</span></span>
+          <span class="helper-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <button class="helper-icon helper-mic" id="send" type="submit" aria-label="Make it">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+          <span id="send-name" aria-hidden="true">Make it</span>
+          <span class="helper-stop-glyph" aria-hidden="true"></span>
+        </button>
       </form>
       <div id="suggestions" role="group" aria-label="Things to say to Kale"></div>
     </div>
