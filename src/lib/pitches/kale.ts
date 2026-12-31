@@ -3,9 +3,9 @@ import type { PitchConfig, PitchSlide } from "../pitch-data";
 const slides: PitchSlide[] = [
   {
     type: "cover",
-    title: "Three interactive prototypes for Kale by Austin Skhosana.",
+    title: "Four interactive prototypes for Kale by Austin Skhosana.",
     titleLines: [
-      "Three interactive prototypes",
+      "Four interactive prototypes",
       "for Kale by Austin Skhosana.",
     ],
     highlightText: "interactive prototypes",
@@ -15,7 +15,7 @@ const slides: PitchSlide[] = [
     openingMessage:
       "Hi, I’m Austin Skhosana, a product designer based in Johannesburg.",
     label:
-      "I recently applied for the Design Lead role, and I wanted to build three prototypes to showcase some of my product thinking.",
+      "I recently applied for the Design Lead role, and I wanted to build four prototypes to showcase some of my product thinking.",
   },
   {
     type: "sectionTitle",
@@ -41,13 +41,27 @@ const slides: PitchSlide[] = [
   },
   {
     type: "sectionTitle",
-    label:
+    openingMessage:
       "In My First Fashion Studio, kids sketch a jacket. AI turns their sketch into a realistic preview of how it could look in fabric.",
+    label:
+      "Then they tell Kale their size or measurements, and the jacket becomes a tech pack made for them.",
   },
   {
     type: "prototype",
     label: "My First Fashion Studio",
     src: "/kale-demo/my-first-fashion-studio/",
+  },
+  {
+    type: "sectionTitle",
+    openingMessage:
+      "In My First Game Studio, kids tell Kale what they want to play, and AI turns it into a game.",
+    label:
+      "They draw the hero with Kale’s pen, keep talking to change the game, then save it when it’s done.",
+  },
+  {
+    type: "prototype",
+    label: "My First Game Studio",
+    src: "/kale-demo/my-first-game-studio/",
   },
   {
     type: "sectionTitle",
@@ -69,14 +83,14 @@ export const kalePitch: PitchConfig = {
   documentTitle: "Kale interactive prototypes",
   pageTitle: "Kale Interactive Prototypes",
   metaDescription:
-    "Explore My First Cookbook, Everyday Things and My First Fashion Studio by Austin Skhosana.",
+    "Explore My First Cookbook, Everyday Things, My First Fashion Studio and My First Game Studio by Austin Skhosana.",
   displayDate: "Dec 22, 2026",
   isoDate: "2026-12-22",
   coverAdvanceHint: "Click to explore",
   showSlideControls: true,
   totalSlides: slides.length,
   documentSummary:
-    "Follow a recipe, see how everyday objects are made and sketch a jacket.",
+    "Follow a recipe, see how everyday objects are made, sketch a jacket and make a game.",
   widgets: [
     {
       label: "Designed for",
@@ -85,7 +99,7 @@ export const kalePitch: PitchConfig = {
     },
     {
       label: "Inside the deck",
-      title: "Three live prototypes",
+      title: "Four live prototypes",
       mark: "opportunities",
     },
   ],

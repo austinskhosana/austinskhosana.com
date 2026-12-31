@@ -102,3 +102,33 @@ export function newMark(scale) {
   const [units, minimum] = widths[tool];
   return {points:[], tool, colour:paint, size:Math.max(units, minimum/scale)};
 }
+
+export function paintMark(ctx, {points, colour, size, tool}) {
+  ctx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
+  ctx.globalAlpha = tool === 'marker' ? .44 : tool === 'pencil' ? .8 : 1;
+  ctx.lineCap = tool === 'marker' ? 'square' : 'round';
+  const start = points[0];
+  ctx.strokeStyle = ctx.fillStyle = colour;
+  ctx.lineWidth = size;
+  ctx.beginPath();
+  if (points.length === 1) {
+    if (tool === 'marker') ctx.rect(start.x-size/2,start.y-size/2,size,size);
+    else ctx.arc(start.x, start.y, size/2, 0, Math.PI*2);
+    ctx.fill();
+    return;
+  }
+  ctx.moveTo(start.x, start.y);
+  for (let i = 1; i < points.length - 1; i++) {
+    const p = points[i], q = points[i+1];
+    ctx.quadraticCurveTo(p.x, p.y, (p.x+q.x)/2, (p.y+q.y)/2);
+  }
+  ctx.lineTo(points.at(-1).x,points.at(-1).y);
+  ctx.stroke();
+  if (tool === 'pencil') {
+    ctx.globalAlpha = .35;
+    ctx.lineWidth = size*.46;
+    ctx.setLineDash([size*.2,size*.65]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}

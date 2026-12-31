@@ -6,18 +6,20 @@
   <meta name="theme-color" content="#FEF7EC">
   <title>My First Fashion Studio</title>
   <link rel="stylesheet" href="/kale-demo/styles.css">
-  <link rel="stylesheet" href="/kale-demo/my-first-fashion-studio/studio.css?v=5">
-  <script type="module" src="/kale-demo/my-first-fashion-studio/studio.js?v=4"></script>
+  <link rel="stylesheet" href="/kale-demo/drawing.css">
+  <link rel="stylesheet" href="/kale-demo/my-first-fashion-studio/studio.css?v=8">
+  <script type="module" src="/kale-demo/my-first-fashion-studio/studio.js?v=8"></script>
 </head>
 <body>
-  <main class="studio">
+  <main class="studio" data-view="draw">
     <button id="back" class="toolbar-back" type="button" aria-label="Back" disabled>
       <span class="chevron chevron-back" aria-hidden="true"></span>
     </button>
     <h1>My First Fashion Studio</h1>
     <button id="finish" class="toolbar-action" type="button" aria-controls="tools" aria-expanded="true">Done</button>
+    <button id="save-pattern" class="toolbar-action" data-for="pack" type="button">Save pattern</button>
     <div class="book">
-      <section class="page left" aria-labelledby="sketch-title">
+      <section class="page left" data-for="draw" aria-labelledby="sketch-title">
         <div class="page-head">
           <h2 id="sketch-title">Your sketch</h2>
         </div>
@@ -28,7 +30,7 @@
       <div class="binding" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-      <section class="page right" aria-labelledby="outfit-title">
+      <section class="page right" data-for="draw" aria-labelledby="outfit-title">
         <div class="page-head">
           <h2 id="outfit-title">Your outfit</h2>
           <div class="actions" aria-live="polite">
@@ -37,7 +39,7 @@
               Bring it to life
             </button>
             <button class="primary" id="retry" type="button" hidden>Try the sample again</button>
-            <p id="result" hidden>Sample AI preview</p>
+            <button class="primary" id="make-pack" type="button" hidden>Make a tech pack</button>
             <p id="error" hidden>The preview couldn’t load. Please try again.</p>
           </div>
         </div>
@@ -52,6 +54,70 @@
             <p id="note" hidden>Only the sample jacket has a fabric preview.</p>
           </div>
           <img id="outfit" src="/kale-demo/my-first-fashion-studio/jacket.png" alt="Yellow canvas jacket with a teal left sleeve, pink right sleeve and one big purple pocket with a yellow star" hidden>
+          <p id="result" hidden>Sample AI preview</p>
+        </div>
+      </section>
+
+      <section class="page left" data-for="size" aria-labelledby="where-title">
+        <div class="page-head">
+          <h2 id="where-title">Where to measure</h2>
+        </div>
+        <div class="guide">
+          <div class="stage" id="where">
+            <svg viewBox="-20 -40 1620 1120" role="img" aria-label="Jacket with tape lines across the chest, down the sleeve and down the body">
+              <image href="/kale-demo/my-first-fashion-studio/jacket.png" width="1536" height="1024"/>
+              <g class="tape" data-part="chest"><path d="M376 494H1136"/><path d="M376 494H1136"/></g>
+              <g class="tape" data-part="arm"><path d="M1112 206Q1236 330 1366 540Q1460 690 1500 786"/><path d="M1112 206Q1236 330 1366 540Q1460 690 1500 786"/></g>
+              <g class="tape" data-part="body"><path d="M560 124V966"/><path d="M560 124V966"/></g>
+            </svg>
+          </div>
+          <p class="page-tip" id="where-tip" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="page right" data-for="size" aria-labelledby="size-title">
+        <div class="page-head">
+          <h2 id="size-title" tabindex="-1">What size do you wear?</h2>
+        </div>
+        <div class="sizing">
+          <div id="sizes" role="group" aria-labelledby="size-title"></div>
+          <div class="measuring" role="group" aria-labelledby="measure-title">
+            <h3 id="measure-title">Or use a tape measure</h3>
+            <div id="measures"></div>
+            <p id="guess"></p>
+          </div>
+          <button class="primary" id="build-pack" type="button">Make my tech pack</button>
+        </div>
+      </section>
+
+      <section class="page left" data-for="pack" aria-labelledby="pack-title">
+        <div class="page-head">
+          <h2 id="pack-title" tabindex="-1">Your tech pack</h2>
+          <p id="pack-fit"></p>
+        </div>
+        <div class="guide">
+          <div class="stage">
+            <svg id="flat" viewBox="-60 -95 1690 1190" role="img" aria-label="Line drawing of the front of the jacket">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10Z"/>
+                </marker>
+              </defs>
+            </svg>
+            <svg id="pieces" role="img" aria-label="The six pattern pieces, ready to cut out" hidden></svg>
+          </div>
+          <p class="page-tip">A grown-up can print the pattern and sew it with you.</p>
+        </div>
+      </section>
+      <section class="page right" data-for="pack" aria-label="Tech pack details">
+        <div class="tabs" role="group" aria-label="Parts of the tech pack">
+          <button type="button" data-tab="sizes">Sizes</button>
+          <button type="button" data-tab="fabric">Fabric</button>
+          <button type="button" data-tab="pieces">Pieces</button>
+          <button type="button" data-tab="sewing">Sewing</button>
+        </div>
+        <div class="details">
+          <ol id="pack-list"></ol>
+          <p class="page-tip" id="pack-tip" aria-live="polite"></p>
         </div>
       </section>
     </div>
@@ -129,6 +195,22 @@
         <input type="range" class="screen-reader-text" id="saturation" value="70">
         <input type="range" aria-label="Brightness" id="brightness" value="90">
         <div class="picker-actions"><span id="chosen"></span><button id="done">Done</button></div>
+      </div>
+    </div>
+    <div class="helper" data-for="size">
+      <div class="helper-bar" id="voice">
+        <button class="helper-icon helper-mic" id="voice-mic" type="button" aria-label="Tell Kale your size">
+          <svg class="helper-mic-glyph" aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="9" y="2.5" width="6" height="12" rx="3"/>
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5m-3 0h6"/>
+          </svg>
+          <span class="helper-stop-glyph" aria-hidden="true"></span>
+        </button>
+        <label class="helper-label" id="voice-label" for="voice-mic" role="status">Tell Kale your size or measurements</label>
+        <div class="helper-listening" id="voice-listening" hidden>
+          <span class="helper-listening-label" id="voice-heard">Listening…</span>
+          <span class="helper-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
       </div>
     </div>
   </main>

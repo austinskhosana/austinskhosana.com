@@ -18,6 +18,20 @@ const seams = ['M552 122 L403 204','M960 127 L1105 206','M646 83 Q750 101 863 85
   'M239 829 L335 700','M1180 699 L1289 832','M806 563 L1130 560'];
 const pencil = '#46322c';
 
+// The same pieces, shared with the tech pack's line drawing.
+export const pattern = {
+  left, right, body, neck, collar1, collar2, cuff1, cuff2, placket, hem, pocket, star,
+  buttons: buttons.map(([x,y]) => 'M'+(x-29)+' '+y+'a29 29 0 1 0 58 0a29 29 0 1 0 -58 0Z').join(''),
+};
+export const buttonSpots = buttons;
+export const stitches = {
+  body: seams.slice(0,2).join(''),
+  neck: seams[2],
+  cuff2: seams.slice(3,5).join(''),
+  hem: 'M332 936 Q774 945 1179 935',
+  pocket: seams[5] + 'M826 528 L825 792 Q825 856 900 856 L1040 856 Q1124 856 1120 786 L1114 526',
+};
+
 export function jacket(sample) {
   const paper = document.createElement('canvas');
   paper.width = width;

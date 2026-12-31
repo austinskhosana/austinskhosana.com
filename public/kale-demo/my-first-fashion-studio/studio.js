@@ -1,6 +1,7 @@
 import { jacket, width, height } from './sample.js';
 
-import { newMark } from './tools.js';
+import { newMark, paintMark } from '../drawing.js';
+import { stepBack } from './techpack.js';
 
 const byId = id => document.getElementById(id);
 const canvas = byId('sketch');
@@ -13,6 +14,8 @@ const back = byId('back');
 const reveal = byId('reveal');
 const retry = byId('retry');
 const outfit = byId('outfit');
+const makePack = byId('make-pack');
+const studio = document.querySelector('.studio');
 const guide = jacket(false);
 const sample = jacket(true);
 // Only an untouched sample can reveal the bundled photo.
@@ -30,38 +33,8 @@ function sync() {
   retry.hidden = !custom;
   byId('note').hidden = !custom;
   byId('empty').hidden = false;
-  byId('result').hidden = outfit.hidden = true;
+  byId('result').hidden = makePack.hidden = outfit.hidden = true;
   byId('error').hidden = true;
-}
-
-function stroke({points, colour, size, tool}) {
-  ctx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
-  ctx.globalAlpha = tool === 'marker' ? .44 : tool === 'pencil' ? .8 : 1;
-  ctx.lineCap = tool === 'marker' ? 'square' : 'round';
-  const start = points[0];
-  ctx.strokeStyle = ctx.fillStyle = colour;
-  ctx.lineWidth = size;
-  ctx.beginPath();
-  if (points.length === 1) {
-    if (tool === 'marker') ctx.rect(start.x-size/2,start.y-size/2,size,size);
-    else ctx.arc(start.x, start.y, size/2, 0, Math.PI*2);
-    ctx.fill();
-    return;
-  }
-  ctx.moveTo(start.x, start.y);
-  for (let i = 1; i < points.length - 1; i++) {
-    const p = points[i], q = points[i+1];
-    ctx.quadraticCurveTo(p.x, p.y, (p.x+q.x)/2, (p.y+q.y)/2);
-  }
-  ctx.lineTo(points.at(-1).x,points.at(-1).y);
-  ctx.stroke();
-  if (tool === 'pencil') {
-    ctx.globalAlpha = .35;
-    ctx.lineWidth = size*.46;
-    ctx.setLineDash([size*.2,size*.65]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
 }
 
 function paintPage() {
@@ -76,7 +49,7 @@ function paintPage() {
   ctx.drawImage(sample,0,0);
   let erased = false;
   for (const mark of history) {
-    stroke(mark);
+    paintMark(ctx,mark);
     if (mark.tool === 'eraser') erased = true;
   }
   if (erased) {
@@ -156,7 +129,7 @@ retry.addEventListener('click', () => {
   reveal.focus({preventScroll:true});
 });
 document.addEventListener('keydown', e => {
-  if (tools.hidden) return;
+  if (tools.hidden || studio.dataset.view !== 'draw') return;
   if ((e.metaKey || e.ctrlKey) && ['z','y'].includes(e.key.toLowerCase())) {
     e.preventDefault();
     if (e.shiftKey || e.key.toLowerCase() === 'y') redo.click();
@@ -164,6 +137,7 @@ document.addEventListener('keydown', e => {
   }
 });
 back.addEventListener('click', () => {
+  if (stepBack()) return;
   sync();
   reveal.focus({preventScroll:true});
 });
@@ -177,7 +151,7 @@ reveal.addEventListener('click', async () => {
   }
   if (history.length) return;
   reveal.hidden = byId('empty').hidden = byId('error').hidden = true;
-  byId('result').hidden = outfit.hidden = false;
+  byId('result').hidden = makePack.hidden = outfit.hidden = false;
   back.disabled = false;
   if (matchMedia('(max-width: 539px)').matches) byId('preview').scrollIntoView({block:'nearest'});
 });

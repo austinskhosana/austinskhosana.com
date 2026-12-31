@@ -483,16 +483,9 @@ button:active:not(:disabled) { transform: scale(.975); }
 }
 
 .tip-icon {
-  display: grid;
   flex: 0 0 1.2rem;
   width: 1.2rem;
   height: 1.2rem;
-  place-items: center;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  font-size: .78rem;
-  font-weight: 700;
-  line-height: 1;
 }
 
 .step-footer {
@@ -610,7 +603,9 @@ button:active:not(:disabled) { transform: scale(.975); }
     padding-block: 0;
   }
 
-  .cookbook:not(.everyday-things) .step-meta { align-items: flex-start; }
+  /* The label stays level with the card's top edge; the badge centres on it without adding height. */
+  .cookbook:not(.everyday-things) .step-meta { align-content: flex-start; }
+  .cookbook:not(.everyday-things) .grownup { margin-block: -1rem; }
   #step-count {
     line-height: 1;
     text-box: trim-both cap alphabetic;

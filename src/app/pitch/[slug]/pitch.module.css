@@ -1067,7 +1067,7 @@
 
 .kaleThread .messageBubble {
   box-sizing: content-box;
-  max-width: calc(min(30em, 100vw - 48px) - 1.6em);
+  max-width: calc(min(31.5em, 100vw - 48px) - 1.6em);
   padding: 0.52em 0.8em;
   border-radius: 1.05em;
   font-size: inherit;
