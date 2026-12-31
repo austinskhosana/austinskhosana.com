@@ -7,7 +7,7 @@ body {
   --tray-height: clamp(62px, 10svh, 94px);
 }
 .studio {
-  width: min(92vw, 1320px, 164svh);
+  width: min(92vw, 1560px, 164svh);
   height: 100svh;
   min-height: 340px;
   margin-inline: auto;
@@ -23,7 +23,7 @@ body {
 .studio[data-view="play"] [data-for]:not([data-for~="play"]),
 .studio[data-view="saved"] [data-for]:not([data-for~="saved"]) { display: none; }
 .studio > h1, .studio > button { grid-area: 1 / 1; align-self: center; }
-.studio .toolbar-back { justify-self: start; width: var(--target); color: #49443f; }
+.studio .toolbar-back { justify-self: start; width: var(--target); min-height: var(--target); color: #49443f; }
 .corner { grid-area: 1 / 1; justify-self: end; align-self: center; display: flex; gap: 8px; }
 .corner button { min-height: 46px; padding: .4em 1.05em; font-size: clamp(15px, 1.25vw, 18px); }
 [hidden] { display: none !important; }
@@ -67,24 +67,27 @@ button svg { width: 1.28em; height: 1.28em; fill: none; stroke: currentColor; st
 .quiet { padding-inline: 1.1em; background: var(--tool); }
 
 /* Choose an idea */
-.ideas { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); min-height: 0; }
+/* Spare height goes above and below the games, so their cards keep a wide shape. */
+.ideas { display: flex; flex-direction: column; min-height: 0; }
 /* The studio's name is the heading; the question under it is its supporting line. */
 .studio[data-view="idea"] { row-gap: clamp(4px, .9svh, 12px); }
-.studio[data-view="idea"] h1 { font-size: clamp(30px, min(4.7vw, 7.6svh), 68px); line-height: 1.04; }
-.ideas h2 { margin-bottom: clamp(14px, 3svh, 34px); color: var(--muted); font-size: clamp(18px, 1.95vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; text-align: center; }
-#starters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 24px); min-height: 0; }
+/* It sits lower than on the other screens, while the buttons keep to the corners. */
+.studio[data-view="idea"] h1 { margin-top: clamp(0px, 26svh - 135px, 96px); font-size: clamp(30px, min(4.7vw, 7.6svh), 68px); line-height: 1.04; }
+.studio[data-view="idea"] .toolbar-back { align-self: start; }
+.studio[data-view="idea"] .corner { align-self: start; margin-top: calc((var(--target) - 46px)/2); }
+.ideas h2 { margin-bottom: clamp(14px, 6svh - 17px, 44px); color: var(--muted); font-size: clamp(18px, 1.95vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; text-align: center; }
+#starters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 24px); margin-bottom: auto; }
 #starters button {
   display: grid;
-  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template: auto 1fr / minmax(0, 1fr);
   gap: 0;
-  min-height: 0;
   padding: clamp(8px, 1vw, 14px);
   border-radius: 26px;
   font-size: clamp(16px, 1.45vw, 21px);
   font-weight: 600;
   letter-spacing: -.02em;
 }
-#starters img { width: 100%; height: 100%; min-height: 0; border-radius: 16px; object-fit: cover; }
+#starters img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 16px; object-fit: cover; }
 #starters span { padding: clamp(8px, 1.6svh, 16px) 4px clamp(4px, .8svh, 10px); line-height: 1.15; text-wrap: balance; white-space: normal; display: grid; place-items: center; }
 
 /* Draw with the Kale pen */
@@ -221,13 +224,13 @@ button svg { width: 1.28em; height: 1.28em; fill: none; stroke: currentColor; st
 #suggestions button { min-height: 48px; padding-inline: 1em; border-radius: 99px; background: var(--tool); font-size: clamp(14px, 1.2vw, 17px); }
 #suggestions button:focus-visible { outline-offset: -3px; }
 #idea-talk .helper { display: flex; flex-direction: column; align-items: center; }
-#idea-talk #composer { order: -1; padding: 12px; border-radius: 26px; }
+#idea-talk #composer { order: -1; width: min(100%, max(760px, 66vw), 900px); padding: 12px; border-radius: 26px; }
 #idea-talk #words { max-height: 2.6em; font-size: clamp(18px, 1.8vw, 25px); }
 #idea-talk #mic { width: 60px; height: 60px; background: #e5612b; color: #fff; }
 #idea-talk #mic svg { width: 29px; height: 29px; }
 #idea-talk #composer[data-listening] #mic { background: #a83c26; }
 #idea-talk #reply { color: var(--muted); font-size: clamp(15px, 1.35vw, 18px); font-weight: 500; }
-.or { display: flex; align-items: center; min-height: 44px; margin-block: clamp(10px, 2svh, 24px) clamp(4px, .8svh, 10px); }
+.or { display: flex; align-items: center; min-height: 44px; margin-block: auto clamp(4px, .8svh, 10px); padding-top: clamp(10px, 2svh, 24px); }
 .or p { font-size: clamp(20px, 1.95vw, 29px); font-weight: 700; letter-spacing: -.035em; }
 
 /* Save it */
@@ -260,7 +263,7 @@ button svg { width: 1.28em; height: 1.28em; fill: none; stroke: currentColor; st
   .studio:not([data-view="draw"]) { grid-template-rows: auto auto auto; align-content: start; padding-bottom: 0; }
   h1 { font-size: min(5.65vw, 28px); }
   #starters { grid-template-columns: minmax(0, 1fr); }
-  #starters button { grid-template-rows: 150px auto; }
+  #starters img { height: 150px; aspect-ratio: auto; }
   #starters span { min-height: 0; }
   .drawing { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
   .brief h2 { font-size: 30px; }
@@ -273,7 +276,8 @@ button svg { width: 1.28em; height: 1.28em; fill: none; stroke: currentColor; st
   #suggestions button { flex: none; }
   #how { max-width: 88%; }
   h1 { max-width: calc(100% - 7rem); }
-  .studio[data-view="idea"] h1 { max-width: calc(100% - 13rem); font-size: 28px; }
+  .studio[data-view="idea"] h1 { max-width: calc(100% - 13rem); margin-top: 0; font-size: 28px; }
+  .studio[data-view="idea"] :is(.toolbar-back, .corner) { align-self: center; margin-top: 0; }
   .studio[data-view="play"] h1 { justify-self: start; margin-left: 0; max-width: calc(100% - 8.5rem); text-align: left; }
   .studio[data-view="play"] h1 { margin-left: 48px; max-width: calc(100% - 13.5rem); font-size: 19px; }
   .corner button { padding-inline: .8em; }
