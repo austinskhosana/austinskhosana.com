@@ -1,4 +1,4 @@
-import { newMark, paintMark } from '../drawing.js';
+import { holdPen, newMark, paintMark } from '../drawing.js';
 import { starterHero } from './art.js';
 import { listener } from '../listen.js';
 import { games, growing } from './games.js';
@@ -232,14 +232,15 @@ function sketch(line) {
   else if (page.noun) setPage(null);
   show('draw');
 }
-for (const [id, {idea, colour}] of Object.entries(games)) {
+for (const [id, {idea, colour, label}] of Object.entries(games)) {
   const button = document.createElement('button');
-  const label = document.createElement('span');
+  const category = document.createElement('span'), title = document.createElement('strong');
   button.type = 'button';
   button.style.background = colour;
-  label.textContent = idea;
+  category.textContent = label;
+  title.textContent = idea;
   button.innerHTML = '<img src="/kale-demo/my-first-game-studio/'+id+'.webp" width="720" height="600" alt="">';
-  button.append(label);
+  button.append(category,title);
   button.addEventListener('click', async () => {
     if (busy || !await speak(idea)) return;
     begin(plain(id,games[id].world),null,'',games[id].building);
@@ -655,7 +656,6 @@ byId('new-game').addEventListener('click', () => show('idea'));
 /* ---------- The drawing pad ---------- */
 
 const pad = byId('pad');
-const pen = byId('pen');
 const PAGE = 900;
 const page = {base:leaf, noun:null, own:false, made:null, marks:[], undone:[]};
 const copyPage = () => ({...page, marks:[...page.marks], undone:[...page.undone]});
@@ -735,7 +735,7 @@ function syncPad() {
   byId('draw-tip').textContent = (page.marks.length || editing || !opener ? '' : opener+' ')+(empty ? 'What does your '+(who ?? 'hero')+' look like? This is who you’ll play as.'
     : editing ? 'Draw on it, or start again. Your game will wait for you.'
     : own ? 'Looking good! This is who you’ll play as.'
-    : (who ? 'Here’s your '+who : 'This is Kale Leaf')+'. Colour it in, or start again and draw your own.');
+    : (who ? 'Here’s your '+who : 'This is Kale Leaf')+'. Color it in, or start again and draw your own.');
   byId('leaf').textContent = page.own ? 'Bring my hero back' : who ? 'Use Kale’s '+who : 'Use Kale Leaf';
   byId('use-hero').disabled = empty;
   byId('leaf').hidden = !empty;
@@ -754,16 +754,7 @@ function addPoints(event) {
   }
   redrawPad();
 }
-// The Kale pen follows the pointer, nib first, and lies down when you leave the page.
-function movePen({clientX, clientY}) {
-  const rect = pad.getBoundingClientRect();
-  pen.dataset.busy = '';
-  pen.style.translate = (clientX-rect.left) + 'px ' + (clientY-rect.top) + 'px';
-}
-function restPen() {
-  delete pen.dataset.busy;
-  pen.style.translate = '';
-}
+holdPen(pad);
 pad.addEventListener('pointerdown', event => {
   if (stroke || event.button !== 0 || !event.isPrimary) return;
   event.preventDefault();
@@ -772,18 +763,14 @@ pad.addEventListener('pointerdown', event => {
   page.undone.length = 0;
   page.marks.push(stroke.mark);
   addPoints(event);
-  movePen(event);
   syncPad();
 });
 pad.addEventListener('pointermove', event => {
-  if (event.isPrimary) movePen(event);
   if (stroke?.id === event.pointerId) addPoints(event);
 });
-pad.addEventListener('pointerleave', () => { if (!stroke) restPen(); });
 for (const type of ['pointerup','pointercancel','lostpointercapture']) pad.addEventListener(type, event => {
   if (stroke?.id !== event.pointerId) return;
   stroke = null;
-  if (event.pointerType !== 'mouse') restPen();
 });
 function edit(action) {
   stroke = null;

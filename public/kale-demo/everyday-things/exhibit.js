@@ -1,4 +1,4 @@
-import { exhibits } from './exhibits.js?v=4';
+import { exhibits } from './exhibits.js?v=5';
 
 const params = new URLSearchParams(location.search);
 const exhibit = exhibits.find(item => item.id === params.get('exhibit')) ?? exhibits[0];
@@ -133,7 +133,7 @@ function showExhibit() {
     instruction.hidden = true;
     picker.hidden = true;
     detail.hidden = false;
-    back.disabled = false;
+    back.hidden = false;
     tileTitle.focus();
   });
 
@@ -141,7 +141,7 @@ function showExhibit() {
     updateTile(exhibit);
     instruction.hidden = false;
     detail.hidden = true;
-    back.disabled = true;
+    back.hidden = true;
     picker.hidden = false;
     selectedButton?.focus();
     selectedButton = undefined;

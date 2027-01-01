@@ -45,6 +45,8 @@ const featureSays = {
   fire:'Hold Fire to pop the balloons.', babies:'Three babies hatched, and they’re following you.',
 };
 const materials = {chocolate:'#7a4a2e', gold:'#ffc21f', ice:'#a9e1f7', lava:'#ff5a14', candy:'#ff7fbd', sweets:'#ff7fbd', cheese:'#ffd24a', grass:'#6fbf52', sand:'#f0cf86', rainbow:'rainbow', rainbows:'rainbow', snow:'#ffffff', jelly:'#ff5d7a', bananas:'#ffe04a', water:'#43b2de', wood:'#a9713f', metal:'#b4bcc6', diamonds:'#a5ecff', slime:'#8fd13f', marshmallow:'#ffe3ee', marshmallows:'#ffe3ee', milk:'#fffdf5', pizza:'#f0a03c'};
+// The world each material belongs in, for a new game that doesn't say where it is.
+const homes = {candy:'candy', sweets:'candy', chocolate:'candy', jelly:'candy', marshmallow:'candy', marshmallows:'candy', ice:'snow', snow:'snow', lava:'volcano'};
 const featureGone = {rockets:'The rockets are gone.', dinosaurs:'The dinosaurs went home.', jumps:'The jumps are gone.', jetpack:'No more jetpack.', mushrooms:'The mushrooms are gone.', slimes:'The slimes are gone.', fire:'No more fire.', babies:'The babies flew home.'};
 const partNames = {sky:'The sky is', ground:'The ground is', road:'The road is', trees:'The trees are', water:'The water is', rock:'The mountains are', all:'Everything is'};
 const kindNames = {racer:'racing', hopper:'jumping', dragon:'flying'};
@@ -120,7 +122,7 @@ export function understand(text, now = null) {
     says.push(partNames[part]+' made of '+made[2].replaceAll('-',' ')+' now.');
     words.forEach((word, i) => { if (word === made[1] || word === made[2]) used.add(i); });
   }
-  if (now && said(/\b(normal|old|usual) (colours?|colors?)\b/)) { game.paint = {}; says.push('The colours are back to normal.'); }
+  if (now && said(/\b(normal|old|usual) (colours?|colors?)\b/)) { game.paint = {}; says.push('The colors are back to normal.'); }
   const swapped = joined.match(/\b(?:make|turn|change) (?:the |my )?(dragon|kart|car|slimes?|balloons?|rivals|racers|baddies|monsters) (?:into |to |in to |be )?(?:an? |some )?([a-z-]+)$/);
   let swap = null;
   if (swapped && single(swapped[2])) {
@@ -128,7 +130,7 @@ export function understand(text, now = null) {
     words.forEach((word, i) => used.add(i));
   }
   const resize = joined.match(/\b(trees?|mountains?|road|track|islands?|hills?|water|sky)\b.*\b(bigger|taller|smaller|wider|longer|shorter|higher)\b/);
-  if (now && resize) return {game, title, changed:false, heard:true, says:['I can’t change the size of the '+resize[1]+' yet. I can change the colour, or add things around it.']};
+  if (now && resize) return {game, title, changed:false, heard:true, says:['I can’t change the size of the '+resize[1]+' yet. I can change the color, or add things around it.']};
   if (now && kind === 'racer' && said(/\bwithout (the |any |all )*(rivals?|racers?|others?|other racers|karts?)\b/)) return {game, title, changed:false, heard:true, says:['A race needs someone to beat. Tell me who, and I’ll swap them in.']};
 
   /* Colours: "a pink sky", "make the sky pink", "make everything purple" */
@@ -205,7 +207,7 @@ export function understand(text, now = null) {
   if (game.float && said(/\b(normal|less|more|stop|without) (gravity|jumps?|jumping|floating|floaty)\b/)) { game.float = false; says.push('Back to normal jumps.'); }
   if (said(/\b(night|nighttime|night time|midnight|dark|starry)\b/) && !place?.night) {
     const night = !without(/\b(night|nighttime|midnight|dark|starry)\b/);
-    if (game.night !== night) says.push(night ? 'It’s night time. Look at the stars.' : 'The sun is up.');
+    if (game.night !== night) says.push(night ? 'It’s nighttime. Look at the stars.' : 'The sun is up.');
     game.night = night;
   }
   if (said(/\b(day|daytime|day time|sunny|sunshine|morning)\b/) && !said(/birthday/) && game.night) { game.night = false; says.push('The sun is up.'); }
@@ -321,6 +323,11 @@ export function understand(text, now = null) {
   if (!now) {
     // Superheroes and birds don't need a dragon to fly.
     if (kind === 'dragon' && hero && !ride && !words.includes('dragon')) game.ride = 'self';
+    // "Islands made of candy" is candy land, already in its own colors. A cheese track runs through green hills.
+    if (!game.world && made && Object.keys(game.paint).length) {
+      game.world = homes[made[2]] ?? 'meadow';
+      if (['candy','sweets','snow'].includes(made[2])) delete game.paint[target(made[1])];
+    }
     if (!game.world) game.world = said(/\b(swim|swims|swimming|submarine|mermaid)\b/) ? 'sea' : ['meadow','candy','space','snow','volcano','sea'][kind === 'hopper' ? game.seed%6 : game.seed%3*2%6];
     const cant = words.find(word => has(others,word));
     const opener = (cant ? 'I can’t make '+cant.replaceAll('-',' ')+' games yet, so I turned it into ' : 'Here’s ')+describe(game)+'.';
@@ -330,13 +337,13 @@ export function understand(text, now = null) {
   const changed = JSON.stringify(game) !== JSON.stringify(now);
   // Nothing new to say: either it's done already, or Kale didn't follow.
   const heard = says.length > 0 || used.size > 0 || words.some(word => single(word) || target(word)) && !said(/\b(can|could|make|how|why|what)\b/) || Object.values(FEATURES).flat().some(feature => joined.includes(feature.slice(0,-1)));
-  return {game, title, heard, changed:changed || Boolean(title), says:says.length ? says : [heard ? 'It’s like that already. What else shall we change?' : 'I don’t know how to do that yet. Try a place, a colour, an animal, or something to collect.']};
+  return {game, title, heard, changed:changed || Boolean(title), says:says.length ? says : [heard ? 'It’s like that already. What else shall we change?' : 'I don’t know how to do that yet. Try a place, a color, an animal, or something to collect.']};
 }
 const same = nouns => nouns.length === 1 && plural(nouns[0]) === nouns[0] && !['fish','sheep','deer','squid','reindeer','buffalo','oranges','jellyfish'].includes(nouns[0]);
 
-const worldNames = {meadow:'green hills', space:'space', candy:'a land of sweets', snow:'the snow', volcano:'a land of lava', sea:'the sea'};
+const worldNames = {meadow:'green hills', space:'space', candy:'a land of candy', snow:'the snow', volcano:'a land of lava', sea:'the sea'};
 export function describe({kind, world, crowd, collect, ride, on, night, things, land}) {
-  const at = {Beach:'at the beach', Jungle:'in the jungle', Desert:'in the desert', City:'in the city', Farm:'on a farm', Spooky:'in a spooky land', Magic:'in fairyland', Kingdom:'in a kingdom', Autumn:'in autumn', Garden:'in a garden', Party:'at a party', Dinosaur:'in dinosaur times', Funfair:'at a funfair', Safari:'on safari', Christmas:'at Christmas', Moon:'on the moon'}[land];
+  const at = {Beach:'at the beach', Jungle:'in the jungle', Desert:'in the desert', City:'in the city', Farm:'on a farm', Spooky:'in a spooky land', Magic:'in fairyland', Kingdom:'in a kingdom', Autumn:'in autumn', Garden:'in a garden', Party:'at a party', Dinosaur:'in dinosaur times', Carnival:'at a carnival', Funfair:'at a carnival', Safari:'on safari', Christmas:'at Christmas', Moon:'on the moon'}[land];
   const where = at ? ' '+at : world === 'sea' ? ' under the sea' : world === 'space' ? ' in space' : world === 'meadow' ? '' : ' in '+worldNames[world];
   const base = kind === 'racer' ? 'a race' : kind === 'hopper' ? 'a jumping game' : world === 'sea' ? 'a swimming game' : 'a flying game';
   const rivals = crowd.length ? (kind === 'racer' ? ' against ' : ' with ')+both(crowd.map(plural)) : on.includes('dinosaurs') ? ' against dinosaurs' : '';
@@ -345,7 +352,7 @@ export function describe({kind, world, crowd, collect, ride, on, night, things, 
 }
 export function makeTitle({kind, world, crowd, ride, hero, things, collect, on, place = [], land}) {
   const who = crowd[0] ?? (ride === 'self' ? null : ride) ?? hero ?? (on.includes('dinosaurs') ? 'dinosaur' : null) ?? collect[0] ?? things.find(noun => !place.includes(noun)) ?? '';
-  const where = land || ({space:'Space', candy:'Sweetie', snow:'Snowy', volcano:'Lava', sea:'Ocean'}[world] ?? '');
+  const where = land || ({space:'Space', candy:'Candy', snow:'Snowy', volcano:'Lava', sea:'Ocean'}[world] ?? '');
   const what = {racer:'Race', hopper:'Jump', dragon:world === 'sea' ? 'Swim' : who ? 'Flight' : 'Dragon Flight'}[kind];
   const words = [where,who.split('-').map(upper).join(' '),what].filter((word, i, all) => word && word.toLowerCase() !== all[i+1]?.toLowerCase());
   return words.join(' ').split(' ').length < 2 ? {racer:'Super Race', hopper:'Super Jump', dragon:'Super Flight'}[kind] : words.join(' ');

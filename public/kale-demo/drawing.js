@@ -8,8 +8,8 @@ const saturation = document.querySelector('#saturation');
 const brightness = document.querySelector('#brightness');
 const pens = document.querySelectorAll('[data-tool]');
 const paints = [
-  ['Blue','#509ee0'], ['Orange','#ed5523'], ['Sunflower','#ffbe37'],
-  ['Green','#809e3c'], ['Grape','#793cab'], ['Pink','#f44d76']
+  ['Blue','#55a2de'], ['Orange','#e75619'], ['Sunflower','#fbc246'],
+  ['Green','#819e42'], ['Grape','#793cab'], ['Pink','#f44d76']
 ];
 let paint = paints[0][1];
 let tool = 'pen';
@@ -96,19 +96,66 @@ tray.addEventListener('focusout', event => {
   if (event.relatedTarget && !tray.contains(event.relatedTarget)) closePicker();
 });
 
+// The Kale pen follows the pointer, nib first, and lies down when it leaves the page.
+export function holdPen(page) {
+  const pen = document.querySelector('#pen');
+  const rest = () => {
+    delete pen.dataset.busy;
+    pen.style.translate = '';
+  };
+  for (const type of ['pointerdown','pointermove']) page.addEventListener(type, event => {
+    if (!event.isPrimary) return;
+    const rect = page.getBoundingClientRect();
+    pen.dataset.busy = '';
+    pen.style.translate = (event.clientX-rect.left) + 'px ' + (event.clientY-rect.top) + 'px';
+  });
+  page.addEventListener('pointerleave',rest);
+  for (const type of ['pointerup','pointercancel']) page.addEventListener(type, event => {
+    if (event.pointerType !== 'mouse') rest();
+  });
+}
+
 // Store tool parameters on each stroke so edits and replay never recolour old marks.
-const widths = {pencil:[10,2],marker:[72,13],pen:[21,4],eraser:[100,22]};
+const widths = {pencil:[13,2.5],marker:[72,13],pen:[21,4],eraser:[100,22]};
 export function newMark(scale) {
   const [units, minimum] = widths[tool];
   return {points:[], tool, colour:paint, size:Math.max(units, minimum/scale)};
 }
 
+// Pencil catches on the paper, so its color is full of tiny gaps. They stay put when the page is redrawn.
+const GRAIN = 160;
+const grains = new Map();
+function grain(ctx, colour) {
+  if (!grains.has(colour)) {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = GRAIN;
+    const tc = tile.getContext('2d');
+    const paper = tc.createImageData(GRAIN,GRAIN);
+    let seed = 7;
+    for (let i=3; i<paper.data.length; i+=4) {
+      seed = (seed*16807)%2147483647;
+      const rough = seed/2147483647;
+      paper.data[i] = rough < .3 ? 70+rough*250 : 185+rough*70;
+    }
+    tc.putImageData(paper,0,0);
+    tc.globalCompositeOperation = 'source-in';
+    tc.fillStyle = colour;
+    tc.fillRect(0,0,GRAIN,GRAIN);
+    // The wheel can make endless colors, so only the latest few are kept.
+    if (grains.size > 40) grains.delete(grains.keys().next().value);
+    grains.set(colour,tile);
+  }
+  const pattern = ctx.createPattern(grains.get(colour),'repeat');
+  pattern.setTransform(new DOMMatrix().scale(1.7));
+  return pattern;
+}
+
 export function paintMark(ctx, {points, colour, size, tool}) {
   ctx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
-  ctx.globalAlpha = tool === 'marker' ? .44 : tool === 'pencil' ? .8 : 1;
+  ctx.globalAlpha = tool === 'marker' ? .44 : 1;
   ctx.lineCap = tool === 'marker' ? 'square' : 'round';
   const start = points[0];
-  ctx.strokeStyle = ctx.fillStyle = colour;
+  ctx.strokeStyle = ctx.fillStyle = tool === 'pencil' ? grain(ctx,colour) : colour;
   ctx.lineWidth = size;
   ctx.beginPath();
   if (points.length === 1) {
@@ -124,11 +171,4 @@ export function paintMark(ctx, {points, colour, size, tool}) {
   }
   ctx.lineTo(points.at(-1).x,points.at(-1).y);
   ctx.stroke();
-  if (tool === 'pencil') {
-    ctx.globalAlpha = .35;
-    ctx.lineWidth = size*.46;
-    ctx.setLineDash([size*.2,size*.65]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
 }

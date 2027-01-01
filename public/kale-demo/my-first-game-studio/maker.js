@@ -89,6 +89,8 @@ const readFiles = () => files ??= Promise.all(FILES.map(async path => {
   return [path.split('/').pop(),await answer.text()];
 })).catch(error => { files = null; throw error; });
 
+const readFont = () => fetch('/kale-demo/assets/fonts/vend-sans.woff2').then(answer => answer.ok ? answer.arrayBuffer() : null).catch(() => null);
+
 // Nothing may load over the network in here, so the page is handed its code and builds itself.
 const PAGE = `<!doctype html>
 <html lang="en">
@@ -104,6 +106,8 @@ const PAGE = `<!doctype html>
   addEventListener('message', function begin({source, data}) {
     if (source !== parent || data?.type !== 'files') return;
     removeEventListener('message',begin);
+    // For the signs. A game still runs without it.
+    if (data.font) document.fonts.add(new FontFace('Vend Sans',data.font,{weight:'400 700'}));
     const made = {};
     for (const [name, text] of data.files) {
       const linked = text.replace(/((?:from|import)\\s*)(["'])[^"']*?([\\w.-]+\\.js)\\2/g,(all, start, quote, file) => made[file] ? start+quote+made[file]+quote : all);
@@ -138,7 +142,7 @@ export function createCabinet(host, hear) {
   }
   addEventListener('message', ({source, data}) => {
     if (!frame || source !== frame.contentWindow || typeof data?.type !== 'string') return;
-    if (data.type === 'open') { const mine = frame; readFiles().then(list => mine.contentWindow?.postMessage({type:'files', files:list},'*'),close); return; }
+    if (data.type === 'open') { const mine = frame; Promise.all([readFiles(),readFont()]).then(([files, font]) => mine.contentWindow?.postMessage({type:'files', files, font},'*'),close); return; }
     if (data.type === 'here') return frame.woke();
     if (data.type === 'photo') return photo?.(String(data.picture));
     if (data.type === 'ready' || data.type === 'broken') {

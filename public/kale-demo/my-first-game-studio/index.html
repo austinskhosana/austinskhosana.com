@@ -5,8 +5,10 @@
   <!-- A game can't send its own frame to another website. -->
   <meta http-equiv="Content-Security-Policy" content="frame-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FEF7EC">
+  <meta name="theme-color" content="#F8F6F0">
   <title>My First Game Studio</title>
+  <link rel="preload" href="/kale-demo/assets/fonts/vend-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/kale-demo/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/kale-demo/styles.css">
   <link rel="stylesheet" href="/kale-demo/drawing.css">
   <link rel="stylesheet" href="/kale-demo/my-first-game-studio/studio.css">
@@ -55,7 +57,7 @@
       </div>
       <div class="pad">
         <canvas id="pad" aria-label="Draw with your pen, a finger or a mouse">Drawing pad</canvas>
-        <img id="pen" src="/kale-demo/my-first-game-studio/pen.webp" width="438" height="620" alt="" draggable="false">
+        <img id="pen" src="/kale-demo/assets/pen.webp" width="532" height="760" alt="" draggable="false">
       </div>
     </section>
 
@@ -86,70 +88,60 @@
     <div class="tray" id="tools" data-for="draw" role="group" aria-label="Drawing tools">
       <div class="history">
         <button id="undo" type="button" disabled aria-label="Undo" title="Undo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 6 6 6M3 10h11a5.5 5.5 0 0 1 0 11H9"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-4.5 4.5L9 14M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-2.5"/></svg>
         </button>
         <button id="redo" type="button" disabled aria-label="Redo" title="Redo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 6 6-6 6m6-6H10a5.5 5.5 0 0 0 0 11h5"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4.5 4.5L15 14m4.5-4.5H9a4.5 4.5 0 0 0 0 9h2.5"/></svg>
         </button>
       </div>
       <div class="pens" role="group" aria-label="Choose a tool">
         <svg class="definitions" aria-hidden="true" width="0" height="0">
           <defs>
             <linearGradient id="barrel">
-              <stop stop-color="#c9c9cb"/><stop offset=".18" stop-color="#f1f1f1"/>
-              <stop offset=".38" stop-color="white"/><stop offset=".7" stop-color="#f5f5f5"/><stop offset="1" stop-color="#c1c1c5"/>
-            </linearGradient>
-            <linearGradient id="shade">
-              <stop stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".24"/>
-              <stop offset=".68" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
-            </linearGradient>
-            <linearGradient id="steel">
-              <stop stop-color="#8c8b8a"/><stop offset=".35" stop-color="#eee"/><stop offset=".68" stop-color="#d2d2d2"/><stop offset="1" stop-color="#848484"/>
+              <stop stop-color="#dedede"/><stop offset=".3" stop-color="#f1f1f1"/>
+              <stop offset=".5" stop-color="#fff"/><stop offset=".72" stop-color="#f3f3f3"/><stop offset="1" stop-color="#dcdcdc"/>
             </linearGradient>
           </defs>
         </svg>
         <button data-tool="pencil" aria-pressed="false" aria-label="Pencil" title="Pencil">
           <svg viewBox="0 0 44 100" aria-hidden="true">
-            <path d="M10 100V40L20 4Q22 -1 24 4L34 40V100Z" fill="#f8dfbd"/>
-            <path d="M10 40L20 4Q22 -1 24 4L34 40Z" fill="url(#shade)" stroke="none"/>
-            <path d="M17 15L20 4Q22 -1 24 4L27 15Q22 13 17 15Z" fill="currentColor" stroke="none"/>
-            <path d="M10 100V40Q12 35 16 39Q22 33 28 39Q32 35 34 40V100" fill="currentColor"/>
-            <path d="M10 40H16V100H10Z" fill="#fff" opacity=".3" stroke="none"/>
-            <path d="M28 39H34V100H28Z" fill="#000" opacity=".12" stroke="none"/>
+            <path d="M10 101V41L19.9 3.5Q22-.5 24.1 3.5L34 41V101Z" fill="#fae9c8"/>
+            <path d="M24 3.5 34 41H28Z" fill="#000" opacity=".06" stroke="none"/>
+            <path d="M17.2 14 19.9 3.5Q22-.5 24.1 3.5L26.8 14Q22 12.6 17.2 14Z" fill="currentColor" stroke="none"/>
+            <path d="M10.7 101V44Q10.7 41 13.4 41T16 44V101ZM28 101V44Q28 41 30.6 41T33.3 44V101Z" fill="currentColor" stroke="none"/>
+            <path d="M10.7 101V44Q10.7 41 13.4 41T16 44V101Z" fill="#fff" opacity=".35" stroke="none"/>
+            <path d="M28 101V44Q28 41 30.6 41T33.3 44V101Z" fill="#000" opacity=".16" stroke="none"/>
+            <path d="M16 101V43.5Q16 39.5 20 39.5H24Q28 39.5 28 43.5V101Z" fill="currentColor" stroke="none"/>
           </svg>
         </button>
         <button data-tool="marker" aria-pressed="false" aria-label="Marker" title="Marker">
           <svg viewBox="0 0 44 100" aria-hidden="true">
-            <path d="M14 25V6L30 12V25" fill="currentColor"/>
-            <path d="M14 25V6L30 12V25" fill="url(#shade)" stroke="none"/>
-            <path d="M7 100V44L12 29V22H32V29L37 44V100" fill="url(#barrel)"/>
-            <path d="M7 44H37V55H7Z" fill="url(#steel)"/>
-            <path d="M7 55H37V63H7Z" fill="currentColor" stroke="none"/>
+            <path d="M15 20V3.6Q15 1.6 16.8 2.4L27.8 7.5Q29 8.1 29 9.4V20Z" fill="currentColor"/>
+            <path d="M10 101V43Q10 39 12.1 36T14.2 31V19H29.8V31Q29.8 33 31.9 36T34 43V101Z" fill="url(#barrel)"/>
+            <path d="M10 48H34V59H10Z" fill="#8f8f8f"/>
           </svg>
         </button>
         <button data-tool="pen" aria-pressed="true" aria-label="Pen" title="Pen">
           <svg viewBox="0 0 44 100" aria-hidden="true">
-            <path d="M19 16L21 3Q22 0 23 3L25 16Z" fill="url(#steel)" stroke="#646264"/>
-            <path d="M17 21L19 12H25L27 21Z" fill="currentColor"/>
-            <path d="M10 100V49L17 20H27L34 49V100" fill="url(#barrel)" stroke="#666"/>
-            <path d="M10 49H34V52H10Z" fill="#343234" stroke="none"/>
-            <path d="M10 56H34V63H10Z" fill="currentColor" stroke="none"/>
-            <path d="M10 55H34V100H10Z" fill="url(#shade)" stroke="none"/>
+            <path d="M10 101V41L19.9 3.5Q22-.5 24.1 3.5L34 41V101Z" fill="url(#barrel)"/>
+            <path d="M18 10.8 19.9 3.5Q22-.5 24.1 3.5L26 10.8Z" fill="#fff" stroke="none"/>
+            <path d="M18 10.8H26L27.1 15H16.9Z" fill="currentColor" stroke="none"/>
+            <path d="M10 49H34V51.4H10Z" fill="#222" stroke="none"/>
+            <path d="M10 101V41L19.9 3.5Q22-.5 24.1 3.5L34 41V101Z" fill="none"/>
           </svg>
         </button>
         <button data-tool="eraser" aria-pressed="false" aria-label="Eraser" title="Eraser">
           <svg viewBox="0 0 44 100" aria-hidden="true">
-            <rect x="4" y="13" width="36" height="88" rx="6" fill="#fffcfa"/>
-            <path d="M4 100V31H40V100" fill="#fad5d1" stroke="#dfbeba"/>
-            <path d="M4 31H40V100H4Z" fill="url(#shade)" opacity=".55" stroke="none"/>
-            <path d="M4 65H40V100H4Z" fill="url(#barrel)"/>
+            <rect x="1.5" y="2" width="41" height="110" rx="5.5" fill="#fff"/>
+            <path d="M9 17H35V55H9Z" fill="#f0aaa6" stroke="none"/>
+            <path d="M9 55H35V101H9Z" fill="url(#barrel)" stroke="none"/>
           </svg>
         </button>
       </div>
-      <div id="palette" role="group" aria-label="Drawing colours">
-        <button id="wheel" aria-label="Colour wheel" aria-expanded="false" aria-controls="picker" title="Colour wheel"></button>
+      <div id="palette" role="group" aria-label="Drawing colors">
+        <button id="wheel" aria-label="Color wheel" aria-expanded="false" aria-controls="picker" title="Color wheel"></button>
       </div>
-      <div id="picker" hidden role="group" aria-label="Custom colour">
+      <div id="picker" hidden role="group" aria-label="Custom color">
         <div id="spectrum" aria-hidden="true"><i></i></div>
         <label class="screen-reader-text" for="hue">Hue</label>
         <input type="range" class="screen-reader-text" id="hue" min="0" max="359" value="210">

@@ -10,7 +10,7 @@ const all = {...things,...scenery,...creatures};
 // Words that share a model: "bunny" and "rabbit".
 const same = {
   kitten:'cat', puppy:'dog', pony:'horse', lamb:'sheep', hen:'chicken', bunny:'rabbit', cheetah:'leopard', alligator:'crocodile', tortoise:'turtle', 't-rex':'dinosaur', trex:'dinosaur', dino:'dinosaur',
-  ladybug:'ladybird', caterpillar:'bug', king:'prince', queen:'princess', hero:'superhero', poop:'poo', biscuit:'cookie', donut:'doughnut', candy:'sweet', aeroplane:'plane', airplane:'plane', spaceship:'ufo', lorry:'truck',
+  ladybug:'ladybird', fries:'chip', caterpillar:'bug', king:'prince', queen:'princess', hero:'superhero', poop:'poo', biscuit:'cookie', donut:'doughnut', candy:'sweet', aeroplane:'plane', airplane:'plane', spaceship:'ufo', lorry:'truck',
   motorcycle:'motorbike', bicycle:'bike', broomstick:'broom', sledge:'sled', 'soccer-ball':'football', ball:'football', 'teddy-bear':'teddy', toy:'teddy', gift:'present', gem:'diamond', jewel:'diamond', crystal:'diamond',
 };
 const wordFor = new Map();

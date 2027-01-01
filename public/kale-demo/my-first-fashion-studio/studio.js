@@ -1,6 +1,6 @@
 import { jacket, width, height } from './sample.js';
 
-import { newMark, paintMark } from '../drawing.js';
+import { holdPen, newMark, paintMark } from '../drawing.js';
 import { stepBack } from './techpack.js';
 
 const byId = id => document.getElementById(id);
@@ -86,6 +86,7 @@ function addPoints(event) {
   }
   redraw();
 }
+holdPen(canvas);
 canvas.addEventListener('pointerdown', e => {
   if (active || e.button !== 0 || !e.isPrimary) return;
   e.preventDefault();

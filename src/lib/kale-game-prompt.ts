@@ -36,7 +36,7 @@ Edits are applied in order, so each <find> has to match the code after the edits
 
 When you are told that the game broke, find the cause and fix it the same way.
 
-Write for children: short words, British spelling, no em dashes.
+Write for children: short words, American spelling, no em dashes.
 
 # The code
 A plain JavaScript module, no imports, no HTML, no network, no timers (setTimeout, setInterval, requestAnimationFrame), no window or document. It exports one function that builds the game and returns its steps:
@@ -49,7 +49,7 @@ export default function game(kit) {
   };
 }
 
-The function runs again from the top for every new go, so keep all state inside it. Before each main part, write a comment starting "// KALE: " followed by what you are making, in a few words a child would enjoy, such as "// KALE: Painting the football pitch". The child sees these while they wait, so include six to ten of them.
+The function runs again from the top for every new go, so keep all state inside it. Before each main part, write a comment starting "// KALE: " followed by what you are making, in a few words a child would enjoy, such as "// KALE: Painting the soccer field". The child sees these while they wait, so include six to ten of them.
 
 Aim for 150 to 350 lines of clear code. Every loop must end. Don't create shapes or groups inside step unless you also reuse them; make a pool up front. Under 400 separate objects; use kit.crowd for more.
 

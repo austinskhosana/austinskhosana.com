@@ -36,7 +36,7 @@ const recipes = {
       },
       {
         title: 'Cook the pancakes',
-        instruction: 'Ask a grown-up to cook and flip small pancakes in a nonstick pan over medium heat until the centres reach 71°C (160°F).',
+        instruction: 'Ask a grownup to cook and flip small pancakes in a nonstick pan over medium heat until the centers reach 71°C (160°F).',
         grownup: true,
         objects: [
           ['batter', 'Batter', 'The grownup pours a little batter for each pancake.'],
@@ -72,11 +72,11 @@ const recipes = {
         ],
       },
       {
-        title: 'Add some colour',
+        title: 'Add some color',
         instruction: 'Rinse and dry the spinach. Tear it into little pieces and scatter it over the cheese with the grated carrot.',
         objects: [
           ['spinach', 'Spinach', 'Dry leaves keep your wrap from getting soggy.'],
-          ['carrot', 'Grated carrot', 'Use ready-grated carrot or ask a grown-up to grate it.'],
+          ['carrot', 'Grated carrot', 'Use ready-grated carrot or ask a grownup to grate it.'],
         ],
       },
       {
@@ -89,7 +89,7 @@ const recipes = {
       {
         title: 'Slice the spirals',
         grownup: true,
-        instruction: 'Ask a grown-up to cut the roll into small slices on a chopping board. Turn each one on its side to see the swirl!',
+        instruction: 'Ask a grownup to cut the roll into small slices on a chopping board. Turn each one on its side to see the swirl!',
         objects: [
           ['wrap', 'Wrap', 'The roll stays still when the flap is underneath.'],
           ['pinwheels', 'Pinwheels', 'Can you follow the green spiral from the middle to the edge?'],
@@ -110,7 +110,7 @@ const recipes = {
         title: 'Wash the berries',
         instruction: 'Wash your hands. Rinse the strawberries under running water and pull off the leafy tops.',
         objects: [
-          ['berries', 'Strawberries', 'Ripe red berries give your smoothie its pink colour.'],
+          ['berries', 'Strawberries', 'Ripe red berries give your smoothie its pink color.'],
           ['bowl', 'Bowl', 'Put the clean berries here as you pick off the tops.'],
         ],
       },
@@ -125,10 +125,10 @@ const recipes = {
       },
       {
         title: 'Blend it smooth',
-        instruction: 'Ask a grown-up to put everything in the blender, close the lid and blend until smooth. They can pour it into a glass.',
+        instruction: 'Ask a grownup to put everything in the blender, close the lid and blend until smooth. They can pour it into a glass.',
         grownup: true,
         objects: [
-          ['blender', 'Blender', 'Only a grown-up handles the blender and its sharp blades.'],
+          ['blender', 'Blender', 'Only a grownup handles the blender and its sharp blades.'],
         ],
       },
       {
@@ -153,18 +153,18 @@ const recipes = {
       {
         title: 'Get the oven ready',
         grownup: true,
-        instruction: 'Ask a grown-up to heat the oven to 200°C (400°F). Wash your hands and put the pita on a cold baking tray.',
+        instruction: 'Ask a grownup to heat the oven to 200°C (400°F). Wash your hands and put the pita on a cold baking tray.',
         objects: [
           ['pita', 'Pita', 'This little flatbread is your pizza base.'],
-          ['tray', 'Baking tray', 'A grown-up handles the tray once it goes in the oven.'],
+          ['tray', 'Baking tray', 'A grownup handles the tray once it goes in the oven.'],
         ],
       },
       {
         title: 'Swirl the sauce',
         instruction: 'Spoon the sauce onto the pita. Spread it in circles, leaving a little bare rim.',
         objects: [
-          ['sauce', 'Pizza sauce', 'Tomatoes give the sauce its bright red colour.'],
-          ['spoon', 'Spoon', 'Start in the middle and spiral outwards.'],
+          ['sauce', 'Pizza sauce', 'Tomatoes give the sauce its bright red color.'],
+          ['spoon', 'Spoon', 'Start in the middle and spiral outward.'],
           ['pita', 'Pita', 'The bare rim turns into a crispy crust.'],
         ],
       },
@@ -178,16 +178,16 @@ const recipes = {
       },
       {
         title: 'Bake the pizza',
-        instruction: 'Ask a grown-up to bake the pizza for 8–10 minutes, until the cheese bubbles. They take it out with oven mitts and slice it.',
+        instruction: 'Ask a grownup to bake the pizza for 8–10 minutes, until the cheese bubbles. They take it out with oven mitts and slice it.',
         grownup: true,
         objects: [
-          ['tray', 'Hot tray', 'Let the grown-up move the hot tray.'],
+          ['tray', 'Hot tray', 'Let the grownup move the hot tray.'],
           ['mozzarella', 'Cheese', 'Heat turns the shreds into a stretchy layer.'],
         ],
       },
       {
         title: 'Top it with basil',
-        instruction: 'Wait until your grown-up says the pizza is cool enough. Tear the basil over the slices.',
+        instruction: 'Wait until your grownup says the pizza is cool enough. Tear the basil over the slices.',
         objects: [
           ['basil', 'Basil', 'Tearing the leaves releases their scent.'],
           ['pizza', 'Pita pizza', 'Look for the golden spots in the cheese.'],
@@ -207,7 +207,7 @@ const recipes = {
       {
         title: 'Get the fruit ready',
         grownup: true,
-        instruction: 'Wash your hands and rinse the fruit. Ask a grown-up to cut the avocado, take out the stone and cut a lime wedge.',
+        instruction: 'Wash your hands and rinse the fruit. Ask a grownup to cut the avocado, take out the pit and cut a lime wedge.',
         objects: [
           ['avocado', 'Avocado', 'A ripe avocado gives a little when you press it gently.'],
           ['lime', 'Lime', 'A little juice adds a tangy taste.'],
@@ -225,10 +225,10 @@ const recipes = {
       {
         title: 'Toast the bread',
         grownup: true,
-        instruction: 'Ask a grown-up to toast the bread until golden and put it on a plate to cool.',
+        instruction: 'Ask a grownup to toast the bread until golden and put it on a plate to cool.',
         objects: [
           ['bread', 'Bread', 'Toasting makes the outside crisp.'],
-          ['toaster', 'Toaster', 'Leave the hot toaster to a grown-up.'],
+          ['toaster', 'Toaster', 'Leave the hot toaster to a grownup.'],
         ],
       },
       {
@@ -252,7 +252,7 @@ const recipes = {
     steps: [
       {
         title: 'Mash the mango',
-        instruction: 'Wash your hands. Use soft, pre-cut mango or ask a grown-up to peel and dice it. Mash it in a bowl until smooth.',
+        instruction: 'Wash your hands. Use soft, pre-cut mango or ask a grownup to peel and dice it. Mash it in a bowl until smooth.',
         objects: [
           ['mango', 'Mango', 'Soft, ripe mango is easy to squash.'],
           ['bowl', 'Bowl', 'The sides catch the juice as you mash.'],
@@ -261,23 +261,23 @@ const recipes = {
       },
       {
         title: 'Make golden swirls',
-        instruction: 'Take turns spooning mango and yogurt into two half-cup ice pop moulds. Leave a little space at the top.',
+        instruction: 'Take turns spooning mango and yogurt into two half-cup ice pop molds. Leave a little space at the top.',
         objects: [
           ['mango', 'Mango', 'Each spoonful makes a golden stripe.'],
           ['yogurt', 'Yogurt', 'A thick yogurt makes a creamy white stripe.'],
-          ['moulds', 'Moulds', 'The mixture needs a little room to grow as it freezes.'],
+          ['moulds', 'Molds', 'The mixture needs a little room to grow as it freezes.'],
         ],
       },
       {
         title: 'Freeze the pops',
-        instruction: 'Put the handles in. Stand the moulds upright in the freezer for at least 6 hours, until frozen solid.',
+        instruction: 'Put the handles in. Stand the molds upright in the freezer for at least 6 hours, until frozen solid.',
         objects: [
-          ['moulds', 'Moulds', 'Keeping the moulds upright stops the mixture spilling.'],
+          ['moulds', 'Molds', 'Keeping the molds upright stops the mixture spilling.'],
         ],
       },
       {
         title: 'Pop them out',
-        instruction: 'Run cool water over the outside of each mould for a few seconds. Gently pull the handle to slide out your pop.',
+        instruction: 'Run cool water over the outside of each mold for a few seconds. Gently pull the handle to slide out your pop.',
         objects: [
           ['pops', 'Mango pops', 'Every swirl looks a little different.'],
         ],
@@ -295,7 +295,7 @@ const recipes = {
     steps: [
       {
         title: 'Prep the filling',
-        instruction: 'Wash your hands. Ask a grown-up to rinse the avocado, remove the pit and dice a quarter of the fruit. They can drain and rinse the beans too.',
+        instruction: 'Wash your hands. Ask a grownup to rinse the avocado, remove the pit and dice a quarter of the fruit. They can drain and rinse the beans too.',
         grownup: true,
         objects: [
           ['avocado', 'Avocado', 'Small pieces fit inside a folded tortilla.'],
@@ -339,7 +339,7 @@ const recipes = {
     steps: [
       {
         title: 'Chop the apple',
-        instruction: 'Wash your hands and rinse the apple. Ask a grown-up to remove the core and cut half the apple into tiny cubes.',
+        instruction: 'Wash your hands and rinse the apple. Ask a grownup to remove the core and cut half the apple into tiny cubes.',
         grownup: true,
         objects: [
           ['apple', 'Apple', 'Small cubes soften faster than big chunks.'],
@@ -352,21 +352,21 @@ const recipes = {
         objects: [
           ['oats', 'Rolled oats', 'These flat flakes soak up milk as they cook.'],
           ['milk', 'Milk', 'Use twice as much milk as oats.'],
-          ['saucepan', 'Saucepan', 'Ask a grown-up to carry the pan to the stove.'],
+          ['saucepan', 'Saucepan', 'Ask a grownup to carry the pan to the stove.'],
         ],
       },
       {
         title: 'Cook until creamy',
-        instruction: 'Ask a grown-up to bring the mixture to a gentle bubble and stir over low heat for 5–8 minutes, until the apple is soft. They can serve it in a bowl.',
+        instruction: 'Ask a grownup to bring the mixture to a gentle bubble and stir over low heat for 5–8 minutes, until the apple is soft. They can serve it in a bowl.',
         grownup: true,
         objects: [
-          ['saucepan', 'Hot pan', 'The pan and steam are hot. Give your grown-up room to stir.'],
+          ['saucepan', 'Hot pan', 'The pan and steam are hot. Give your grownup room to stir.'],
           ['spoon', 'Spoon', 'Stirring keeps the oats from sticking to the bottom.'],
         ],
       },
       {
         title: 'Add a pinch',
-        instruction: 'Let the oats cool. When your grown-up says they’re ready, sprinkle a pinch of cinnamon on top.',
+        instruction: 'Let the oats cool. When your grownup says they’re ready, sprinkle a pinch of cinnamon on top.',
         objects: [
           ['cinnamon', 'Cinnamon', 'A pinch is the tiny amount you can pick up between two fingers.'],
           ['porridge', 'Apple oats', 'The oats get thicker as they cool.'],

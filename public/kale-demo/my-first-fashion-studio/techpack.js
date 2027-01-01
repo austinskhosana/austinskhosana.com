@@ -104,7 +104,7 @@ function updateSize() {
   guess.toggleAttribute('data-check',Boolean(odd));
   guess.textContent = !fit ? 'Fill in one and Kale will guess the rest.'
     : odd ? 'These don’t fit together. Can you measure your ' + places[odd].name.toLowerCase() + ' again?'
-    : guessing ? 'Grey numbers are Kale’s guess for size ' + fit.size.label + '.'
+    : guessing ? 'Gray numbers are Kale’s guess for size ' + fit.size.label + '.'
     : 'All measured by you.';
   build.disabled = !fit || Boolean(odd);
 }
@@ -272,7 +272,7 @@ function drawPack() {
       ],
     },
     fabric: {
-      tip: 'Tap a colour to see where it goes.',
+      tip: 'Tap a color to see where it goes.',
       rows: [
         {colour:'yellow', name:'Yellow cotton', value:need.yellow + ' cm', tip:'This makes the body, collar and button strip. Buy fabric 140 cm wide.'},
         {colour:'teal', name:'Teal cotton', value:sheet(need.sleeve), tip:'This makes one sleeve and its cuff.'},
@@ -367,7 +367,7 @@ save.addEventListener('click', () => {
   link.download = 'jacket-pattern-size-' + fit.size.label.replace('–','-') + '.pdf';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href),60000);
-  tip.textContent = 'Saved! It’s ' + pages + ' pages. Ask a grown-up to print it at 100% and help you sew it.';
+  tip.textContent = 'Saved! It’s ' + pages + ' pages. Ask a grownup to print it at 100% and help you sew it.';
 });
 
 point();

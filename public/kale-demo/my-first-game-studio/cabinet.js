@@ -102,8 +102,8 @@ function standing(figure, still) {
   if (!still) faces.push(figure);
   return put(holder);
 }
-function sign(words, {size = 1.5, colour = '#352e29', back = '#ffffff'} = {}) {
-  const board = document.createElement('canvas'), ink = board.getContext('2d'), font = '800 96px "Avenir Next",Avenir,"Nunito Sans",system-ui,sans-serif';
+function sign(words, {size = 1.5, colour = '#201b14', back = '#ffffff'} = {}) {
+  const board = document.createElement('canvas'), ink = board.getContext('2d'), font = '700 96px "Vend Sans",system-ui,sans-serif';
   ink.font = font;
   board.width = Math.ceil(ink.measureText(words).width)+90;
   board.height = 150;
@@ -379,6 +379,8 @@ const does = {
       drawing.width = image.width;
       drawing.height = image.height;
       drawing.getContext('2d').drawImage(image,0,0);
+      // So the signs are painted in Kale's font.
+      await document.fonts.load('700 96px "Vend Sans"').catch(() => {});
       make = await read(code);
       rehearse();
       setUp();

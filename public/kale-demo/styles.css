@@ -1,29 +1,67 @@
+/* Kale's own fonts, kept here so nothing loads from elsewhere. Both are under the SIL Open Font License. */
+@font-face {
+  font-family: "Vend Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/kale-demo/assets/fonts/vend-sans.woff2") format("woff2");
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/kale-demo/assets/fonts/inter.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
-  font-family: "Avenir Next", system-ui, sans-serif;
+  --font-display: "Vend Sans", system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  font-family: var(--font-body);
   font-synthesis: none;
-  color: #24211f;
-  background: #FEF7EC;
-  --muted: #5d5854;
-  --accent: #a83c26;
-  --accent-deep: #93301e;
-  --accent-light: #fbe9e3;
+  /* Kale's own ink, off-white and orange. The rest are mixed to sit beside them. */
+  --ink: #201b14;
+  --page: #f8f6f0;
+  --accent: #d03d00;
+  --accent-deep: #a83100; /* orange for small text */
+  --accent-light: #fce8de;
+  --muted: #5c574f;
+  --tool: #ebe7dd;
+  color: var(--ink);
+  background: var(--page);
   --line: #eae6e2;
   --cue: #f7f5f2;
-  --toolbar-fill: #efede9;
   --radius: 14px;
+  /* Buttons: how tall they are, and how far the top ones sit from the screen's corners. */
+  --control: 2.875rem;
+  --corner: clamp(1rem, 3svh, 2rem);
+  /* Titles: a menu to choose from, a screen to work on, and the card beside the work. */
+  --title-menu: clamp(1.8rem, min(4vw, 6.4svh), 3.5rem);
+  --title-work: clamp(1.625rem, min(3.55vw, 5.4svh), 3.25rem);
+  --title-card: clamp(1.45rem, min(2.75vw, 4.4svh), 2.625rem);
+}
+
+@media (max-width: 700px) {
+  :root {
+    --corner: 1rem;
+    --title-menu: clamp(1.65rem, 7.5vw, 2.25rem);
+    --title-work: clamp(1.25rem, 6.4vw, 2rem);
+    --title-card: clamp(1.15rem, 5.4vw, 1.75rem);
+  }
 }
 
 * { box-sizing: border-box; }
 
 body { margin: 0; background: inherit; }
 h1, h2, p, ol { margin: 0; }
+/* Titles, labels and buttons. Everything to read or type is in the body font. */
+h1, h2, h3, .toolbar-action, .recipe-label, #step-count, .grownup, .object-label, .step-button, .cookbook-menu-card :is(strong, span) { font-family: var(--font-display); }
 img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 
 button {
   color: inherit;
   font: inherit;
+  font-family: var(--font-display);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -38,7 +76,7 @@ button:active:not(:disabled) { transform: scale(.975); }
 .cookbook {
   --helper-lift: clamp(.25rem, calc(26svh - 14.8rem), 2.625rem);
   --screen-height: calc(min(100svh, 65rem) - var(--helper-lift));
-  --screen-padding-top: clamp(1rem, 3svh, 2rem);
+  --screen-padding-top: var(--corner);
   --screen-padding-bottom: clamp(.75rem, 2.5vh, 1.5rem);
   --screen-gap: clamp(.75rem, 1.8vh, 1.125rem);
   --helper-gap: calc(clamp(1.5rem, calc(45svh - 23rem), 8rem) - var(--helper-lift));
@@ -56,37 +94,64 @@ button:active:not(:disabled) { transform: scale(.975); }
 
 .toolbar {
   grid-column: 1 / -1;
-  /* Match the menu's screen inset even when the content grid is narrower. */
-  margin-inline-start: calc(var(--screen-padding-top) - (100vw - 100%) / 2);
+  /* Reach the screen's corners even when the content grid is narrower. */
+  margin-inline: calc(var(--corner) - (100vw - 100%) / 2);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
+/* One button shape for all four prototypes: orange for the main action, gray for the rest. */
 .toolbar-back,
-.toolbar-action {
-  min-height: 2.875rem;
+.toolbar-action,
+.primary,
+button.quiet,
+.panel-primary,
+.panel-secondary {
+  min-height: var(--control);
   border: 0;
-  background: var(--toolbar-fill);
-  color: #49443f;
+  border-radius: var(--radius);
+  background: var(--tool);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.primary,
+.panel-primary {
+  background: var(--accent);
+  color: #fff;
 }
 
 .toolbar-back {
   display: grid;
-  width: 2.875rem;
+  width: var(--control);
+  min-width: 0;
   padding: 0;
   place-items: center;
   border-radius: 50%;
-  background: #F3EBE2;
 }
 
-.toolbar-action {
+.toolbar-action,
+.corner button {
   padding: .5rem 1rem;
-  border-radius: .85rem;
-  font-weight: 700;
-  background: #F3EBE2;
+  font-size: 1rem;
 }
+
+/* Back is always in the top left corner, and a screen's own buttons in the top right. */
+.menu-toolbar,
+.gallery-header .toolbar-back,
+.studio > :is(.toolbar-back, .toolbar-action, .corner) {
+  position: absolute;
+  top: var(--corner);
+  z-index: 2;
+}
+
+.menu-toolbar,
+.gallery-header .toolbar-back,
+.studio > .toolbar-back { left: var(--corner); }
+
+.studio > :is(.toolbar-action, .corner) { right: var(--corner); }
 
 .chevron {
   display: block;
@@ -120,7 +185,7 @@ button:active:not(:disabled) { transform: scale(.975); }
 
 .helper-label {
   padding: .4rem .9rem .4rem .02rem;
-  color: #49443f;
+  color: var(--ink);
   font-size: clamp(.875rem, 1.23vw, 1rem);
   font-weight: 600;
   line-height: 1.25;
@@ -273,9 +338,9 @@ button:active:not(:disabled) { transform: scale(.975); }
 
 .recipe-copy h1 {
   font-weight: 700;
-  font-size: clamp(2.15rem, 3.7vw, 3.6rem);
-  line-height: .99;
-  letter-spacing: -.045em;
+  font-size: var(--title-card);
+  line-height: 1.04;
+  letter-spacing: -.035em;
 }
 
 .recipe-copy p {
@@ -312,7 +377,7 @@ button:active:not(:disabled) { transform: scale(.975); }
 }
 
 .ingredients li::marker { color: #9a8172; }
-.ingredients strong { color: #342d28; font-weight: 700; }
+.ingredients strong { color: var(--ink); font-weight: 700; }
 
 .workbench {
   display: grid;
@@ -337,7 +402,7 @@ button:active:not(:disabled) { transform: scale(.975); }
 }
 
 #step-count {
-  color: var(--accent);
+  color: var(--accent-deep);
   font-size: .9375rem;
   font-weight: 700;
   letter-spacing: .075em;
@@ -365,10 +430,10 @@ button:active:not(:disabled) { transform: scale(.975); }
 }
 
 .instruction h2 {
-  font-size: clamp(2.25rem, 4.25vw, 3.9rem);
+  font-size: var(--title-work);
   font-weight: 700;
   line-height: 1.04;
-  letter-spacing: -.047em;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
@@ -479,7 +544,7 @@ button:active:not(:disabled) { transform: scale(.975); }
 
 .object-tip[data-selected="true"] {
   background: var(--accent-light);
-  color: #702b1d;
+  color: var(--accent-deep);
 }
 
 .tip-icon {
@@ -505,17 +570,13 @@ button:active:not(:disabled) { transform: scale(.975); }
   list-style: none;
 }
 
-.step-button, .direction {
-  min-height: 3rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-weight: 700;
-}
-
 .step-button {
   width: 100%;
+  min-height: 3rem;
   padding: .4rem;
   border: 0;
+  border-radius: var(--radius);
+  font-weight: 700;
   background: #fff;
   box-shadow: 0 .12rem .4rem rgba(57, 42, 30, .1);
   font-size: 1.35rem;
@@ -523,35 +584,10 @@ button:active:not(:disabled) { transform: scale(.975); }
 }
 
 .step-button[aria-current="step"] {
-  border: 2px solid #DB693C;
+  border: 2px solid var(--accent);
   background: var(--accent-light);
   box-shadow: none;
   color: var(--accent-deep);
-}
-
-.step-controls {
-  display: flex;
-  justify-content: space-between;
-  gap: .8rem;
-}
-
-.direction {
-  min-width: clamp(4.25rem, 7.5vw, 6.5rem);
-  padding: .4rem .85rem;
-  background: #fff;
-  font-size: 1.0625rem;
-}
-
-.next {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
-
-.direction:disabled {
-  border-color: #efebe8;
-  background: #f9f8f7;
-  color: #77706a;
 }
 
 .panel {
@@ -575,7 +611,6 @@ button:active:not(:disabled) { transform: scale(.975); }
 }
 
 #recipe-title {
-  font-size: clamp(1.65rem, 3.15vw, 3.1rem);
   text-wrap: balance;
 }
 
@@ -640,26 +675,13 @@ button:active:not(:disabled) { transform: scale(.975); }
   padding: clamp(1.25rem, 3svh, 2rem) clamp(1.5rem, 4vw, 3.5rem);
 }
 
-/* Anchor both menu controls to the screen, independent of the centred grids. */
-.menu-toolbar,
-.gallery-header .toolbar-back {
-  position: absolute;
-  top: var(--screen-padding-top);
-  left: var(--screen-padding-top);
-  z-index: 2;
-}
-
 /* Reserve space for the button only where the grid's own gutter falls short. */
 .cookbook-menu-header,
 .gallery-header > div {
-  padding-inline-start: max(0px, var(--screen-padding-top) + 2.875rem + 1rem - (100vw - 100%) / 2);
+  padding-inline-start: max(0px, var(--corner) + var(--control) + 1rem - (100vw - 100%) / 2);
 }
 
 .menu-view .helper { margin: 0; }
-
-.embedded .cookbook {
-  --screen-padding-top: 1.375rem;
-}
 
 .embedded .cookbook:is(.menu-view, .gallery-view) {
   padding-block: 2.25rem 1rem;
@@ -670,9 +692,9 @@ button:active:not(:disabled) { transform: scale(.975); }
 }
 
 .cookbook-menu-header h1 {
-  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-size: var(--title-menu);
   line-height: 1.06;
-  letter-spacing: -.045em;
+  letter-spacing: -.035em;
 }
 
 .cookbook-menu-header p {
@@ -725,7 +747,7 @@ button:active:not(:disabled) { transform: scale(.975); }
 .cookbook-menu-card strong {
   font-size: clamp(1rem, 9.5cqi, 1.375rem);
   line-height: 1.12;
-  letter-spacing: -.035em;
+  letter-spacing: -.02em;
   text-wrap: balance;
 }
 
@@ -742,17 +764,14 @@ button:active:not(:disabled) { transform: scale(.975); }
     --card-gap: .8rem;
   }
 
-  .cookbook-menu-header h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); }
   .cookbook-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cookbook-menu-card { aspect-ratio: .93; padding: .75rem; border-radius: 1.25rem; }
   .cookbook-menu-card strong { font-size: clamp(.92rem, 10cqi, 1.22rem); }
-  .cookbook { --screen-padding-top: 1rem; }
 }
 
 @media (min-width: 761px) and (max-height: 560px) {
   .cookbook.menu-view { padding-block: .75rem; row-gap: 1.25rem; }
   .cookbook-menu-header { margin-bottom: 1rem; }
-  .cookbook-menu-header h1 { font-size: 2rem; }
   .cookbook-menu-header p { margin-top: .3rem; }
 }
 
@@ -765,16 +784,7 @@ button:active:not(:disabled) { transform: scale(.975); }
 }
 
 .panel-primary,
-.panel-secondary {
-  min-height: 2.75rem;
-  padding: .5rem .9rem;
-  border: 0;
-  border-radius: .7rem;
-  background: var(--toolbar-fill);
-  font-weight: 650;
-}
-
-.panel-primary { background: var(--accent); color: #fff; }
+.panel-secondary { padding: .5rem 1rem; }
 
 @media (min-width: 701px) and (max-height: 760px) {
   .cookbook {
@@ -785,7 +795,6 @@ button:active:not(:disabled) { transform: scale(.975); }
   }
   .workbench { padding-top: .15rem; }
   .instruction { min-height: 6rem; }
-  .instruction h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
   .step-meta { min-height: 1.75rem; margin-bottom: .25rem; }
   #step-instruction { margin-top: .5rem; }
   .recipe-art { min-height: 7.25rem; height: 23vh; margin-top: 1.9rem; margin-bottom: .55rem; }
@@ -794,13 +803,11 @@ button:active:not(:disabled) { transform: scale(.975); }
   .tabletop { --object-art-height: clamp(5.75rem, 19vh, 8rem); padding-block: .25rem .75rem; }
   .object-tip { min-height: 2.5rem; padding-block: .42rem; }
   .step-footer { gap: .5rem; padding-top: .65rem; }
-  .step-button, .direction { min-height: 3rem; }
 }
 
 @media (min-width: 701px) and (max-height: 560px) {
   .cookbook:not(.everyday-things) .recipe { padding: .9rem 1rem; }
   .cookbook:not(.everyday-things) .recipe-art { min-height: 0; height: 16vh; margin: .45rem 0; }
-  #recipe-title { font-size: 1.55rem; }
   #recipe-description, #recipe-ingredients { font-size: .9rem; }
   #step-instruction { font-size: 1rem; line-height: 1.3; }
   #objects .object-label { margin-top: .12rem; padding-block: .1rem; }
@@ -808,18 +815,14 @@ button:active:not(:disabled) { transform: scale(.975); }
   .recipe { padding: 1rem 1.15rem; }
   .recipe-label { top: .9rem; left: 1.15rem; padding: .38rem .65rem; }
   .recipe-art { min-height: 6rem; height: 20vh; margin-block: 1.75rem .45rem; }
-  .recipe-copy h1 { font-size: clamp(1.75rem, 3vw, 2.3rem); }
   .recipe-copy p { margin-top: .45rem; line-height: 1.35; }
   .ingredients { margin-top: .55rem; padding-top: .5rem; }
   .ingredients ul { line-height: 1.25; }
   .step-footer { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .step-list { gap: .35rem; }
-  .step-controls { gap: .5rem; }
-  .direction { min-width: 3.7rem; padding-inline: .55rem; }
 }
 
 @media (max-width: 700px) {
-  #recipe-title { font-size: clamp(1.25rem, 5.6vw, 2.2rem); }
   #objects .object-label { font-size: clamp(.8rem, 3.8vw, 1rem); }
   #objects .object-art { width: 100%; }
   .cookbook {
@@ -840,16 +843,13 @@ button:active:not(:disabled) { transform: scale(.975); }
   }
   .recipe-label { position: static; grid-column: 1 / -1; justify-self: start; }
   .recipe-art { width: 100%; height: auto; max-height: 7.25rem; margin: 0; }
-  .recipe-copy h1 { font-size: clamp(1.65rem, 6.1vw, 2.4rem); }
   .recipe-copy p { margin-top: .4rem; line-height: 1.3; }
   .recipe-break { display: none; }
   .ingredients { grid-column: 1 / -1; margin-top: .2rem; }
   .ingredients ul { display: flex; flex-wrap: wrap; gap: .3rem 1.35rem; }
   .workbench { padding-top: 0; }
   .instruction { min-height: 7.5rem; }
-  .instruction h2 { font-size: clamp(2rem, 7vw, 3rem); }
   .tabletop { --object-art-height: clamp(6rem, 22vw, 9.5rem); min-height: 11rem; gap: .5rem; }
-  .step-button, .direction { min-height: 3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

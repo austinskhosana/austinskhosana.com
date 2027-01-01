@@ -115,10 +115,10 @@ function showRecipe(recipe) {
   }
 
   function updateFamilyDialog(sent) {
-    familyTitle.textContent = sent ? 'Sent to a grown-up' : 'Send to a grown-up?';
+    familyTitle.textContent = sent ? 'Sent to a grownup' : 'Send to a grownup?';
     familyMessage.textContent = sent
-      ? 'Your grown-up can find ' + recipe.title + ' in their Grownup app.'
-      : 'Send ' + recipe.title + ' so a grown-up can make it with you.';
+      ? 'Your grownup can find ' + recipe.title + ' in their Grownup app.'
+      : 'Send ' + recipe.title + ' so a grownup can make it with you.';
     cancelSend.hidden = sent;
     confirmSend.hidden = sent;
     finishSend.hidden = !sent;

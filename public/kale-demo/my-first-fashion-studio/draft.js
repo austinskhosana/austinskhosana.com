@@ -111,7 +111,7 @@ export function draft({chest, arm, body}) {
       {points:[at(edge,length),at(edge,facingTop.y)], seam:0},
     ],
     folds:[{line:[at(-STAND,frontDrop),at(-STAND,length)], text:'Fold the facing in here'}],
-    guides:[{line:[at(0,frontDrop),at(0,length)], text:'Centre front'}],
+    guides:[{line:[at(0,frontDrop),at(0,length)], text:'Center front'}],
     corners:[at(pocketAt,pocketTop),at(pocketAt+pocketWidth,pocketTop)],
     buttons,
     notes:[{at:at(pocketAt+pocketWidth/2,pocketTop-.5), text:'Pocket top, left front only'}],

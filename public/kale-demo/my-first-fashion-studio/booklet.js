@@ -3,7 +3,7 @@ import { Pdf, PAGE } from './pdf.js';
 import { draft, cutLine, seamLine, bounds } from './draft.js';
 import { pattern, stitches, buttonSpots } from './sample.js';
 
-const accent = '#a83c26', grey = '#8a817a';
+const accent = '#d03d00', grey = '#8a817a';
 const left = 1.8, wide = PAGE.width-3.6;
 // Fits inside the printable area of both A4 and US Letter paper.
 const tile = {width:19, height:25.9, x:1, y:1.9};
@@ -42,7 +42,7 @@ function frontPage(pdf, fit, plan) {
   const {finished:f} = plan;
   pdf.page();
   pdf.text('Jacket tech pack and sewing pattern',left,2.6,{size:22, bold:true});
-  pdf.text('Size ' + fit.size.label + ', drafted for chest ' + fit.chest + ' cm, arm ' + fit.arm + ' cm, body ' + fit.body + ' cm',left,3.5,{size:12, color:'#5d5854'});
+  pdf.text('Size ' + fit.size.label + ', drafted for chest ' + fit.chest + ' cm, arm ' + fit.arm + ' cm, body ' + fit.body + ' cm',left,3.5,{size:12, color:'#5c574f'});
 
   let y = 4.5;
   pdf.line([{x:left,y},{x:left+wide,y},{x:left+wide,y:y+2.5},{x:left,y:y+2.5},{x:left,y}],{color:accent, weight:1.2});
@@ -66,7 +66,7 @@ function frontPage(pdf, fit, plan) {
 
   y = 17.1;
   pdf.text('Finished measurements',left,y,{size:14, bold:true});
-  pdf.text('Laid flat. Half a centimetre either way is fine.',left+wide,y,{size:10, color:'#5d5854', align:'right'});
+  pdf.text('Laid flat. Half a centimeter either way is fine.',left+wide,y,{size:10, color:'#5c574f', align:'right'});
   y += .75;
   const rows = [['A','Chest, underarm to underarm',f.chest],['B','Length, neck end of shoulder to hem',f.body],
     ['C','Sleeve, shoulder seam to folded cuff',f.sleeve],['D','Shoulder to shoulder',f.shoulders],['E','Hem, side to side',f.hem],
@@ -94,7 +94,7 @@ function cuttingPage(pdf, plan) {
     }
   };
   table([
-    ['Yellow cotton twill',need.yellow + ' cm, from fabric 140 cm wide. Medium weight, about 200 to 250 g per square metre.'],
+    ['Yellow cotton twill',need.yellow + ' cm, from fabric 140 cm wide. Medium weight, about 200 to 250 g per square meter.'],
     ['Teal cotton twill',box(need.sleeve) + ', for one sleeve.'],
     ['Pink cotton twill',box(need.sleeve) + ', for the other sleeve.'],
     ['Purple cotton twill',box(need.pocket) + ', for the pocket.'],
@@ -116,7 +116,7 @@ function cuttingPage(pdf, plan) {
   bullets([
     'Print at 100% or “Actual size”. Turn off “Fit to page”. A4 and US Letter paper both work.',
     'Measure the test square at the bottom of this page. It must be exactly 5 cm. If it isn’t, change the print settings before going on.',
-    'Trim each pattern page along its right and bottom grey lines. Lay it over the next page so the grey lines meet, then tape.',
+    'Trim each pattern page along its right and bottom gray lines. Lay it over the next page so the gray lines meet, then tape.',
     'Page 1A joins 1B on its right and 2A below it.',
   ]);
   y += .5;
@@ -142,15 +142,15 @@ function sewingPage(pdf, plan) {
   const {finished:f} = plan;
   pdf.page();
   pdf.text('Sew the jacket',left,2.6,{size:18, bold:true});
-  let y = pdf.paragraph('For a grown-up who can use a sewing machine. Sew 1 cm from the edge with the right sides of the fabric together, unless a step says something else. “Finish” means zigzag or overlock the raw edge.',left,3.4,wide,{size:10.5, color:'#5d5854'})+.35;
+  let y = pdf.paragraph('For a grownup who can use a sewing machine. Sew 1 cm from the edge with the right sides of the fabric together, unless a step says something else. “Finish” means zigzag or overlock the raw edge.',left,3.4,wide,{size:10.5, color:'#5c574f'})+.35;
   const steps = [
     ['Interfacing','Iron it to the wrong side of one collar and of both front facings, from the front fold line to the edge.'],
     ['Pocket','Sew the star to the middle of the pocket, 3 mm from its edge. Fold the pocket top down 1 cm, then 2 cm, and stitch. Press the other edges under by 1 cm. Pin the pocket to the left front (the wearer’s left) at the corner marks. Sew the sides and bottom, and go over the top corners twice.'],
-    ['Shoulders','Join both fronts to the back. Finish, press towards the back and topstitch.'],
-    ['Front facings','Press the long edge under by 1 cm. Fold the facing back on its fold line, right sides together. Sew along the neck from the fold to the centre front notch and stop. Snip up to the last stitch, turn out and press.'],
+    ['Shoulders','Join both fronts to the back. Finish, press toward the back and topstitch.'],
+    ['Front facings','Press the long edge under by 1 cm. Fold the facing back on its fold line, right sides together. Sew along the neck from the fold to the center front notch and stop. Snip up to the last stitch, turn out and press.'],
     ['Collar','Press under 1 cm on the neck edge of the interfaced collar. Put the two collars right sides together and sew the three outer sides. Trim the corners, turn out, press and topstitch.'],
-    ['Join the collar','Pin the plain collar’s open edge to the outside of the neckline. Match the middle notch to the centre back and the ends to the centre front snips. Snip the neckline curve so it opens out, then sew. Tuck the seam into the collar and stitch the folded edge down on the inside.'],
-    ['Sleeves','Pin each sleeve into its armhole while the jacket is flat. Match one notch at the front, two at the back and the top notch to the shoulder seam. The sleeve is 8 mm longer than the armhole, so ease it in evenly. Pink goes on the wearer’s left, teal on the right. Finish, press towards the body and topstitch.'],
+    ['Join the collar','Pin the plain collar’s open edge to the outside of the neckline. Match the middle notch to the center back and the ends to the center front snips. Snip the neckline curve so it opens out, then sew. Tuck the seam into the collar and stitch the folded edge down on the inside.'],
+    ['Sleeves','Pin each sleeve into its armhole while the jacket is flat. Match one notch at the front, two at the back and the top notch to the shoulder seam. The sleeve is 8 mm longer than the armhole, so ease it in evenly. Pink goes on the wearer’s left, teal on the right. Finish, press toward the body and topstitch.'],
     ['Sides','Sew each sleeve and side as one long seam, from the sleeve end to the hem. Match the underarm seams. Finish and press.'],
     ['Cuffs','Press the sleeve end under by 1 cm. Fold it to the inside at fold 2 and stitch near the pressed edge. Turn the cuff up to the outside at fold 1. Hold it with a few stitches at the seam.'],
     ['Hem','Fold each front facing back on its fold line, right sides together. Sew across it on the hem line, 3.5 cm from the bottom. Trim and turn out. Fold the rest of the hem up 1 cm, then 2.5 cm, and stitch.'],

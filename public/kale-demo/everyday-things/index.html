@@ -5,12 +5,14 @@
   <base href="/kale-demo/everyday-things/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore how everyday objects are made.">
-  <meta name="theme-color" content="#FEF7EC">
+  <meta name="theme-color" content="#F8F6F0">
   <title>Everyday Things · How is a chair made?</title>
-  <link rel="stylesheet" href="../styles.css?v=24">
+  <link rel="preload" href="/kale-demo/assets/fonts/vend-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/kale-demo/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=28">
   <script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
-  <link rel="stylesheet" href="exhibit.css?v=25">
-  <script type="module" src="exhibit.js?v=15"></script>
+  <link rel="stylesheet" href="exhibit.css?v=29">
+  <script type="module" src="exhibit.js?v=17"></script>
 </head>
 <body>
   <main class="cookbook everyday-things" aria-label="Everyday Things">
@@ -18,7 +20,7 @@
       <a class="toolbar-back" href="?view=menu" aria-label="Back to Everyday Things">
         <span class="chevron chevron-back" aria-hidden="true"></span>
       </a>
-      <button class="direction exhibit-back" id="materials-back" type="button" aria-controls="material-picker" disabled>Back to materials</button>
+      <button class="toolbar-action" id="materials-back" type="button" aria-controls="material-picker" hidden>Back to materials</button>
     </header>
 
     <aside class="recipe exhibit-tile" id="exhibit-tile" aria-labelledby="exhibit-title">

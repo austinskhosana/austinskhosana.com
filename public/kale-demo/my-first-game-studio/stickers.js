@@ -62,6 +62,6 @@ const list = text => new Set(text.split('|'));
 const giant = list('skyscraper|tower');
 const huge = list('building|castle|ferris-wheel|rollercoaster|pyramid|statue|windmill|lighthouse|rainbow|bridge');
 const large = list('tree|palm-tree|house|tent|school|dinosaur|triceratops|elephant|giraffe|whale|rocket|train|ship|fountain|firework|dragon|snowman|planet|cloud|sun|cactus|ufo|spaceship|plane|bus|truck');
-const airborne = list('cloud|sun|rainbow|planet|comet|star|balloon|hot-air-balloon|kite|bird|parrot|owl|eagle|bat|bee|butterfly|ghost|fairy|angel|plane|aeroplane|airplane|jet|helicopter|rocket|spaceship|ufo|firework|bubble|lightning|snowflake|superhero|heart|ladybird');
+const airborne = list('cloud|sun|rainbow|planet|comet|star|balloon|hot-air-balloon|kite|bird|parrot|owl|eagle|bat|bee|butterfly|ghost|fairy|angel|plane|aeroplane|airplane|jet|helicopter|rocket|spaceship|ufo|firework|bubble|lightning|snowflake|superhero|heart|ladybird|ladybug');
 export const scaleOf = noun => giant.has(noun) ? 4 : huge.has(noun) ? 2.3 : large.has(noun) ? 1.55 : 1;
 export const floats = noun => airborne.has(noun);

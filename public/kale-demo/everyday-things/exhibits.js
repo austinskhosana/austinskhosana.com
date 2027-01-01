@@ -23,16 +23,16 @@ const chairMaterials = {
     explanation: 'These little pieces of plastic are heated and shaped into a seat.',
     sequence: [
       ['plastic-pellets-faceted', 'Plastic pellets'],
-      ['plastic-in-mould-faceted', 'Heated plastic in a mould'],
+      ['plastic-in-mould-faceted', 'Heated plastic in a mold'],
       ['plastic-seat-faceted', 'Plastic seat'],
     ],
   },
   sheetMetal: {
     label: 'Sheet metal',
     title: 'A metal seat',
-    explanation: 'A press shapes a flat sheet of aluminium into a curved seat. Some chairs have both a metal seat and a metal frame.',
+    explanation: 'A press shapes a flat sheet of aluminum into a curved seat. Some chairs have both a metal seat and a metal frame.',
     sequence: [
-      ['aluminium-sheet-faceted', 'Aluminium sheet'],
+      ['aluminium-sheet-faceted', 'Aluminum sheet'],
       ['sheet-metal-press-faceted', 'Sheet in a press'],
       ['pressed-metal-seat-faceted', 'Metal seat'],
     ],
@@ -137,7 +137,7 @@ export const exhibits = [
     materials: {
       cotton: {
         title: 'From fluff to fabric',
-        explanation: 'Fluffy cotton fibres are twisted into yarn. The yarn is knitted into stretchy fabric.',
+        explanation: 'Fluffy cotton fibers are twisted into yarn. The yarn is knitted into stretchy fabric.',
         sequence: [
           ['cotton-bolls-faceted', 'Cotton'],
           ['cotton-yarn-faceted', 'Yarn'],
@@ -175,7 +175,7 @@ export const exhibits = [
       },
       cover: {
         title: 'A sturdy cover',
-        explanation: 'Thick paperboard can be wrapped in coloured paper. It makes a sturdy cover that protects the pages.',
+        explanation: 'Thick paperboard can be wrapped in colored paper. It makes a sturdy cover that protects the pages.',
         sequence: [
           ['paperboard-faceted', 'Paperboard'],
           ['notebook-cover-faceted', 'Wrapped cover'],
@@ -224,7 +224,7 @@ export const exhibits = [
     materials: {
       bottle: {
         title: 'Air shapes the bottle',
-        explanation: 'Plastic pellets are melted and shaped into a little tube. Air blows the warm tube up inside a bottle-shaped mould.',
+        explanation: 'Plastic pellets are melted and shaped into a little tube. Air blows the warm tube up inside a bottle-shaped mold.',
         sequence: [
           ['plastic-pellets-faceted', 'Plastic pellets'],
           ['bottle-preform-faceted', 'Little plastic tube'],
@@ -235,10 +235,10 @@ export const exhibits = [
         label: 'Bottle cap',
         image: 'bottle-cap-faceted',
         title: 'A cap that twists',
-        explanation: 'Melted plastic is pushed into a cap-shaped mould. When the cap cools, little ridges make it easy to twist.',
+        explanation: 'Melted plastic is pushed into a cap-shaped mold. When the cap cools, little ridges make it easy to twist.',
         sequence: [
           ['plastic-pellets-faceted', 'Plastic pellets'],
-          ['cap-mould-faceted', 'Cap mould'],
+          ['cap-mould-faceted', 'Cap mold'],
           ['bottle-cap-faceted', 'Bottle cap'],
         ],
       },

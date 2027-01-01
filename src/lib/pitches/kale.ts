@@ -22,7 +22,7 @@ const slides: PitchSlide[] = [
     openingMessage:
       "First up is My First Cookbook. Kids follow a recipe and tap ingredients to find out what each one does.",
     label:
-      "Kids can also send the recipe to the grown-up app so their grown-up has it handy when they cook together.",
+      "Kids can also send the recipe to the grownup app so their grownup has it handy when they cook together.",
   },
   {
     type: "prototype",

@@ -1,8 +1,5 @@
 body {
-  background: #fef7ec;
   --tray-height: clamp(62px, 10svh, 94px);
-  --ink: #352e29;
-  --tool: #f3ebe2;
   --page-inset: clamp(16px, 2.55vw, 38px);
   --target: clamp(44px, 3.5vw, 52px);
   --heading: clamp(19px, 2.1vw, 32px);
@@ -12,26 +9,22 @@ body {
   height: 100svh;
   min-height: 340px;
   margin-inline: auto;
-  padding-top: clamp(10px, 3.6svh, 48px);
+  padding-top: var(--corner);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0,1fr) auto;
   gap: clamp(16px, 3.6svh, 48px);
 }
-.studio > h1, .studio > button { grid-area: 1 / 1; align-self: center; }
-.studio > button { min-height: var(--target); }
-.studio .toolbar-back {
-  justify-self: start;
-  width: var(--target);
-  color: #49443f;
-}
-#finish, #save-pattern { justify-self: end; min-width: 4.75rem; }
+.studio .toolbar-back { color: var(--ink); }
+#finish { min-width: 4.75rem; }
+#save-pattern { gap: .25em; }
 .studio[data-view="draw"]:has(.tray[hidden]), .studio[data-view="pack"] {
   grid-template-rows: auto minmax(0,1fr);
   padding-bottom: clamp(16px, 3.6svh, 48px);
 }
-h1, h2 { font-weight: 700; line-height: 1.1; letter-spacing: -.045em; }
-h1 { font-size: clamp(26px, min(3.55vw, 5.4svh), 52px); justify-self: center; max-width: calc(100% - 10.5rem); text-align: center; text-wrap: balance; }
+h1, h2 { font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
+.amount, .dimension text, .cloth text, .mark, .row-value { font-family: var(--font-display); }
+h1 { display: grid; align-content: center; min-height: var(--control); font-size: var(--title-work); justify-self: center; max-width: calc(100% - 10.5rem); text-align: center; text-wrap: balance; }
 .book {
   display: grid;
   position: relative;
@@ -111,22 +104,19 @@ button svg { width: 1.28em; height: 1.28em; stroke: currentColor; fill: none; st
 
 .stage { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; }
 #sketch, #outfit { position: absolute; width: 100%; height: 100%; inset: 0; }
-#sketch { touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#sketch { touch-action: none; cursor: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #sketch[inert] { touch-action: auto; cursor: default; }
+/* The pen shows while it's over the jacket, so it never hides the drawing. */
+.stage #pen:not([data-busy]) { display: none; }
 #outfit { object-fit: contain; }
 .empty { display: grid; justify-items: center; text-align: center; color: var(--muted); }
 .empty svg { width: clamp(80px, 10.8vw, 160px); }
 #note { font-size: clamp(14px, 1.35vw, 19px); line-height: 1.4; max-width: 25ch; font-weight: 500; }
 .primary {
-  background: var(--accent);
-  color: white;
   font-size: clamp(16px, 1.4vw, 21px);
   padding: .7em 1.45em;
   line-height: 1.22;
-  font-weight: 700;
-  box-shadow: 0 3px 6px #8f36151a;
 }
-#reveal { background: #e5612b; border-radius: 12px; box-shadow: none; }
 #result { font-size: clamp(15px, 1.25vw, 19px); font-weight: 600; color: var(--muted); }
 
 /* One book, three spreads: draw, size and pack. */
@@ -169,7 +159,7 @@ h2[tabindex="-1"]:focus { outline: none; }
 #sizes button[aria-pressed="true"] {
   background: var(--accent-light);
   color: var(--accent-deep);
-  box-shadow: inset 0 0 0 2px #d8694c;
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 h3 { margin: 0; font-size: clamp(16px, 1.45vw, 21px); font-weight: 700; letter-spacing: -.02em; }
 .measuring { display: grid; gap: clamp(4px, 1svh, 10px); }
@@ -204,7 +194,6 @@ h3 { margin: 0; font-size: clamp(16px, 1.45vw, 21px); font-weight: 700; letter-s
 .measure[data-guess] input { color: #857c74; font-weight: 500; }
 #guess[data-check] { color: var(--accent-deep); font-weight: 600; }
 #guess { min-height: 1.4em; color: var(--muted); font-size: clamp(14px, 1.2vw, 17px); font-weight: 500; line-height: 1.4; }
-#make-pack, #build-pack { background: #e5612b; border-radius: 12px; box-shadow: none; }
 #build-pack:disabled { background: var(--tool); color: #857c74; }
 
 #pack-fit { color: var(--muted); font-size: clamp(15px, 1.25vw, 19px); font-weight: 600; }
@@ -272,9 +261,8 @@ h3 { margin: 0; font-size: clamp(16px, 1.45vw, 21px); font-weight: 700; letter-s
 }
 @media (max-width: 700px) {
   body { --heading: 18px; --page-inset: 14px; }
-  .studio { row-gap: 9px; padding-top: 9px; }
+  .studio { row-gap: 9px; }
   .book { margin-bottom: 8px; height: calc(100% - 8px); }
-  h1 { font-size: 23px; }
   .primary { font-size: 13px; padding-inline: .78em; }
   .binding i:nth-child(even) { display: none; }
   .binding { width: 34px; }
@@ -286,11 +274,10 @@ h3 { margin: 0; font-size: clamp(16px, 1.45vw, 21px); font-weight: 700; letter-s
   #result { max-width: 110px; text-align: right; }
 }
 @media (max-width: 539px) {
-  .studio { width: min(94vw, 430px); height: auto; min-height: 100svh; padding-top: 24px; gap: 16px; }
-  h1 { font-size: min(5.65vw, 23px); }
+  .studio { width: min(94vw, 430px); height: auto; min-height: 100svh; gap: 16px; }
   .book { height: auto; max-height: none; grid-template-columns: 1fr; background: none; box-shadow: none; gap: 16px; }
   .page { padding: 16px; height: clamp(270px, 84vw, 360px); background: white; border-radius: 18px; box-shadow: 0 3px 0 #e8daca, 0 8px 16px #7e512315; }
-  .binding { display: none; }
+  .binding, #save-pattern span { display: none; }
   .page[data-for="size"].right, .page[data-for="pack"].right { height: auto; }
   .studio:not([data-view="draw"]) { padding-bottom: 16px; }
   .studio .helper { position: sticky; bottom: 12px; z-index: 2; }

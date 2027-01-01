@@ -5,7 +5,7 @@ import { colours, single } from './words.js';
 // Ideas that aren't about a thing, or where the first thing named isn't the point.
 const scenes = [
   [/lava|volcano/,'fire'], [/snow/,'snowflake'], [/under the sea/,'fish'], [/jungle/,'palm-tree'], [/space/,'planet'],
-  [/sweets/,'lollipop'], [/night/,'star'], [/jetpack/,'rocket'], [/baby dragon/,'egg'], [/hills|mountains/,'tree'], [/jump/,'kangaroo'], [/faster/,'lightning'], [/harder/,'trophy'],
+  [/sweets|candy/,'lollipop'], [/night/,'star'], [/jetpack/,'rocket'], [/baby dragon/,'egg'], [/hills|mountains/,'tree'], [/jump/,'kangaroo'], [/faster/,'lightning'], [/harder/,'trophy'],
 ];
 const basics = [[/race/,'taxi'], [/fly/,'dragon']];
 const match = (list, said) => list.find(([pattern]) => pattern.test(said))?.[1];

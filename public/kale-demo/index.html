@@ -5,12 +5,14 @@
   <base href="/kale-demo/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Make simple child-friendly recipes in illustrated steps.">
-  <meta name="theme-color" content="#FEF7EC">
+  <meta name="theme-color" content="#F8F6F0">
   <title>My First Cookbook</title>
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="preload" href="/kale-demo/assets/fonts/vend-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/kale-demo/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=28">
   <script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
-  <script src="recipes.js?v=1" defer></script>
-  <script src="cookbook.js?v=16" defer></script>
+  <script src="recipes.js?v=2" defer></script>
+  <script src="cookbook.js?v=17" defer></script>
 </head>
 <body>
   <main class="cookbook menu-view" aria-label="My First Cookbook">
@@ -31,7 +33,7 @@
         <span class="chevron chevron-back" aria-hidden="true"></span>
       </a>
       <button class="toolbar-action" id="send-to-family" type="button"
-        aria-haspopup="dialog" aria-controls="family-dialog">Send to a grown-up</button>
+        aria-haspopup="dialog" aria-controls="family-dialog">Send to a grownup</button>
     </header>
 
     <aside class="recipe" aria-labelledby="recipe-title" hidden>
@@ -52,7 +54,7 @@
       <header class="instruction" aria-live="polite" aria-atomic="true">
         <div class="step-meta">
           <p id="step-count"></p>
-          <span class="grownup" id="grownup-note" hidden>Grown-up’s job</span>
+          <span class="grownup" id="grownup-note" hidden>Grownup’s job</span>
         </div>
         <h2 id="step-title"></h2>
         <p id="step-instruction"></p>
@@ -108,8 +110,8 @@
 
   <dialog class="panel" id="family-dialog" aria-labelledby="family-title"
     aria-describedby="family-message">
-    <h2 id="family-title">Send to a grown-up?</h2>
-    <p id="family-message" aria-live="polite">Send Banana pancakes so a grown-up can make it with you.</p>
+    <h2 id="family-title">Send to a grownup?</h2>
+    <p id="family-message" aria-live="polite">Send Banana pancakes so a grownup can make it with you.</p>
     <form class="panel-actions" method="dialog">
       <button class="panel-secondary" id="cancel-send">Cancel</button>
       <button class="panel-primary" id="confirm-send" type="button">Send recipe</button>
