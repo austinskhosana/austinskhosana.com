@@ -226,26 +226,26 @@ button svg { width: 1.28em; height: 1.28em; fill: none; stroke: currentColor; st
 #suggestions button:has(canvas) { padding-left: 8px; }
 #suggestions canvas { width: 42px; height: 42px; }
 #suggestions button:focus-visible { outline-offset: -3px; }
-#idea-talk .helper { display: flex; flex-direction: column; align-items: center; }
+#idea-talk .helper { display: flex; flex-direction: column; align-items: center; margin-top: clamp(8px, 1.9svh, 20px); }
 /* On the first screen the bar is the main thing to use, so it's bigger, with the microphone in orange. */
-#idea-talk #composer { --big: clamp(56px, 10svh, 72px); order: -1; gap: 16px; width: min(100%, max(760px, 66vw), 900px); padding: 8px 14px 8px 8px; }
+#idea-talk #composer { --big: clamp(44px, 6.8svh, 56px); order: -1; gap: 12px; width: min(100%, clamp(570px, 42vw, 690px)); padding: 6px; }
 #idea-talk :is(.helper-camera, .helper-divider) { display: none; }
 #idea-talk #mic { width: var(--big); min-width: var(--big); height: var(--big); background: #e5612b; color: #fff; }
 #idea-talk #mic svg { width: calc(var(--big) * .48); height: calc(var(--big) * .48); }
 #idea-talk #mic .helper-stop-glyph { width: var(--big); height: var(--big); }
 #idea-talk #mic .helper-stop-glyph::before { width: calc(var(--big) * .3); height: calc(var(--big) * .3); border-radius: 4px; }
-#idea-talk #words { flex: 1; max-width: none; padding-inline: 0; font-size: clamp(18px, 1.8vw, 25px); }
+#idea-talk #words { flex: 1; max-width: none; margin-block: 0; padding-inline: 0; font-size: clamp(17px, 1.45vw, 21px); }
 #idea-talk #words::placeholder { color: #857c74; font-weight: 500; }
 /* Once there are words, "Make it" is next. */
 #idea-talk #composer:not([data-listening]):not(:has(#words:placeholder-shown)) #mic { background: #fbe2d6; color: #a83c26; }
-#idea-talk #send { width: auto; min-height: 52px; padding-inline: 1.4em; border-radius: 99rem; background: #e5612b; color: #fff; font-size: clamp(17px, 1.4vw, 20px); font-weight: 700; }
+#idea-talk #send { width: auto; min-height: 44px; padding-inline: 1.2em; border-radius: 99rem; background: #e5612b; color: #fff; font-size: clamp(16px, 1.3vw, 19px); font-weight: 700; }
 #idea-talk #send svg, .studio > .helper #send-name { display: none; }
-#idea-talk #composer[data-listening] { padding-inline: 20px 8px; }
-#idea-talk .helper-listening { flex: 1; min-width: 0; padding: 0; font-size: clamp(18px, 1.8vw, 25px); }
+#idea-talk #composer[data-listening] { padding-inline: 20px 6px; }
+#idea-talk .helper-listening { flex: 1; min-width: 0; padding: 0; font-size: clamp(17px, 1.45vw, 21px); }
 #idea-talk .helper-listening-label { flex: 1; min-width: 0; gap: .5em; }
 #idea-talk #heard { max-width: none; }
 #idea-talk .helper-wave { height: 1.7rem; }
-#idea-talk #reply { color: var(--muted); font-size: clamp(15px, 1.35vw, 18px); font-weight: 500; }
+#idea-talk #reply { color: #776e66; font-size: clamp(15px, 1.35vw, 18px); font-weight: 400; }
 .or { display: flex; align-items: center; min-height: 44px; margin-block: auto clamp(4px, .8svh, 10px); padding-top: clamp(10px, 2svh, 24px); }
 .or p { font-size: clamp(20px, 1.95vw, 29px); font-weight: 700; letter-spacing: -.035em; }
 
