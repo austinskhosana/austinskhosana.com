@@ -185,13 +185,13 @@
       <div>
         <h2 id="keep-title">Save your game</h2>
         <p id="keep-why" hidden></p>
-        <label for="game-name">What’s it called?</label>
+        <label for="game-name" id="keep-ask">What’s it called?</label>
         <input id="game-name" type="text" maxlength="32" autocomplete="off" required>
         <p id="keep-note" role="status"></p>
         <div class="choices">
-          <button class="primary" id="keep-it" type="submit">Save game</button>
           <button class="quiet" id="lose-it" type="button" hidden>Don’t save</button>
           <button class="quiet" id="keep-going" type="button">Keep changing it</button>
+          <button class="primary" id="keep-it" type="submit">Save game</button>
         </div>
       </div>
     </form>

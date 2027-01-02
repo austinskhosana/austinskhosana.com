@@ -70,20 +70,20 @@ button svg { width: 1.28em; height: 1.28em; fill: none; stroke: currentColor; st
 .studio[data-view="idea"] h1 { margin-top: clamp(0px, 26svh - 131px, 96px); font-size: var(--title-menu); line-height: 1.06; }
 .ideas h2 { font-family: var(--font-body); margin-bottom: clamp(14px, 6svh - 17px, 44px); color: var(--muted); font-size: clamp(18px, 1.95vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; text-align: center; }
 #starters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 24px); margin-bottom: auto; }
-/* Like the cookbook's cards, with the game's picture out to the edges. */
+/* The game's picture sits inside the card, with the card's color around it. */
 #starters button {
+  --edge: clamp(8px, .85vw, 12px);
   position: relative;
   display: grid;
   grid-template: auto 1fr / minmax(0, 1fr);
   gap: 0;
-  padding: 0;
-  overflow: clip;
+  padding: var(--edge) var(--edge) 0;
   border-radius: 26px;
   text-align: left;
 }
-#starters img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
-#starters span { position: absolute; top: clamp(12px, 1.3vw, 18px); left: clamp(12px, 1.3vw, 18px); padding: .32em .78em; border-radius: 99px; background: #fff; font-size: clamp(13px, 1.15vw, 16px); line-height: 1.25; }
-#starters strong { align-self: center; padding: clamp(10px, 1.9svh, 18px) clamp(12px, 1.3vw, 18px); font-size: clamp(17px, 1.6vw, 23px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; white-space: normal; }
+#starters img { width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: calc(26px - var(--edge)); object-fit: cover; }
+#starters span { position: absolute; top: calc(var(--edge) * 2); left: calc(var(--edge) * 2); padding: .32em .78em; border-radius: 99px; background: #fff; font-size: clamp(13px, 1.15vw, 16px); line-height: 1.25; }
+#starters strong { align-self: center; padding: clamp(10px, 1.9svh, 18px) var(--edge); font-size: clamp(17px, 1.6vw, 23px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; white-space: normal; }
 
 /* Draw with the Kale pen */
 .drawing { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.5fr); gap: clamp(18px, 3.4vw, 48px); align-items: center; min-height: 0; }
@@ -230,22 +230,27 @@ button svg { width: 1.28em; height: 1.28em; fill: none; stroke: currentColor; st
 #idea-talk #heard { max-width: none; }
 #idea-talk .helper-wave { height: 1.7rem; }
 #idea-talk #reply { color: #776e66; font-size: clamp(15px, 1.35vw, 18px); font-weight: 400; }
-.or { display: flex; align-items: center; min-height: 44px; margin-block: auto clamp(4px, .8svh, 10px); padding-top: clamp(10px, 2svh, 24px); }
+#idea-talk #reply:empty { min-height: 0; margin: 0; }
+.or { display: flex; justify-content: center; margin-block: auto clamp(12px, 2.4svh, 24px); padding-top: clamp(10px, 2svh, 24px); }
 .or p { font-size: clamp(20px, 1.95vw, 29px); font-weight: 700; letter-spacing: -.02em; }
 
 /* Save it */
-#keep { width: min(92vw, 720px); margin: auto; padding: clamp(16px, 2.4vw, 28px); border: 0; border-radius: 26px; background: var(--page); color: var(--ink); }
+#keep { width: min(92vw, 820px); margin: auto; padding: 12px; border: 0; border-radius: 26px; background: var(--page); color: var(--ink); }
 #keep::backdrop { background: #352e2980; }
-#keep-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(16px, 2.6vw, 30px); align-items: center; }
-#keep-form > div { display: grid; gap: 10px; }
-#keep h2 { font-size: clamp(26px, 3vw, 38px); }
-#keep-why { color: var(--muted); font-size: 18px; line-height: 1.4; text-wrap: balance; }
-#keep label { font-weight: 650; }
-#cover { width: 100%; height: auto; border-radius: 16px; }
-#game-name { width: 100%; min-height: 52px; padding-inline: 14px; border: 1.5px solid #cdbba8; border-radius: var(--radius); background: #fff; color: var(--ink); font: inherit; font-size: 19px; font-weight: 650; }
-#keep-note { color: var(--accent-deep); font-weight: 600; }
+/* The picture is framed like the game cards. */
+#keep-form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+#cover { width: 100%; height: 100%; aspect-ratio: 6 / 5; border-radius: 14px; object-fit: cover; }
+#keep-form > div { display: flex; flex-direction: column; padding: 18px 20px 12px 28px; }
+#keep h2 { font-size: clamp(26px, 2.7vw, 34px); }
+#keep-why, #keep-ask { margin-top: 6px; color: var(--muted); font-size: 17px; font-weight: 400; line-height: 1.35; text-wrap: balance; }
+#keep-ask.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#game-name { width: 100%; min-height: 54px; margin-top: 20px; padding-inline: 16px; border: 1.5px solid #ddd3c6; border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; }
+#game-name:focus { border-color: var(--accent); outline: 1px solid var(--accent); }
+#keep-note { margin-top: 10px; color: var(--accent-deep); font-size: 16px; font-weight: 600; line-height: 1.35; }
 #keep-note:empty { display: none; }
-#keep .primary { font-size: 18px; }
+/* Every choice stays on one row, sharing the width by how long its words are. */
+#keep .choices { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: auto; padding-top: 20px; }
+#keep .choices button { flex: 1 1 auto; padding-inline: 12px; font-size: 17px; white-space: nowrap; }
 
 /* My games */
 .saved { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; min-height: 0; }
@@ -283,7 +288,10 @@ button svg { width: 1.28em; height: 1.28em; fill: none; stroke: currentColor; st
   #edit-hero { top: 66px; right: 14px; width: 60px; height: 60px; }
   #edit-face, #edit-face canvas { max-width: 44px; max-height: 44px; }
   #keep-form { grid-template-columns: minmax(0, 1fr); }
-  #cover { max-height: 30svh; object-fit: cover; }
+  #cover { height: 30svh; aspect-ratio: auto; }
+  #keep-form > div { padding: 18px 8px 8px; }
+  #keep .choices { gap: 6px; }
+  #keep .choices button { padding-inline: 6px; font-size: 15px; }
   .shelf-foot { flex-wrap: wrap; }
   #new-game { width: 100%; }
 }

@@ -31,6 +31,18 @@ const slides: PitchSlide[] = [
   },
   {
     type: "sectionTitle",
+    openingMessage:
+      "In My First Game Studio, kids tell Kale what they want to play, and AI turns it into a game.",
+    label:
+      "They draw the hero with Kale’s pen, keep talking to change the game, then save it when it’s done.",
+  },
+  {
+    type: "prototype",
+    label: "My First Game Studio",
+    src: "/kale-demo/my-first-game-studio/",
+  },
+  {
+    type: "sectionTitle",
     label:
       "What makes a pencil write? In Everyday Things, kids pick a familiar object and see how it’s made.",
   },
@@ -53,18 +65,6 @@ const slides: PitchSlide[] = [
   },
   {
     type: "sectionTitle",
-    openingMessage:
-      "In My First Game Studio, kids tell Kale what they want to play, and AI turns it into a game.",
-    label:
-      "They draw the hero with Kale’s pen, keep talking to change the game, then save it when it’s done.",
-  },
-  {
-    type: "prototype",
-    label: "My First Game Studio",
-    src: "/kale-demo/my-first-game-studio/",
-  },
-  {
-    type: "sectionTitle",
     label: "Here’s a look at some of my other work.",
   },
   {
@@ -83,7 +83,7 @@ export const kalePitch: PitchConfig = {
   documentTitle: "Kale interactive prototypes",
   pageTitle: "Kale Interactive Prototypes",
   metaDescription:
-    "Explore My First Cookbook, Everyday Things, My First Fashion Studio and My First Game Studio by Austin Skhosana.",
+    "Explore My First Cookbook, My First Game Studio, Everyday Things and My First Fashion Studio by Austin Skhosana.",
   displayDate: "Dec 22, 2026",
   isoDate: "2026-12-22",
   coverAdvanceHint: "Click to explore",
@@ -100,7 +100,7 @@ export const kalePitch: PitchConfig = {
   showSlideControls: true,
   totalSlides: slides.length,
   documentSummary:
-    "Follow a recipe, see how everyday objects are made, sketch a jacket and make a game.",
+    "Follow a recipe, make a game, see how everyday objects are made and sketch a jacket.",
   widgets: [
     {
       label: "Designed for",

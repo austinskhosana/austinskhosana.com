@@ -66,7 +66,7 @@ let drawings = 0, drawing = 0;
 // Everything Undo needs to put back.
 const asItWas = () => ({state, title, hero, heroPage, drawing, page:copyPage()});
 
-function show(view) {
+function show(view, opening = false) {
   turn++;
   // A new game carries on being made while the child draws. Anything else stops here.
   if (job && (view === 'idea' || view === 'saved' || state?.code)) stopMaking();
@@ -97,11 +97,12 @@ function show(view) {
   }
   if (view === 'draw') { fitPad(); syncPad(); }
   if (view === 'saved') fillShelf();
-  byId({idea:'idea-title', draw:'draw-title', play:'play-title', saved:'saved-title'}[view]).focus({preventScroll:true});
+  // Opening leaves the keyboard alone, so the arrow keys still turn the deck's slides.
+  if (!opening) byId({idea:'idea-title', draw:'draw-title', play:'play-title', saved:'saved-title'}[view]).focus({preventScroll:true});
   window.scrollTo(0,0);
 }
 function reply(said) { byId('reply').textContent = said; }
-const invitation = () => ai.ready ? 'Tap the microphone and say your game. An AI makes it, so leave out real names and addresses.' : 'Tap the microphone and say your game, or type it.';
+const invitation = () => ai.ready ? 'Tap the microphone and say your game. An AI makes it, so leave out real names and addresses.' : '';
 checked.then(() => { if (studio.dataset.view === 'idea' && !busy) reply(invitation()); });
 
 // A tapped idea is typed out, as if a child is saying it.
@@ -555,12 +556,15 @@ async function keep(leaving = false) {
   squeeze = 0;
   byId('keep-title').textContent = leaving ? 'Save it first?' : 'Save your game';
   byId('keep-why').hidden = byId('lose-it').hidden = !leaving;
+  // One line under the heading: the warning when leaving, the question otherwise.
+  byId('keep-ask').classList.toggle('unseen',leaving);
   byId('keep-why').textContent = opened ? 'If you don’t, your new changes will be lost.' : 'If you don’t, it will be gone for good.';
   byId('keep-it').textContent = 'Save game';
   byId('game-name').value = nameOf();
   byId('keep-note').textContent = '';
   byId('keep').showModal();
-  byId('game-name').select();
+  // The name is already filled in, so saving is one tap and the keyboard stays away.
+  byId('keep-it').focus();
 }
 byId('save').addEventListener('click', () => keep());
 byId('lose-it').addEventListener('click', () => {
@@ -1112,4 +1116,4 @@ function goBack() {
   keep(true);
 }
 byId('back').addEventListener('click',goBack);
-show('idea');
+show('idea',true);
