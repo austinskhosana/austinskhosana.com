@@ -141,6 +141,7 @@ export interface PitchConfig {
   displayDate: string;
   isoDate: string;
   coverAdvanceHint?: string;
+  folderLabels?: string[];
   showSlideControls?: boolean;
   totalSlides: number;
   documentSummary: string;

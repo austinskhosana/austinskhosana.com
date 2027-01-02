@@ -33,7 +33,7 @@ const FOLDER_LABELS = [
   "Growth",
   "Product design",
   "Front-end Development",
-] as const;
+];
 
 interface PresentationDeckProps {
   config: PitchConfig;
@@ -552,7 +552,7 @@ export function PresentationDeck({ config, workCarousel }: PresentationDeckProps
                   role="list"
                   aria-label="Design service folders"
                 >
-                  {FOLDER_LABELS.map((label) => (
+                  {(config.folderLabels ?? FOLDER_LABELS).map((label) => (
                     <figure
                       className={styles.serviceFolder}
                       role="listitem"

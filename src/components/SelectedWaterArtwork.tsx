@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { preload } from "react-dom";
 import { Water } from "@paper-design/shaders-react";
 import styles from "./SelectedWaterArtwork.module.css";
 
@@ -15,6 +16,8 @@ export function SelectedWaterArtwork({
   image,
   label,
 }: SelectedWaterArtworkProps) {
+  // The shader only asks for its picture once the page's scripts have run.
+  preload(image, { as: "image" });
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
 
   useEffect(() => {

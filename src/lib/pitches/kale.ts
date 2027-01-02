@@ -87,6 +87,16 @@ export const kalePitch: PitchConfig = {
   displayDate: "Dec 22, 2026",
   isoDate: "2026-12-22",
   coverAdvanceHint: "Click to explore",
+  folderLabels: [
+    "Web design",
+    "UX design",
+    "Motion",
+    "Brand identity",
+    "Brand messaging",
+    "Illustration",
+    "Product design",
+    "Front-end development",
+  ],
   showSlideControls: true,
   totalSlides: slides.length,
   documentSummary:
